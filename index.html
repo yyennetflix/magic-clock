@@ -72,7 +72,7 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 </head>
 <body>
 <div id="stage">
-<header><div id="lunar">農曆 —</div><div class="header-right"><button id="mode" title="切換自動／日間／夜間模式" aria-label="切換日夜模式">☀ 自動</button><span id="sun-times">日出 —　日落 —</span><span class="location">板橋・台灣</span></div></header>
+<header><div id="lunar">農曆 —</div><div class="header-right"><button id="mode" title="切換自動／日間／夜間模式" aria-label="切換日夜模式">☀ 自動</button><span id="sun-times">日出 —　日落 —</span><span class="location">林口・新北市</span></div></header>
 <main class="columns">
 <div class="left">
 <section class="panel clock-panel" aria-label="現在時間">
@@ -183,16 +183,16 @@ function schedule(ms){clearTimeout(weatherTimer);weatherTimer=setTimeout(loadWea
 function loadWeather(){
  if(request)return;clearTimeout(weatherTimer);set('refresh','更新天氣中…');
  var xhr=new XMLHttpRequest();request=xhr;
- var url='https://api.open-meteo.com/v1/forecast?latitude=25.01&longitude=121.46&current=temperature_2m,relative_humidity_2m,weather_code,is_day&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Asia%2FTaipei&forecast_days=7';
+ var url='https://api.open-meteo.com/v1/forecast?latitude=25.0764&longitude=121.3782&current=temperature_2m,relative_humidity_2m,weather_code,is_day&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Asia%2FTaipei&forecast_days=7';
  xhr.open('GET',url,true);xhr.timeout=15000;
- xhr.onload=function(){if(xhr.status!==200){failed();return;}try{var d=JSON.parse(xhr.responseText);if(!valid(d))throw new Error('data');weather={data:d,saved:Date.now()};weatherError=false;safeSet('magic-clock-weather-v1',JSON.stringify(weather));request=null;renderWeather();schedule(15*60000);}catch(e){failed();}};
+ xhr.onload=function(){if(xhr.status!==200){failed();return;}try{var d=JSON.parse(xhr.responseText);if(!valid(d))throw new Error('data');weather={data:d,saved:Date.now()};weatherError=false;safeSet('magic-clock-weather-linkou-v2',JSON.stringify(weather));request=null;renderWeather();schedule(15*60000);}catch(e){failed();}};
  xhr.onerror=xhr.ontimeout=xhr.onabort=failed;
  try{xhr.send();}catch(e){failed();}
 }
 var saved=safeGet('magic-clock-mode');if(saved==='day'||saved==='night'||saved==='auto')mode=saved;
 el('mode').onclick=function(){mode=mode==='auto'?'day':mode==='day'?'night':'auto';safeSet('magic-clock-mode',mode);applyMode(taipei());};
 el('refresh').onclick=loadWeather;
-try{var cached=JSON.parse(safeGet('magic-clock-weather-v1'));if(cached&&valid(cached.data)&&typeof cached.saved==='number'){weather=cached;renderWeather();}}catch(e){}
+try{var cached=JSON.parse(safeGet('magic-clock-weather-linkou-v2'));if(cached&&valid(cached.data)&&typeof cached.saved==='number'){weather=cached;renderWeather();}}catch(e){}
 window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,250);});window.addEventListener('online',loadWeather);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){fit();tick();if(!weather||Date.now()-weather.saved>15*60000)loadWeather();}});
 fit();tick();setInterval(tick,500);loadWeather();
