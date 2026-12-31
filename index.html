@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Magic Clock">
+<meta name="theme-color" content="#131516">
+<title>Magic Clock</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090b0c;color:#f4e9d5;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Heiti TC","Noto Sans CJK TC",Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none}
+#stage{position:absolute;width:1024px;height:768px;top:0;left:0;transform-origin:0 0;-webkit-transform-origin:0 0;background:#131516;overflow:hidden;padding:16px 13px 13px}
+#stage.night{background:#101112;color:#8b8478}
+#stage.night .orange,#stage.night .clock{color:#b95d39}
+#stage.night .weekend{color:#a34d4b}
+#stage.night .today span{background:#a95031;color:#e0c8b2}
+#stage.night .panel,#stage.night header,#stage.night .weather-divider,#stage.night .forecast-item,#stage.night .wx-details,#stage.night .wx-details>div+div{border-color:#383a3a}
+#stage.night .weather-icon{opacity:.56}
+header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex-start;justify-content:space-between;padding:0 15px 10px;font-size:22px;line-height:31px;white-space:nowrap}
+.header-right{display:flex;align-items:center;font-size:19px}
+#mode{color:inherit;border:0;background:none;font:inherit;padding:0 10px 0 0;cursor:pointer;line-height:31px;touch-action:manipulation}
+#sun-times{margin-right:17px}
+.location{border-left:1px solid #777975;padding-left:17px}
+.columns{display:flex;margin-top:20px;height:657px}
+.left{width:52%;padding-right:5px;display:flex;flex-direction:column}
+.right{width:48%;padding-left:5px;display:flex;flex-direction:column}
+.panel{border:1.5px solid #777975;border-radius:11px;background:transparent;overflow:hidden}
+.clock-panel{height:375px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:4px}
+.clock-row{display:flex;align-items:baseline;justify-content:center;width:100%;white-space:nowrap}
+.clock{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:188px;letter-spacing:-13px;line-height:1.04;color:#ff773e;font-variant-numeric:tabular-nums}
+.seconds{font-family:Arial,Helvetica,sans-serif;font-size:44px;font-weight:700;margin-left:12px;letter-spacing:-2px}
+.orange{color:#ff773e}
+.date-zh{font-size:51px;font-weight:650;line-height:1.35;letter-spacing:-1px;margin-top:13px;white-space:nowrap}
+.date-en{font-family:Arial,Helvetica,sans-serif;font-size:26px;line-height:1.3;margin-top:4px}
+.weather-panel{height:272px;margin-top:10px;padding:20px 25px 16px}
+.weather-main{height:173px;display:flex;align-items:center}
+.weather-main .weather-icon{width:46%;height:155px;display:flex;align-items:center;justify-content:center}
+.weather-main .weather-icon svg{width:94%;height:94%}
+.weather-divider{height:140px;border-left:1px solid #777975;margin:0 22px 0 4px}
+.temp{font-family:Arial,Helvetica,sans-serif;font-size:88px;line-height:1;white-space:nowrap;font-weight:bold;letter-spacing:-3px}
+.temp small{font-size:43px;letter-spacing:-1px;vertical-align:top;line-height:1.43}
+.desc{font-size:37px;line-height:1.3;font-weight:600;margin-top:7px}
+.wx-details{display:flex;align-items:center;justify-content:space-around;border-top:1px solid #777975;padding-top:19px;font-size:26px;white-space:nowrap;line-height:1.18}
+.wx-details>div{width:50%;text-align:center}
+.wx-details>div+div{border-left:1px solid #777975}
+.calendar-panel{height:348px;padding:12px 13px 14px}
+.month{font-size:38px;font-weight:650;text-align:center;line-height:1.3;letter-spacing:-1.5px;margin:0 0 8px}
+.calendar{width:100%;border-collapse:collapse;table-layout:fixed;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans CJK TC",Arial,sans-serif}
+.calendar th,.calendar td{text-align:center;height:40px;font-size:25px;font-weight:550;line-height:1}
+.calendar th{height:35px;font-size:22px;padding-bottom:2px}
+.calendar td span{display:inline-block;width:42px;height:38px;line-height:38px}
+.calendar.six td{height:33px}.calendar.six td span{height:33px;line-height:33px;width:35px}
+.weekend{color:#ff8281}
+.today span{border-radius:50%;background:#ff773e;color:#fff5e4}
+.forecast-panel{height:256px;margin-top:12px;padding:15px 7px;display:flex;align-items:stretch}
+.forecast-item{width:20%;text-align:center;border-right:1px solid #777975;display:flex;align-items:center;flex-direction:column;justify-content:space-between;min-width:0;padding:2px 0 8px}
+.forecast-item:last-child{border-right:0}
+.forecast-day{font-size:21px;font-weight:600;white-space:nowrap}
+.forecast-date{font-family:Arial,Helvetica,sans-serif;font-size:20px;margin-top:4px}
+.forecast-item .weather-icon{height:68px;width:82px;margin:6px 0}
+.forecast-item .weather-icon svg{width:100%;height:100%}
+.forecast-hi,.forecast-lo{font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:bold;line-height:1.5;white-space:nowrap}
+.forecast-rain{font-size:15px;color:#9bacb5}
+.footer{display:flex;align-items:center;justify-content:space-between;padding:11px 7px 0;font-size:13px;line-height:18px;white-space:nowrap;color:inherit}
+.footer a{color:inherit;text-decoration:none;opacity:.72}
+#refresh{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;line-height:18px}
+#stage.night .forecast-rain{color:#69777c}
+</style>
+</head>
+<body>
+<div id="stage">
+<header><div id="lunar">農曆 —</div><div class="header-right"><button id="mode" title="切換自動／日間／夜間模式" aria-label="切換日夜模式">☀ 自動</button><span id="sun-times">日出 —　日落 —</span><span class="location">板橋・台灣</span></div></header>
+<main class="columns">
+<div class="left">
+<section class="panel clock-panel" aria-label="現在時間">
+<div class="clock-row"><span class="clock" id="clock">00:00</span><span class="seconds orange" id="seconds">:00</span></div>
+<div class="date-zh" id="date-zh">—</div><div class="date-en" id="date-en">—</div>
+</section>
+<section class="panel weather-panel" aria-label="目前天氣">
+<div class="weather-main"><div class="weather-icon" id="current-icon"></div><div class="weather-divider"></div><div><div class="temp"><span id="current-temp">—</span><small>°C</small></div><div class="desc" id="current-desc">載入中</div></div></div>
+<div class="wx-details"><div>濕度 <span id="humidity">—</span>%</div><div>降雨機率 <span id="rain">—</span>%</div></div>
+</section>
+</div>
+<div class="right">
+<section class="panel calendar-panel" aria-label="本月月曆"><h1 class="month" id="month">—</h1><table class="calendar" id="calendar"><thead><tr><th class="weekend">日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th class="weekend">六</th></tr></thead><tbody id="days"></tbody></table></section>
+<section class="panel forecast-panel" id="forecast" aria-label="未來五日天氣"></section>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+</div>
+</main>
+</div>
+<script>
+(function(){
+'use strict';
+var lunarMonths=[[17902,"戊戌","臘月"],[17932,"己亥","正月"],[17962,"己亥","二月"],[17991,"己亥","三月"],[18021,"己亥","四月"],[18050,"己亥","五月"],[18080,"己亥","六月"],[18109,"己亥","七月"],[18138,"己亥","八月"],[18168,"己亥","九月"],[18197,"己亥","十月"],[18226,"己亥","冬月"],[18256,"己亥","臘月"],[18286,"庚子","正月"],[18315,"庚子","二月"],[18345,"庚子","三月"],[18375,"庚子","四月"],[18405,"庚子","閏四月"],[18434,"庚子","五月"],[18464,"庚子","六月"],[18493,"庚子","七月"],[18522,"庚子","八月"],[18552,"庚子","九月"],[18581,"庚子","十月"],[18611,"庚子","冬月"],[18640,"庚子","臘月"],[18670,"辛丑","正月"],[18699,"辛丑","二月"],[18729,"辛丑","三月"],[18759,"辛丑","四月"],[18788,"辛丑","五月"],[18818,"辛丑","六月"],[18847,"辛丑","七月"],[18877,"辛丑","八月"],[18906,"辛丑","九月"],[18936,"辛丑","十月"],[18965,"辛丑","冬月"],[18995,"辛丑","臘月"],[19024,"壬寅","正月"],[19054,"壬寅","二月"],[19083,"壬寅","三月"],[19113,"壬寅","四月"],[19142,"壬寅","五月"],[19172,"壬寅","六月"],[19202,"壬寅","七月"],[19231,"壬寅","八月"],[19261,"壬寅","九月"],[19290,"壬寅","十月"],[19320,"壬寅","冬月"],[19349,"壬寅","臘月"],[19379,"癸卯","正月"],[19408,"癸卯","二月"],[19438,"癸卯","閏二月"],[19467,"癸卯","三月"],[19496,"癸卯","四月"],[19526,"癸卯","五月"],[19556,"癸卯","六月"],[19585,"癸卯","七月"],[19615,"癸卯","八月"],[19645,"癸卯","九月"],[19674,"癸卯","十月"],[19704,"癸卯","冬月"],[19733,"癸卯","臘月"],[19763,"甲辰","正月"],[19792,"甲辰","二月"],[19822,"甲辰","三月"],[19851,"甲辰","四月"],[19880,"甲辰","五月"],[19910,"甲辰","六月"],[19939,"甲辰","七月"],[19969,"甲辰","八月"],[19999,"甲辰","九月"],[20028,"甲辰","十月"],[20058,"甲辰","冬月"],[20088,"甲辰","臘月"],[20117,"乙巳","正月"],[20147,"乙巳","二月"],[20176,"乙巳","三月"],[20206,"乙巳","四月"],[20235,"乙巳","五月"],[20264,"乙巳","六月"],[20294,"乙巳","閏六月"],[20323,"乙巳","七月"],[20353,"乙巳","八月"],[20382,"乙巳","九月"],[20412,"乙巳","十月"],[20442,"乙巳","冬月"],[20472,"乙巳","臘月"],[20501,"丙午","正月"],[20531,"丙午","二月"],[20560,"丙午","三月"],[20590,"丙午","四月"],[20619,"丙午","五月"],[20648,"丙午","六月"],[20678,"丙午","七月"],[20707,"丙午","八月"],[20736,"丙午","九月"],[20766,"丙午","十月"],[20796,"丙午","冬月"],[20826,"丙午","臘月"],[20856,"丁未","正月"],[20885,"丁未","二月"],[20915,"丁未","三月"],[20944,"丁未","四月"],[20974,"丁未","五月"],[21003,"丁未","六月"],[21032,"丁未","七月"],[21062,"丁未","八月"],[21091,"丁未","九月"],[21120,"丁未","十月"],[21150,"丁未","冬月"],[21180,"丁未","臘月"],[21209,"戊申","正月"],[21239,"戊申","二月"],[21269,"戊申","三月"],[21299,"戊申","四月"],[21328,"戊申","五月"],[21358,"戊申","閏五月"],[21387,"戊申","六月"],[21416,"戊申","七月"],[21446,"戊申","八月"],[21475,"戊申","九月"],[21504,"戊申","十月"],[21534,"戊申","冬月"],[21564,"戊申","臘月"],[21593,"己酉","正月"],[21623,"己酉","二月"],[21653,"己酉","三月"],[21682,"己酉","四月"],[21712,"己酉","五月"],[21741,"己酉","六月"],[21771,"己酉","七月"],[21800,"己酉","八月"],[21830,"己酉","九月"],[21859,"己酉","十月"],[21888,"己酉","冬月"],[21918,"己酉","臘月"],[21947,"庚戌","正月"],[21977,"庚戌","二月"],[22007,"庚戌","三月"],[22036,"庚戌","四月"],[22066,"庚戌","五月"],[22096,"庚戌","六月"],[22125,"庚戌","七月"],[22155,"庚戌","八月"],[22184,"庚戌","九月"],[22214,"庚戌","十月"],[22243,"庚戌","冬月"],[22273,"庚戌","臘月"],[22302,"辛亥","正月"],[22331,"辛亥","二月"],[22361,"辛亥","三月"],[22391,"辛亥","閏三月"],[22420,"辛亥","四月"],[22450,"辛亥","五月"],[22479,"辛亥","六月"],[22509,"辛亥","七月"],[22539,"辛亥","八月"],[22568,"辛亥","九月"],[22598,"辛亥","十月"],[22627,"辛亥","冬月"],[22657,"辛亥","臘月"],[22686,"壬子","正月"],[22716,"壬子","二月"],[22745,"壬子","三月"],[22774,"壬子","四月"],[22804,"壬子","五月"],[22833,"壬子","六月"],[22863,"壬子","七月"],[22893,"壬子","八月"],[22922,"壬子","九月"],[22952,"壬子","十月"],[22982,"壬子","冬月"],[23011,"壬子","臘月"],[23041,"癸丑","正月"],[23070,"癸丑","二月"],[23100,"癸丑","三月"],[23129,"癸丑","四月"],[23158,"癸丑","五月"],[23188,"癸丑","六月"],[23217,"癸丑","七月"],[23247,"癸丑","八月"],[23276,"癸丑","九月"],[23306,"癸丑","十月"],[23336,"癸丑","冬月"],[23366,"癸丑","閏冬月"],[23395,"癸丑","臘月"],[23425,"甲寅","正月"],[23454,"甲寅","二月"],[23484,"甲寅","三月"],[23513,"甲寅","四月"],[23542,"甲寅","五月"],[23572,"甲寅","六月"],[23601,"甲寅","七月"],[23631,"甲寅","八月"],[23660,"甲寅","九月"],[23690,"甲寅","十月"],[23720,"甲寅","冬月"],[23749,"甲寅","臘月"],[23779,"乙卯","正月"],[23809,"乙卯","二月"],[23838,"乙卯","三月"],[23868,"乙卯","四月"],[23897,"乙卯","五月"],[23926,"乙卯","六月"],[23956,"乙卯","七月"],[23985,"乙卯","八月"],[24014,"乙卯","九月"],[24044,"乙卯","十月"],[24074,"乙卯","冬月"],[24103,"乙卯","臘月"],[24133,"丙辰","正月"],[24163,"丙辰","二月"],[24193,"丙辰","三月"],[24222,"丙辰","四月"],[24252,"丙辰","五月"],[24281,"丙辰","六月"],[24310,"丙辰","閏六月"],[24340,"丙辰","七月"],[24369,"丙辰","八月"],[24398,"丙辰","九月"],[24428,"丙辰","十月"],[24457,"丙辰","冬月"],[24487,"丙辰","臘月"],[24517,"丁巳","正月"],[24547,"丁巳","二月"],[24577,"丁巳","三月"],[24606,"丁巳","四月"],[24636,"丁巳","五月"],[24665,"丁巳","六月"],[24694,"丁巳","七月"],[24724,"丁巳","八月"],[24753,"丁巳","九月"],[24782,"丁巳","十月"],[24812,"丁巳","冬月"],[24841,"丁巳","臘月"],[24871,"戊午","正月"],[24901,"戊午","二月"],[24931,"戊午","三月"],[24960,"戊午","四月"],[24990,"戊午","五月"],[25019,"戊午","六月"],[25049,"戊午","七月"],[25078,"戊午","八月"],[25108,"戊午","九月"],[25137,"戊午","十月"],[25166,"戊午","冬月"],[25196,"戊午","臘月"],[25225,"己未","正月"],[25255,"己未","二月"],[25285,"己未","三月"],[25314,"己未","四月"],[25344,"己未","五月"],[25374,"己未","閏五月"],[25403,"己未","六月"],[25433,"己未","七月"],[25462,"己未","八月"],[25492,"己未","九月"],[25521,"己未","十月"],[25551,"己未","冬月"],[25580,"己未","臘月"],[25609,"庚申","正月"],[25639,"庚申","二月"],[25668,"庚申","三月"],[25698,"庚申","四月"],[25728,"庚申","五月"],[25757,"庚申","六月"],[25787,"庚申","七月"],[25816,"庚申","八月"],[25846,"庚申","九月"],[25876,"庚申","十月"],[25905,"庚申","冬月"],[25935,"庚申","臘月"],[25964,"辛酉","正月"],[25993,"辛酉","二月"],[26023,"辛酉","三月"],[26052,"辛酉","四月"],[26082,"辛酉","五月"],[26111,"辛酉","六月"],[26141,"辛酉","七月"],[26171,"辛酉","八月"],[26200,"辛酉","九月"],[26230,"辛酉","十月"],[26260,"辛酉","冬月"],[26289,"辛酉","臘月"],[26319,"壬戌","正月"],[26348,"壬戌","二月"],[26378,"壬戌","閏二月"],[26407,"壬戌","三月"],[26436,"壬戌","四月"],[26466,"壬戌","五月"],[26495,"壬戌","六月"],[26525,"壬戌","七月"],[26554,"壬戌","八月"],[26584,"壬戌","九月"],[26614,"壬戌","十月"],[26643,"壬戌","冬月"],[26673,"壬戌","臘月"],[26703,"癸亥","正月"],[26732,"癸亥","二月"],[26762,"癸亥","三月"],[26791,"癸亥","四月"],[26820,"癸亥","五月"],[26850,"癸亥","六月"],[26879,"癸亥","七月"],[26908,"癸亥","八月"],[26938,"癸亥","九月"],[26968,"癸亥","十月"],[26997,"癸亥","冬月"],[27027,"癸亥","臘月"],[27057,"甲子","正月"],[27087,"甲子","二月"],[27116,"甲子","三月"],[27146,"甲子","四月"],[27175,"甲子","五月"],[27204,"甲子","六月"],[27234,"甲子","七月"],[27263,"甲子","閏七月"],[27292,"甲子","八月"],[27322,"甲子","九月"],[27351,"甲子","十月"],[27381,"甲子","冬月"],[27411,"甲子","臘月"],[27441,"乙丑","正月"],[27471,"乙丑","二月"],[27500,"乙丑","三月"],[27530,"乙丑","四月"],[27559,"乙丑","五月"],[27588,"乙丑","六月"],[27618,"乙丑","七月"],[27647,"乙丑","八月"],[27676,"乙丑","九月"],[27706,"乙丑","十月"],[27735,"乙丑","冬月"],[27765,"乙丑","臘月"],[27795,"丙寅","正月"],[27825,"丙寅","二月"],[27854,"丙寅","三月"],[27884,"丙寅","四月"],[27913,"丙寅","五月"],[27943,"丙寅","六月"],[27972,"丙寅","七月"],[28002,"丙寅","八月"],[28031,"丙寅","九月"],[28060,"丙寅","十月"],[28090,"丙寅","冬月"],[28119,"丙寅","臘月"],[28149,"丁卯","正月"],[28179,"丁卯","二月"],[28208,"丁卯","三月"],[28238,"丁卯","四月"],[28268,"丁卯","五月"],[28297,"丁卯","閏五月"],[28327,"丁卯","六月"],[28356,"丁卯","七月"],[28386,"丁卯","八月"],[28415,"丁卯","九月"],[28444,"丁卯","十月"],[28474,"丁卯","冬月"],[28503,"丁卯","臘月"],[28533,"戊辰","正月"],[28562,"戊辰","二月"],[28592,"戊辰","三月"],[28622,"戊辰","四月"],[28651,"戊辰","五月"],[28681,"戊辰","六月"],[28711,"戊辰","七月"],[28740,"戊辰","八月"],[28770,"戊辰","九月"],[28799,"戊辰","十月"],[28828,"戊辰","冬月"],[28858,"戊辰","臘月"],[28887,"己巳","正月"],[28917,"己巳","二月"],[28946,"己巳","三月"],[28976,"己巳","四月"],[29005,"己巳","五月"],[29035,"己巳","六月"],[29065,"己巳","七月"],[29094,"己巳","八月"],[29124,"己巳","九月"],[29154,"己巳","十月"],[29183,"己巳","冬月"],[29213,"己巳","臘月"],[29242,"庚午","正月"],[29271,"庚午","二月"],[29301,"庚午","三月"],[29330,"庚午","閏三月"],[29360,"庚午","四月"],[29389,"庚午","五月"],[29419,"庚午","六月"],[29448,"庚午","七月"],[29478,"庚午","八月"],[29508,"庚午","九月"],[29537,"庚午","十月"],[29567,"庚午","冬月"]];
+var DAY=86400000, week=['日','一','二','三','四','五','六'], enWeek=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], enMonth=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var stage=document.getElementById('stage'), mode='auto', lastDate='', weather=null, request=null, weatherTimer=null, weatherError=false;
+function el(id){return document.getElementById(id);}
+function set(id,value){el(id).textContent=value;}
+function pad(n){return n<10?'0'+n:String(n);}
+function taipei(){return new Date(Date.now()+8*3600000);}
+function iso(d){return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
+function safeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function safeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function lunar(d){
+ var day=Math.floor(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/DAY);
+ var y=d.getUTCFullYear();
+ if(y<2020||y>2050)return '農曆資料範圍 2020–2050';
+ var lo=0,hi=lunarMonths.length-1;
+ while(lo<hi){var mid=Math.ceil((lo+hi)/2);if(lunarMonths[mid][0]<=day)lo=mid;else hi=mid-1;}
+ var m=lunarMonths[lo],n=day-m[0]+1,c=['','一','二','三','四','五','六','七','八','九','十'];
+ if(n<1||n>30)return '農曆 —';
+ var name=n<=10?'初'+c[n]:n<20?'十'+c[n-10]:n===20?'二十':n<30?'廿'+c[n-20]:'三十';
+ return '農曆 '+m[1]+'年 '+m[2]+name;
+}
+function calendar(d){
+ var y=d.getUTCFullYear(),m=d.getUTCMonth(),day=d.getUTCDate(),start=new Date(Date.UTC(y,m,1)).getUTCDay(),count=new Date(Date.UTC(y,m+1,0)).getUTCDate(),rows=Math.ceil((start+count)/7),s='';
+ set('month',y+'年'+(m+1)+'月');
+ el('calendar').className='calendar'+(rows===6?' six':'');
+ for(var r=0;r<rows;r++){s+='<tr>';for(var i=0;i<7;i++){var n=r*7+i-start+1;var cls=(i===0||i===6?'weekend ':'')+(n===day?'today':'');s+='<td class="'+cls+'"><span>'+(n>=1&&n<=count?n:'')+'</span></td>';}s+='</tr>';}
+ el('days').innerHTML=s;
+}
+function fit(){
+ var w=window.innerWidth||document.documentElement.clientWidth,h=window.innerHeight||document.documentElement.clientHeight,s=Math.min(w/1024,h/768);
+ stage.style.left=Math.floor((w-1024*s)/2)+'px';stage.style.top=Math.floor((h-768*s)/2)+'px';
+ stage.style.webkitTransform=stage.style.transform='scale('+s+')';
+}
+function applyMode(d){var night=mode==='night'||(mode==='auto'&&(d.getUTCHours()>=21||d.getUTCHours()<7));stage.className=night?'night':'';set('mode',(night?'☾ ':'☀ ')+(mode==='auto'?'自動':mode==='night'?'夜間':'日間'));}
+function tick(){
+ var d=taipei(),id=iso(d);
+ set('clock',pad(d.getUTCHours())+':'+pad(d.getUTCMinutes()));set('seconds',':'+pad(d.getUTCSeconds()));
+ if(lastDate!==id){lastDate=id;set('date-zh',(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日・星期'+week[d.getUTCDay()]);set('date-en',enWeek[d.getUTCDay()]+', '+enMonth[d.getUTCMonth()]+' '+d.getUTCDate()+', '+d.getUTCFullYear());set('lunar',lunar(d));calendar(d);if(weather)renderWeather();else placeholders();}
+ applyMode(d);
+}
+function weatherKind(code){if(code===0)return 'sun';if(code===1||code===2)return 'partly';if(code===3)return 'cloud';if(code===45||code===48)return 'fog';if(code>=95)return 'storm';if((code>=71&&code<=77)||code===85||code===86)return 'snow';if((code>=51&&code<=67)||code===80||code===81||code===82)return 'rain';return 'unknown';}
+function weatherName(code){var k=weatherKind(code);return {sun:'晴朗',partly:'晴時多雲',cloud:'陰天',fog:'霧',rain:'有雨',snow:'下雪',storm:'雷雨',unknown:'待更新'}[k];}
+function icon(code,isDay){
+ var k=weatherKind(code),head='<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+ if(k==='unknown')return head+'<path d="M38 51H82" stroke="#777975" stroke-width="5" stroke-linecap="round"/></svg>';
+ var sun='<g stroke="#ffbc43" stroke-width="5" stroke-linecap="round"><path d="M79 8v9 M79 75v9 M41 46h9 M108 46h9 M52 19l7 7 M99 66l7 7 M52 73l7-7 M99 26l7-7"/><circle cx="79" cy="46" r="23" fill="#ffbc43" stroke="none"/></g>';
+ var moon='<path d="M90 11a29 29 0 1 0 23 47A29 29 0 0 1 90 11" fill="#efca83"/>';
+ var cloud='<path d="M27 78a21 21 0 0 1-2-42 28 28 0 0 1 52 2A21 21 0 0 1 89 78Z" fill="#eee9e1" stroke="#131516" stroke-width="2.5" stroke-linejoin="round"/>';
+ if(k==='sun'){return head+'<g transform="translate(-19,0)">'+(isDay===false?moon:sun)+'</g></svg>';}
+ if(k==='partly')return head+(isDay===false?moon:sun)+cloud+'</svg>';
+ if(k==='cloud')return head+'<g transform="translate(7,-4)">'+cloud+'</g></svg>';
+ if(k==='fog')return head+'<g transform="translate(7,-20)">'+cloud+'</g><path d="M24 68H95 M35 82H83" stroke="#a8b2bb" stroke-width="5" stroke-linecap="round"/></svg>';
+ var drops=k==='snow'?'<g fill="#aaddff"><circle cx="36" cy="85" r="4"/><circle cx="58" cy="91" r="4"/><circle cx="80" cy="85" r="4"/></g>':'<path d="M38 76l-5 11 M60 76l-5 11 M82 76l-5 11" stroke="#77bde6" stroke-width="5" stroke-linecap="round"/>';
+ if(k==='storm')drops='<path d="M65 68l-15 18h12l-5 14 21-21H65l7-11" fill="#ffbc43"/>';
+ return head+'<g transform="translate(7,-10)">'+cloud+'</g>'+drops+'</svg>';
+}
+function number(v){return typeof v==='number'&&isFinite(v)?Math.round(v):'—';}
+function forecastDate(offset){var d=taipei();return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+offset));}
+function drawForecast(data){
+ var out='';
+ for(var i=1;i<=5;i++){
+ var d=forecastDate(i),id=iso(d),idx=data?data.time.indexOf(id):-1;
+ var code=idx>=0?data.weather_code[idx]:null,hi=idx>=0?number(data.temperature_2m_max[idx]):'—',lo=idx>=0?number(data.temperature_2m_min[idx]):'—',rain=idx>=0?number(data.precipitation_probability_max[idx]):'—';
+ out+='<div class="forecast-item"><div><div class="forecast-day">週'+week[d.getUTCDay()]+'</div><div class="forecast-date">'+(d.getUTCMonth()+1)+'/'+d.getUTCDate()+'</div></div><div class="weather-icon">'+icon(code,true)+'</div><div><div class="forecast-hi orange">'+hi+'°C</div><div class="forecast-lo">'+lo+'°C</div><div class="forecast-rain">'+rain+'%</div></div></div>';
+ }
+ el('forecast').innerHTML=out;
+}
+function placeholders(){el('current-icon').innerHTML=icon(null,true);drawForecast(null);}
+function valid(data){return data&&data.current&&typeof data.current.temperature_2m==='number'&&typeof data.current.weather_code==='number'&&data.daily&&Array.isArray(data.daily.time)&&Array.isArray(data.daily.weather_code)&&Array.isArray(data.daily.temperature_2m_max)&&Array.isArray(data.daily.temperature_2m_min)&&Array.isArray(data.daily.precipitation_probability_max)&&Array.isArray(data.daily.sunrise)&&Array.isArray(data.daily.sunset)&&data.hourly&&Array.isArray(data.hourly.time)&&Array.isArray(data.hourly.precipitation_probability);}
+function renderWeather(){
+ if(!weather||!valid(weather.data))return;
+ var data=weather.data,c=data.current,daily=data.daily,now=taipei(),today=daily.time.indexOf(iso(now)),h=iso(now)+'T'+pad(now.getUTCHours())+':00',idx=data.hourly.time.indexOf(h);
+ set('current-temp',number(c.temperature_2m));set('current-desc',weatherName(c.weather_code));el('current-icon').innerHTML=icon(c.weather_code,c.is_day!==0);
+ set('humidity',number(c.relative_humidity_2m));set('rain',idx>=0?number(data.hourly.precipitation_probability[idx]):'—');
+ var rise=today>=0&&daily.sunrise[today]?daily.sunrise[today].slice(11,16):'—',fall=today>=0&&daily.sunset[today]?daily.sunset[today].slice(11,16):'—';
+ set('sun-times','日出 '+rise+'　日落 '+fall);
+ drawForecast(daily);
+ var old=Date.now()-weather.saved>30*60*1000||weatherError, t=new Date(weather.saved+8*3600000);
+ set('refresh',(old?'快取・':'最後更新：')+iso(t).replace(/-/g,'/')+' '+pad(t.getUTCHours())+':'+pad(t.getUTCMinutes())+(weatherError?' ↻':''));
+}
+function failed(){
+ weatherError=true;request=null;
+ if(weather)renderWeather();else{set('current-desc','天氣離線');set('refresh','連線失敗・點擊重試');}
+ schedule(5*60000);
+}
+function schedule(ms){clearTimeout(weatherTimer);weatherTimer=setTimeout(loadWeather,ms);}
+function loadWeather(){
+ if(request)return;clearTimeout(weatherTimer);set('refresh','更新天氣中…');
+ var xhr=new XMLHttpRequest();request=xhr;
+ var url='https://api.open-meteo.com/v1/forecast?latitude=25.01&longitude=121.46&current=temperature_2m,relative_humidity_2m,weather_code,is_day&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Asia%2FTaipei&forecast_days=7';
+ xhr.open('GET',url,true);xhr.timeout=15000;
+ xhr.onload=function(){if(xhr.status!==200){failed();return;}try{var d=JSON.parse(xhr.responseText);if(!valid(d))throw new Error('data');weather={data:d,saved:Date.now()};weatherError=false;safeSet('magic-clock-weather-v1',JSON.stringify(weather));request=null;renderWeather();schedule(15*60000);}catch(e){failed();}};
+ xhr.onerror=xhr.ontimeout=xhr.onabort=failed;
+ try{xhr.send();}catch(e){failed();}
+}
+var saved=safeGet('magic-clock-mode');if(saved==='day'||saved==='night'||saved==='auto')mode=saved;
+el('mode').onclick=function(){mode=mode==='auto'?'day':mode==='day'?'night':'auto';safeSet('magic-clock-mode',mode);applyMode(taipei());};
+el('refresh').onclick=loadWeather;
+try{var cached=JSON.parse(safeGet('magic-clock-weather-v1'));if(cached&&valid(cached.data)&&typeof cached.saved==='number'){weather=cached;renderWeather();}}catch(e){}
+window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,250);});window.addEventListener('online',loadWeather);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){fit();tick();if(!weather||Date.now()-weather.saved>15*60000)loadWeather();}});
+fit();tick();setInterval(tick,500);loadWeather();
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('./sw.js').catch(function(){});}
+})();
+</script>
+</body>
+</html>
