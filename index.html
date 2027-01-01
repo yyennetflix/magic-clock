@@ -365,10 +365,12 @@ function loadWeather(){
  try{xhr.send();}catch(e){failed();}
 }
 /* TWSE official daily data, no credentials or proxy; charts show actual recent closes. */
-var stockDefaults=['INDEX','2330','0050','00631L','','','','','','','',''],stockSlots=stockDefaults.slice(),stockCache={},stockErrors={},stockLoading={},stockOpen=false,stockBusy=false,stockRefreshAgain=false,stockLastAttempt=0,stockEdited=-1;
-var stockNames={INDEX:'台股加權指數','2330':'台積電','0050':'元大台灣50','00631L':'元大台灣50正2'};
+var stockDefaults=['INDEX','2330','0050','00631L','2454','00662','00670L','','','','',''],stockSlots=stockDefaults.slice(),stockCache={},stockErrors={},stockLoading={},stockOpen=false,stockBusy=false,stockRefreshAgain=false,stockLastAttempt=0,stockEdited=-1;
+var stockNames={INDEX:'台股加權指數','2330':'台積電','0050':'元大台灣50','00631L':'元大台灣50正2','2454':'聯發科','00662':'富邦NASDAQ','00670L':'富邦NASDAQ正2'};
 function validStockCode(s){return typeof s==='string'&&/^[0-9]{4,6}[A-Z]?$/.test(s);}
 try{var storedSlots=JSON.parse(safeGet('magic-stock-slots-v1'));if(Array.isArray(storedSlots)&&storedSlots.length===12){stockSlots=storedSlots.map(function(code,i){return i===0?'INDEX':validStockCode(code)?code:'';});}}catch(e){}
+/* One-time addition to saved layouts: use empty positions, never replace a user's selection. */
+if(safeGet('magic-stock-layout-v2')!=='1'){['2454','00662','00670L'].forEach(function(code){var empty=stockSlots.indexOf('');if(stockSlots.indexOf(code)===-1&&empty>=0)stockSlots[empty]=code;});safeSet('magic-stock-slots-v1',JSON.stringify(stockSlots));safeSet('magic-stock-layout-v2','1');}
 try{var storedStocks=JSON.parse(safeGet('magic-stock-data-v1'));if(storedStocks&&typeof storedStocks==='object')stockCache=storedStocks;}catch(e){}
 function stockEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function stockNum(s){var clean=String(s==null?'':s).replace(/,/g,'').trim();return /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(clean)?Number(clean):null;}
