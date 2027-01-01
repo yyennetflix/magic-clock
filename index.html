@@ -350,6 +350,9 @@ button.stock-card{cursor:pointer}
 .bedside-content{display:flex;flex-direction:column;align-items:center;justify-content:center;width:880px}
 .bedside-accessible{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .bedside-date{font-size:24px;line-height:32px;font-weight:550;letter-spacing:2px;color:#b4b1a9;margin-bottom:25px;text-align:center}
+/* The dimmer sits above the finished clock, keeping all of its materials
+   opaque and preserving tap-to-exit. No filters or extra render loop. */
+#bedside-dimmer{position:absolute;top:0;right:0;bottom:0;left:0;background:#000;opacity:0;z-index:3;pointer-events:none}
 .bedside-clock{width:100%;display:flex;align-items:center;justify-content:center;height:324px;margin:0}
 .bedside-flip-card{position:relative;display:block;width:378px;height:316px;flex:0 0 378px;border-radius:19px;background:#6e716d;-webkit-perspective:1100px;perspective:1100px;box-shadow:0 7px 0 #2b3031,0 10px 0 #111619,0 18px 40px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.2);transform:translateZ(0);-webkit-transform:translateZ(0)}
 .bedside-face{position:absolute;display:block;left:0;right:0;height:158px;overflow:hidden;text-align:center;font-family:Arial,Helvetica,sans-serif;color:#111517;font-weight:700;font-size:270px;letter-spacing:-12px;font-variant-numeric:tabular-nums;-webkit-backface-visibility:hidden;backface-visibility:hidden}
@@ -488,6 +491,20 @@ button.stock-card{cursor:pointer}
 .bedside-time-fields span{padding:0 10px;font-size:24px}
 .bedside-appearance-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
 .bedside-appearance-row select{width:240px;min-height:45px;font-size:20px;font-family:inherit}
+.bedside-brightness-row{display:flex;align-items:center;justify-content:space-between;margin:10px 0}
+.bedside-brightness-controls{display:flex;align-items:center;width:400px;min-width:0}
+.bedside-dialog #bedside-brightness{-webkit-appearance:none;appearance:none;flex:1;width:auto;min-width:0;height:44px;padding:0;margin:0;border:0;border-radius:0;background:transparent}
+#bedside-brightness::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#596064}
+#bedside-brightness::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-10px;border:1px solid #f7b487;border-radius:50%;background:#e68b58;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+#bedside-brightness::-moz-range-track{height:6px;border-radius:3px;background:#596064}
+#bedside-brightness::-moz-range-thumb{width:24px;height:24px;border:1px solid #f7b487;border-radius:50%;background:#e68b58}
+#bedside-brightness-value{width:65px;flex:0 0 65px;text-align:center;font-size:20px;font-variant-numeric:tabular-nums;color:#f2cfb9}
+.bedside-brightness-preview{display:block;position:relative;width:90px;flex:0 0 90px;height:36px;overflow:hidden;border-radius:5px;border:1px solid #414549;background:#090b0d;text-align:center;font:bold 24px/34px Arial,sans-serif;color:#111517}
+.bedside-brightness-preview.preview-soft{background:linear-gradient(#aaa99f,#858982)}
+.bedside-brightness-preview.preview-silver{background:linear-gradient(#f4f3ec,#c6c9c1)}
+.bedside-brightness-preview.preview-nixie{background:#000;color:#ffb55d;text-shadow:0 0 3px #ff9b2f,0 0 7px #ff7416;font-weight:400}
+#bedside-preview-dimmer{position:absolute;top:0;right:0;bottom:0;left:0;background:#000;opacity:0;pointer-events:none}
+
 .bedside-dialog .bedside-weather-option{font-size:20px;margin:12px 0 0}
 .bedside-note{font-size:16px;color:#b7b6ad;line-height:1.5;margin-top:13px}
 #bedside-message{min-height:26px;font-size:16px;color:#ff9693;margin-top:8px;line-height:26px}
@@ -534,7 +551,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.25</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.26</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
@@ -571,6 +588,7 @@ button.stock-card{cursor:pointer}
 <span class="bedside-forecast" id="bedside-forecast"></span>
 </span>
 </span></button>
+<div id="bedside-dimmer" aria-hidden="true"></div>
 </section>
 <div id="bedside-editor" role="dialog" aria-modal="true" aria-label="極簡床頭鐘設定" aria-hidden="true">
 <form class="stock-dialog bedside-dialog" id="bedside-form">
@@ -578,9 +596,10 @@ button.stock-card{cursor:pointer}
 <label class="bedside-enabled"><input id="bedside-enabled" type="checkbox">每天依設定時段自動切換</label>
 <div class="bedside-time-row"><span class="bedside-time-label">開始時間</span><div class="bedside-time-fields"><select id="bedside-start-hour" aria-label="開始時間 小時"></select><span>:</span><select id="bedside-start-minute" aria-label="開始時間 分鐘"></select></div></div>
 <div class="bedside-time-row"><span class="bedside-time-label">結束時間</span><div class="bedside-time-fields"><select id="bedside-end-hour" aria-label="結束時間 小時"></select><span>:</span><select id="bedside-end-minute" aria-label="結束時間 分鐘"></select></div></div>
-<div class="bedside-appearance-row"><label class="bedside-time-label" for="bedside-appearance">時鐘外觀</label><select id="bedside-appearance"><option value="soft">柔光銀灰・夜間翻頁</option><option value="silver">亮銀・復古翻頁</option><option value="nixie">輝光管・暖橘</option><option value="nixie-bright">輝光管・亮橘</option><option value="zen">日式禪風・木質</option><option value="rail">瑞士車站風・指針</option></select></div>
+<div class="bedside-appearance-row"><label class="bedside-time-label" for="bedside-appearance">時鐘外觀</label><select id="bedside-appearance"><option value="soft">柔光銀灰・夜間翻頁</option><option value="silver">亮銀・復古翻頁</option><option value="nixie">輝光管・橘光</option><option value="zen">日式禪風・木質</option><option value="rail">瑞士車站風・指針</option></select></div>
+<div class="bedside-brightness-row" id="bedside-brightness-row"><label class="bedside-time-label" for="bedside-brightness">顯示亮度</label><div class="bedside-brightness-controls"><input type="range" min="5" max="100" step="1" value="100" id="bedside-brightness"><span id="bedside-brightness-value">100%</span><span class="bedside-brightness-preview preview-soft" id="bedside-brightness-preview" aria-hidden="true">12:34<span id="bedside-preview-dimmer"></span></span></div></div>
 <label class="bedside-enabled bedside-weather-option"><input id="bedside-show-weather" type="checkbox">顯示日期、天氣與五日預報</label>
-<div class="bedside-note">使用台北時間，支援跨午夜。翻頁鐘每分鐘更新，輝光管和指針鐘每秒更新；輕觸回首頁，本次時段不再自動進入。外觀僅調整網頁顏色，不改變螢幕背光。</div>
+<div class="bedside-note">使用台北時間，支援跨午夜。翻頁鐘每分鐘更新，輝光管和指針鐘每秒更新；輕觸回首頁，本次時段不再自動進入。輝光管、柔光銀灰、亮銀分別記住顯示亮度（非螢幕背光）。</div>
 <div id="bedside-message" role="status"></div>
 <div class="stock-dialog-actions"><button type="button" id="bedside-cancel" class="stock-control">取消</button><button type="button" id="bedside-now" class="stock-control">儲存並立即開啟</button><button type="submit" class="stock-control save-stock">儲存</button></div>
 </form></div>
@@ -1431,14 +1450,28 @@ el('todo-back').onclick=el('stocks-back').onclick;
 /* Minute windows are evaluated in the existing fixed Taipei time, using
    half-open [start,end) intervals and a start-date key across midnight. */
 var BEDSIDE_KEY='magic-bedside-v1',BEDSIDE_DISMISS='magic-bedside-dismiss-v1',
- bedsidePrefs={enabled:true,start:1320,end:420,details:true,appearance:'soft'},bedsideDismissed=safeGet(BEDSIDE_DISMISS)||'',
+ bedsidePrefs={enabled:true,start:1320,end:420,details:true,appearance:'soft',brightness:{soft:100,silver:100,nixie:75}},bedsideDismissed=safeGet(BEDSIDE_DISMISS)||'',
  bedsideActive=false,bedsideEditing=false,bedsideManualUntil=0;
-function bedsideAppearance(value){return ['silver','nixie','nixie-bright','zen','rail'].indexOf(value)>=0?value:'soft';}
+function bedsideAppearance(value){if(value==='nixie-bright')return 'nixie';return ['silver','nixie','zen','rail'].indexOf(value)>=0?value:'soft';}
+function bedsideCanDim(appearance){return ['soft','silver','nixie'].indexOf(appearance)>=0;}
+function bedsideBrightnessValue(value,fallback){
+ return typeof value==='number'&&isFinite(value)?Math.max(5,Math.min(100,Math.round(value))):fallback;
+}
+function bedsideBrightnessMap(values,legacyAppearance){
+ values=values||{};
+ return {soft:bedsideBrightnessValue(values.soft,100),silver:bedsideBrightnessValue(values.silver,100),
+ nixie:bedsideBrightnessValue(values.nixie,legacyAppearance==='nixie-bright'?100:75)};
+}
+var bedsideDraftBrightness=null,bedsideDimLast=-1;
+function applyBedsideBrightness(){
+ var appearance=bedsidePrefs.appearance,value=bedsideCanDim(appearance)?bedsidePrefs.brightness[appearance]:100;
+ if(value!==bedsideDimLast){el('bedside-dimmer').style.opacity=String((100-value)/100);bedsideDimLast=value;}
+}
 function validBedsidePrefs(p){
  return p&&typeof p.enabled==='boolean'&&typeof p.start==='number'&&p.start%1===0&&p.start>=0&&p.start<1440&&typeof p.end==='number'&&p.end%1===0&&p.end>=0&&p.end<1440&&p.start!==p.end;
 }
 try{var storedBedside=JSON.parse(safeGet(BEDSIDE_KEY));if(validBedsidePrefs(storedBedside)){
- bedsidePrefs={enabled:storedBedside.enabled,start:storedBedside.start,end:storedBedside.end,details:storedBedside.details!==false,appearance:bedsideAppearance(storedBedside.appearance)};
+ bedsidePrefs={enabled:storedBedside.enabled,start:storedBedside.start,end:storedBedside.end,details:storedBedside.details!==false,appearance:bedsideAppearance(storedBedside.appearance),brightness:bedsideBrightnessMap(storedBedside.brightness,storedBedside.appearance)};
 }}catch(e){}
 var bedsideFlipValues={hour:'',minute:''},bedsideFlipTimers={hour:null,minute:null},bedsideClockStamp=null,bedsideWeatherKey='',nixieLast='',analogLast='';
 function bedsideSetFlip(which,value,animate){
@@ -1529,8 +1562,8 @@ function renderBedsideClock(d){
   }
   return;
  }
- if(bedsidePrefs.appearance==='nixie'||bedsidePrefs.appearance==='nixie-bright'){
-  var ss=pad(d.getUTCSeconds()),digits=hh+mm+ss,bright=bedsidePrefs.appearance==='nixie-bright';
+ if(bedsidePrefs.appearance==='nixie'){
+  var ss=pad(d.getUTCSeconds()),digits=hh+mm+ss,bright=true;
   if(digits!==nixieLast){
    for(var i=0;i<6;i++)if(digits.charAt(i)!==nixieLast.charAt(i))nixieDraw(i,digits.charAt(i),bright);
    nixieLast=digits;set('bedside-time',text+':'+ss);
@@ -1549,7 +1582,7 @@ function renderBedsideClock(d){
 function renderBedsideDetails(d){
  var data=weather&&valid(weather.data)?weather.data:null,c=data?data.current:{},daily=data?data.daily:null,
   kind=weatherKind(data?c.weather_code:null),local=iso(weatherNow(data)),stale=!!(data&&(weatherError||Date.now()-weather.saved>30*60000)),
-  skin=bedsidePrefs.appearance==='nixie-bright'?'bedside-nixie bedside-nixie-bright':'bedside-'+bedsideAppearance(bedsidePrefs.appearance),
+  skin=bedsidePrefs.appearance==='nixie'?'bedside-nixie bedside-nixie-bright':'bedside-'+bedsideAppearance(bedsidePrefs.appearance),
   sky=kind==='rain'||kind==='storm'||kind==='snow'?'wx-rain':kind==='cloud'||kind==='fog'?'wx-cloud':'wx-clear',
   cls=skin+' '+sky+(bedsidePrefs.details?'':' clock-only');
  if(el('bedside-view').className!==cls)el('bedside-view').className=cls;
@@ -1593,7 +1626,7 @@ function updateBedside(d){
   el('bedside-view').setAttribute('aria-hidden',show?'false':'true');el('clock-view').style.visibility=show?'hidden':'';
  }
  var clockHidden=show||!home?'true':'false';if(el('clock-view').getAttribute('aria-hidden')!==clockHidden)el('clock-view').setAttribute('aria-hidden',clockHidden);
- if(show){renderBedsideClock(d);renderBedsideDetails(d);}
+ if(show){applyBedsideBrightness();renderBedsideClock(d);renderBedsideDetails(d);}
 }
 function bedsideDismiss(){
  var d=taipei(),w=bedsideWindow(d);bedsideManualUntil=0;
@@ -1607,15 +1640,34 @@ function bedsideFill(which,minutes){
  el('bedside-'+which+'-hour').value=String(Math.floor(minutes/60));
  el('bedside-'+which+'-minute').value=String(minutes%60);
 }
+function showBedsideBrightness(){
+ var appearance=bedsideAppearance(el('bedside-appearance').value),supported=bedsideCanDim(appearance);
+ el('bedside-brightness-row').style.display=supported?'flex':'none';
+ if(!supported)return;
+ var value=bedsideDraftBrightness[appearance];
+ el('bedside-brightness').value=String(value);
+ el('bedside-brightness-preview').className='bedside-brightness-preview preview-'+appearance;
+ updateBedsideBrightnessDraft();
+}
+function updateBedsideBrightnessDraft(){
+ if(!bedsideDraftBrightness)return;
+ var appearance=bedsideAppearance(el('bedside-appearance').value);
+ if(!bedsideCanDim(appearance))return;
+ var value=bedsideBrightnessValue(Number(el('bedside-brightness').value),bedsideDraftBrightness[appearance]);
+ bedsideDraftBrightness[appearance]=value;
+ el('bedside-brightness').setAttribute('aria-valuetext',value+'%');
+ set('bedside-brightness-value',value+'%');
+ el('bedside-preview-dimmer').style.opacity=String((100-value)/100);
+}
 function openBedsideEditor(){
- bedsideEditing=true;
+ bedsideEditing=true;bedsideDraftBrightness=bedsideBrightnessMap(bedsidePrefs.brightness);
  el('bedside-enabled').checked=bedsidePrefs.enabled;
- el('bedside-show-weather').checked=bedsidePrefs.details;el('bedside-appearance').value=bedsidePrefs.appearance;
+ el('bedside-show-weather').checked=bedsidePrefs.details;el('bedside-appearance').value=bedsidePrefs.appearance;showBedsideBrightness();
  bedsideFill('start',bedsidePrefs.start);bedsideFill('end',bedsidePrefs.end);
  set('bedside-message','');el('bedside-editor').style.display='flex';el('bedside-editor').setAttribute('aria-hidden','false');
 }
 function closeBedsideEditor(){
- bedsideEditing=false;el('bedside-editor').style.display='none';el('bedside-editor').setAttribute('aria-hidden','true');
+ bedsideEditing=false;bedsideDraftBrightness=null;el('bedside-editor').style.display='none';el('bedside-editor').setAttribute('aria-hidden','true');
 }
 function selectedBedsideMinutes(which){
  var h=el('bedside-'+which+'-hour').value,m=el('bedside-'+which+'-minute').value;
@@ -1623,7 +1675,8 @@ function selectedBedsideMinutes(which){
  return +h*60+(+m);
 }
 function saveBedside(now){
- var next={enabled:!!el('bedside-enabled').checked,start:selectedBedsideMinutes('start'),end:selectedBedsideMinutes('end'),details:!!el('bedside-show-weather').checked,appearance:bedsideAppearance(el('bedside-appearance').value)};
+ updateBedsideBrightnessDraft();
+ var next={enabled:!!el('bedside-enabled').checked,start:selectedBedsideMinutes('start'),end:selectedBedsideMinutes('end'),details:!!el('bedside-show-weather').checked,appearance:bedsideAppearance(el('bedside-appearance').value),brightness:bedsideBrightnessMap(bedsideDraftBrightness||bedsidePrefs.brightness)};
  if(!validBedsidePrefs(next)){set('bedside-message','請選擇不同的開始與結束時間。');return;}
  try{localStorage.setItem(BEDSIDE_KEY,JSON.stringify(next));}catch(e){set('bedside-message','此瀏覽器暫時無法儲存設定，請確認本機儲存空間。');return;}
  if(next.start!==bedsidePrefs.start||next.end!==bedsidePrefs.end||next.enabled!==bedsidePrefs.enabled){
@@ -1635,6 +1688,9 @@ function saveBedside(now){
 }
 ['start','end'].forEach(function(which){el('bedside-'+which+'-hour').innerHTML=bedsideOptions(24);el('bedside-'+which+'-minute').innerHTML=bedsideOptions(60);});
 el('bedside-settings').onclick=openBedsideEditor;
+el('bedside-appearance').onchange=showBedsideBrightness;
+el('bedside-brightness').oninput=updateBedsideBrightnessDraft;
+el('bedside-brightness').onchange=updateBedsideBrightnessDraft;
 el('bedside-cancel').onclick=function(){closeBedsideEditor();updateBedside(taipei());};
 el('bedside-form').onsubmit=function(event){event.preventDefault();saveBedside(false);};
 el('bedside-now').onclick=function(){saveBedside(true);};
