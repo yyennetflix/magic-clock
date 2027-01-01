@@ -1,14 +1,10 @@
 {
   "stations": {
     "icrt": {
-      "title": "PEOPLE GET UP AND DRIVE YOUR FUNKY SOUL",
-      "artist": "JAMES BROWN",
-      "checked_at": 1798794926
+      "title": "ACROSS 110TH STREET",
+      "artist": "BOBBY WOMACK",
+      "checked_at": 1798795069
     },
-    "asia927": {
-      "title": "Go Go Fighting",
-      "artist": "杭士璇",
-      "checked_at": 1798794930
-    }
+    "asia927": null
   }
 }
