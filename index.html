@@ -24,38 +24,38 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 #mode{color:inherit;border:0;background:none;font:inherit;padding:0 10px 0 0;cursor:pointer;line-height:31px;touch-action:manipulation}
 #sun-times{margin-right:17px}
 .location{border-left:1px solid #777975;padding-left:17px}
-.columns{display:flex;margin-top:20px;height:657px}
+.columns{display:flex;margin-top:20px;height:603px}
 .left{width:52%;padding-right:5px;display:flex;flex-direction:column}
 .right{width:48%;padding-left:5px;display:flex;flex-direction:column}
 .panel{border:1.5px solid #777975;border-radius:11px;background:transparent;overflow:hidden}
-.clock-panel{height:375px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:4px}
+.clock-panel{height:350px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:4px}
 .clock-row{display:flex;align-items:baseline;justify-content:center;width:100%;white-space:nowrap}
 .clock{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:188px;letter-spacing:-13px;line-height:1.04;color:#ff773e;font-variant-numeric:tabular-nums}
 .seconds{font-family:Arial,Helvetica,sans-serif;font-size:44px;font-weight:700;margin-left:12px;letter-spacing:-2px}
 .orange{color:#ff773e}
 .date-zh{font-size:51px;font-weight:650;line-height:1.35;letter-spacing:-1px;margin-top:13px;white-space:nowrap}
 .date-en{font-family:Arial,Helvetica,sans-serif;font-size:26px;line-height:1.3;margin-top:4px}
-.weather-panel{height:272px;margin-top:10px;padding:20px 25px 16px}
-.weather-main{height:173px;display:flex;align-items:center}
-.weather-main .weather-icon{width:46%;height:155px;display:flex;align-items:center;justify-content:center}
+.weather-panel{height:243px;margin-top:10px;padding:16px 25px 12px}
+.weather-main{height:149px;display:flex;align-items:center}
+.weather-main .weather-icon{width:46%;height:142px;display:flex;align-items:center;justify-content:center}
 .weather-main .weather-icon svg{width:94%;height:94%}
-.weather-divider{height:140px;border-left:1px solid #777975;margin:0 22px 0 4px}
+.weather-divider{height:122px;border-left:1px solid #777975;margin:0 22px 0 4px}
 .temp{font-family:Arial,Helvetica,sans-serif;font-size:88px;line-height:1;white-space:nowrap;font-weight:bold;letter-spacing:-3px}
 .temp small{font-size:43px;letter-spacing:-1px;vertical-align:top;line-height:1.43}
 .desc{font-size:37px;line-height:1.3;font-weight:600;margin-top:7px}
-.wx-details{display:flex;align-items:center;justify-content:space-around;border-top:1px solid #777975;padding-top:19px;font-size:26px;white-space:nowrap;line-height:1.18}
+.wx-details{display:flex;align-items:center;justify-content:space-around;border-top:1px solid #777975;padding-top:15px;font-size:26px;white-space:nowrap;line-height:1.18}
 .wx-details>div{width:50%;text-align:center}
 .wx-details>div+div{border-left:1px solid #777975}
-.calendar-panel{height:348px;padding:12px 13px 14px}
-.month{font-size:38px;font-weight:650;text-align:center;line-height:1.3;letter-spacing:-1.5px;margin:0 0 8px}
+.calendar-panel{height:310px;padding:10px 13px 11px}
+.month{font-size:34px;font-weight:650;text-align:center;line-height:1.3;letter-spacing:-1.5px;margin:0 0 6px}
 .calendar{width:100%;border-collapse:collapse;table-layout:fixed;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans CJK TC",Arial,sans-serif}
-.calendar th,.calendar td{text-align:center;height:40px;font-size:25px;font-weight:550;line-height:1}
-.calendar th{height:35px;font-size:22px;padding-bottom:2px}
-.calendar td span{display:inline-block;width:42px;height:38px;line-height:38px}
-.calendar.six td{height:33px}.calendar.six td span{height:33px;line-height:33px;width:35px}
+.calendar th,.calendar td{text-align:center;height:37px;font-size:25px;font-weight:550;line-height:1}
+.calendar th{height:30px;font-size:22px;padding-bottom:2px}
+.calendar td span{display:inline-block;width:38px;height:35px;line-height:35px}
+.calendar.six td{height:30px}.calendar.six td span{height:29px;line-height:29px;width:31px}
 .weekend{color:#ff8281}
 .today span{border-radius:50%;background:#ff773e;color:#fff5e4}
-.forecast-panel{height:256px;margin-top:12px;padding:15px 7px;display:flex;align-items:stretch}
+.forecast-panel{height:252px;margin-top:12px;padding:15px 7px;display:flex;align-items:stretch}
 .forecast-item{width:20%;text-align:center;border-right:1px solid #777975;display:flex;align-items:center;flex-direction:column;justify-content:space-between;min-width:0;padding:2px 0 8px}
 .forecast-item:last-child{border-right:0}
 .forecast-day{font-size:21px;font-weight:600;white-space:nowrap}
@@ -68,6 +68,10 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 .footer a{color:inherit;text-decoration:none;opacity:.72}
 #refresh{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;line-height:18px}
 #stage.night .forecast-rain{color:#69777c}
+.daily-panel{height:62px;margin-top:10px;padding:0 22px;display:flex;align-items:center}
+.daily-label{flex:0 0 auto;padding-right:19px;margin-right:20px;border-right:1px solid #777975;font-size:22px;line-height:32px;font-weight:600;white-space:nowrap}
+.daily-quote{flex:1;min-width:0;text-align:center;font-size:26px;line-height:1.35;letter-spacing:.3px;font-weight:550;white-space:nowrap}
+#stage.night .daily-label{border-color:#383a3a}
 </style>
 </head>
 <body>
@@ -90,12 +94,14 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 <div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
+<section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
 </div>
 <script>
 (function(){
 'use strict';
 var lunarMonths=[[17902,"戊戌","臘月"],[17932,"己亥","正月"],[17962,"己亥","二月"],[17991,"己亥","三月"],[18021,"己亥","四月"],[18050,"己亥","五月"],[18080,"己亥","六月"],[18109,"己亥","七月"],[18138,"己亥","八月"],[18168,"己亥","九月"],[18197,"己亥","十月"],[18226,"己亥","冬月"],[18256,"己亥","臘月"],[18286,"庚子","正月"],[18315,"庚子","二月"],[18345,"庚子","三月"],[18375,"庚子","四月"],[18405,"庚子","閏四月"],[18434,"庚子","五月"],[18464,"庚子","六月"],[18493,"庚子","七月"],[18522,"庚子","八月"],[18552,"庚子","九月"],[18581,"庚子","十月"],[18611,"庚子","冬月"],[18640,"庚子","臘月"],[18670,"辛丑","正月"],[18699,"辛丑","二月"],[18729,"辛丑","三月"],[18759,"辛丑","四月"],[18788,"辛丑","五月"],[18818,"辛丑","六月"],[18847,"辛丑","七月"],[18877,"辛丑","八月"],[18906,"辛丑","九月"],[18936,"辛丑","十月"],[18965,"辛丑","冬月"],[18995,"辛丑","臘月"],[19024,"壬寅","正月"],[19054,"壬寅","二月"],[19083,"壬寅","三月"],[19113,"壬寅","四月"],[19142,"壬寅","五月"],[19172,"壬寅","六月"],[19202,"壬寅","七月"],[19231,"壬寅","八月"],[19261,"壬寅","九月"],[19290,"壬寅","十月"],[19320,"壬寅","冬月"],[19349,"壬寅","臘月"],[19379,"癸卯","正月"],[19408,"癸卯","二月"],[19438,"癸卯","閏二月"],[19467,"癸卯","三月"],[19496,"癸卯","四月"],[19526,"癸卯","五月"],[19556,"癸卯","六月"],[19585,"癸卯","七月"],[19615,"癸卯","八月"],[19645,"癸卯","九月"],[19674,"癸卯","十月"],[19704,"癸卯","冬月"],[19733,"癸卯","臘月"],[19763,"甲辰","正月"],[19792,"甲辰","二月"],[19822,"甲辰","三月"],[19851,"甲辰","四月"],[19880,"甲辰","五月"],[19910,"甲辰","六月"],[19939,"甲辰","七月"],[19969,"甲辰","八月"],[19999,"甲辰","九月"],[20028,"甲辰","十月"],[20058,"甲辰","冬月"],[20088,"甲辰","臘月"],[20117,"乙巳","正月"],[20147,"乙巳","二月"],[20176,"乙巳","三月"],[20206,"乙巳","四月"],[20235,"乙巳","五月"],[20264,"乙巳","六月"],[20294,"乙巳","閏六月"],[20323,"乙巳","七月"],[20353,"乙巳","八月"],[20382,"乙巳","九月"],[20412,"乙巳","十月"],[20442,"乙巳","冬月"],[20472,"乙巳","臘月"],[20501,"丙午","正月"],[20531,"丙午","二月"],[20560,"丙午","三月"],[20590,"丙午","四月"],[20619,"丙午","五月"],[20648,"丙午","六月"],[20678,"丙午","七月"],[20707,"丙午","八月"],[20736,"丙午","九月"],[20766,"丙午","十月"],[20796,"丙午","冬月"],[20826,"丙午","臘月"],[20856,"丁未","正月"],[20885,"丁未","二月"],[20915,"丁未","三月"],[20944,"丁未","四月"],[20974,"丁未","五月"],[21003,"丁未","六月"],[21032,"丁未","七月"],[21062,"丁未","八月"],[21091,"丁未","九月"],[21120,"丁未","十月"],[21150,"丁未","冬月"],[21180,"丁未","臘月"],[21209,"戊申","正月"],[21239,"戊申","二月"],[21269,"戊申","三月"],[21299,"戊申","四月"],[21328,"戊申","五月"],[21358,"戊申","閏五月"],[21387,"戊申","六月"],[21416,"戊申","七月"],[21446,"戊申","八月"],[21475,"戊申","九月"],[21504,"戊申","十月"],[21534,"戊申","冬月"],[21564,"戊申","臘月"],[21593,"己酉","正月"],[21623,"己酉","二月"],[21653,"己酉","三月"],[21682,"己酉","四月"],[21712,"己酉","五月"],[21741,"己酉","六月"],[21771,"己酉","七月"],[21800,"己酉","八月"],[21830,"己酉","九月"],[21859,"己酉","十月"],[21888,"己酉","冬月"],[21918,"己酉","臘月"],[21947,"庚戌","正月"],[21977,"庚戌","二月"],[22007,"庚戌","三月"],[22036,"庚戌","四月"],[22066,"庚戌","五月"],[22096,"庚戌","六月"],[22125,"庚戌","七月"],[22155,"庚戌","八月"],[22184,"庚戌","九月"],[22214,"庚戌","十月"],[22243,"庚戌","冬月"],[22273,"庚戌","臘月"],[22302,"辛亥","正月"],[22331,"辛亥","二月"],[22361,"辛亥","三月"],[22391,"辛亥","閏三月"],[22420,"辛亥","四月"],[22450,"辛亥","五月"],[22479,"辛亥","六月"],[22509,"辛亥","七月"],[22539,"辛亥","八月"],[22568,"辛亥","九月"],[22598,"辛亥","十月"],[22627,"辛亥","冬月"],[22657,"辛亥","臘月"],[22686,"壬子","正月"],[22716,"壬子","二月"],[22745,"壬子","三月"],[22774,"壬子","四月"],[22804,"壬子","五月"],[22833,"壬子","六月"],[22863,"壬子","七月"],[22893,"壬子","八月"],[22922,"壬子","九月"],[22952,"壬子","十月"],[22982,"壬子","冬月"],[23011,"壬子","臘月"],[23041,"癸丑","正月"],[23070,"癸丑","二月"],[23100,"癸丑","三月"],[23129,"癸丑","四月"],[23158,"癸丑","五月"],[23188,"癸丑","六月"],[23217,"癸丑","七月"],[23247,"癸丑","八月"],[23276,"癸丑","九月"],[23306,"癸丑","十月"],[23336,"癸丑","冬月"],[23366,"癸丑","閏冬月"],[23395,"癸丑","臘月"],[23425,"甲寅","正月"],[23454,"甲寅","二月"],[23484,"甲寅","三月"],[23513,"甲寅","四月"],[23542,"甲寅","五月"],[23572,"甲寅","六月"],[23601,"甲寅","七月"],[23631,"甲寅","八月"],[23660,"甲寅","九月"],[23690,"甲寅","十月"],[23720,"甲寅","冬月"],[23749,"甲寅","臘月"],[23779,"乙卯","正月"],[23809,"乙卯","二月"],[23838,"乙卯","三月"],[23868,"乙卯","四月"],[23897,"乙卯","五月"],[23926,"乙卯","六月"],[23956,"乙卯","七月"],[23985,"乙卯","八月"],[24014,"乙卯","九月"],[24044,"乙卯","十月"],[24074,"乙卯","冬月"],[24103,"乙卯","臘月"],[24133,"丙辰","正月"],[24163,"丙辰","二月"],[24193,"丙辰","三月"],[24222,"丙辰","四月"],[24252,"丙辰","五月"],[24281,"丙辰","六月"],[24310,"丙辰","閏六月"],[24340,"丙辰","七月"],[24369,"丙辰","八月"],[24398,"丙辰","九月"],[24428,"丙辰","十月"],[24457,"丙辰","冬月"],[24487,"丙辰","臘月"],[24517,"丁巳","正月"],[24547,"丁巳","二月"],[24577,"丁巳","三月"],[24606,"丁巳","四月"],[24636,"丁巳","五月"],[24665,"丁巳","六月"],[24694,"丁巳","七月"],[24724,"丁巳","八月"],[24753,"丁巳","九月"],[24782,"丁巳","十月"],[24812,"丁巳","冬月"],[24841,"丁巳","臘月"],[24871,"戊午","正月"],[24901,"戊午","二月"],[24931,"戊午","三月"],[24960,"戊午","四月"],[24990,"戊午","五月"],[25019,"戊午","六月"],[25049,"戊午","七月"],[25078,"戊午","八月"],[25108,"戊午","九月"],[25137,"戊午","十月"],[25166,"戊午","冬月"],[25196,"戊午","臘月"],[25225,"己未","正月"],[25255,"己未","二月"],[25285,"己未","三月"],[25314,"己未","四月"],[25344,"己未","五月"],[25374,"己未","閏五月"],[25403,"己未","六月"],[25433,"己未","七月"],[25462,"己未","八月"],[25492,"己未","九月"],[25521,"己未","十月"],[25551,"己未","冬月"],[25580,"己未","臘月"],[25609,"庚申","正月"],[25639,"庚申","二月"],[25668,"庚申","三月"],[25698,"庚申","四月"],[25728,"庚申","五月"],[25757,"庚申","六月"],[25787,"庚申","七月"],[25816,"庚申","八月"],[25846,"庚申","九月"],[25876,"庚申","十月"],[25905,"庚申","冬月"],[25935,"庚申","臘月"],[25964,"辛酉","正月"],[25993,"辛酉","二月"],[26023,"辛酉","三月"],[26052,"辛酉","四月"],[26082,"辛酉","五月"],[26111,"辛酉","六月"],[26141,"辛酉","七月"],[26171,"辛酉","八月"],[26200,"辛酉","九月"],[26230,"辛酉","十月"],[26260,"辛酉","冬月"],[26289,"辛酉","臘月"],[26319,"壬戌","正月"],[26348,"壬戌","二月"],[26378,"壬戌","閏二月"],[26407,"壬戌","三月"],[26436,"壬戌","四月"],[26466,"壬戌","五月"],[26495,"壬戌","六月"],[26525,"壬戌","七月"],[26554,"壬戌","八月"],[26584,"壬戌","九月"],[26614,"壬戌","十月"],[26643,"壬戌","冬月"],[26673,"壬戌","臘月"],[26703,"癸亥","正月"],[26732,"癸亥","二月"],[26762,"癸亥","三月"],[26791,"癸亥","四月"],[26820,"癸亥","五月"],[26850,"癸亥","六月"],[26879,"癸亥","七月"],[26908,"癸亥","八月"],[26938,"癸亥","九月"],[26968,"癸亥","十月"],[26997,"癸亥","冬月"],[27027,"癸亥","臘月"],[27057,"甲子","正月"],[27087,"甲子","二月"],[27116,"甲子","三月"],[27146,"甲子","四月"],[27175,"甲子","五月"],[27204,"甲子","六月"],[27234,"甲子","七月"],[27263,"甲子","閏七月"],[27292,"甲子","八月"],[27322,"甲子","九月"],[27351,"甲子","十月"],[27381,"甲子","冬月"],[27411,"甲子","臘月"],[27441,"乙丑","正月"],[27471,"乙丑","二月"],[27500,"乙丑","三月"],[27530,"乙丑","四月"],[27559,"乙丑","五月"],[27588,"乙丑","六月"],[27618,"乙丑","七月"],[27647,"乙丑","八月"],[27676,"乙丑","九月"],[27706,"乙丑","十月"],[27735,"乙丑","冬月"],[27765,"乙丑","臘月"],[27795,"丙寅","正月"],[27825,"丙寅","二月"],[27854,"丙寅","三月"],[27884,"丙寅","四月"],[27913,"丙寅","五月"],[27943,"丙寅","六月"],[27972,"丙寅","七月"],[28002,"丙寅","八月"],[28031,"丙寅","九月"],[28060,"丙寅","十月"],[28090,"丙寅","冬月"],[28119,"丙寅","臘月"],[28149,"丁卯","正月"],[28179,"丁卯","二月"],[28208,"丁卯","三月"],[28238,"丁卯","四月"],[28268,"丁卯","五月"],[28297,"丁卯","閏五月"],[28327,"丁卯","六月"],[28356,"丁卯","七月"],[28386,"丁卯","八月"],[28415,"丁卯","九月"],[28444,"丁卯","十月"],[28474,"丁卯","冬月"],[28503,"丁卯","臘月"],[28533,"戊辰","正月"],[28562,"戊辰","二月"],[28592,"戊辰","三月"],[28622,"戊辰","四月"],[28651,"戊辰","五月"],[28681,"戊辰","六月"],[28711,"戊辰","七月"],[28740,"戊辰","八月"],[28770,"戊辰","九月"],[28799,"戊辰","十月"],[28828,"戊辰","冬月"],[28858,"戊辰","臘月"],[28887,"己巳","正月"],[28917,"己巳","二月"],[28946,"己巳","三月"],[28976,"己巳","四月"],[29005,"己巳","五月"],[29035,"己巳","六月"],[29065,"己巳","七月"],[29094,"己巳","八月"],[29124,"己巳","九月"],[29154,"己巳","十月"],[29183,"己巳","冬月"],[29213,"己巳","臘月"],[29242,"庚午","正月"],[29271,"庚午","二月"],[29301,"庚午","三月"],[29330,"庚午","閏三月"],[29360,"庚午","四月"],[29389,"庚午","五月"],[29419,"庚午","六月"],[29448,"庚午","七月"],[29478,"庚午","八月"],[29508,"庚午","九月"],[29537,"庚午","十月"],[29567,"庚午","冬月"]];
 var DAY=86400000, week=['日','一','二','三','四','五','六'], enWeek=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], enMonth=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var dailyQuotes=["新的一年，把每一天過成自己喜歡的樣子。","慢一點也沒關係，只要你仍在前進。","平凡的日子，也值得用心收藏。","先完成今天的小事，明天才會更從容。","不必把每一步都走得完美，走下去就好。","把心放寬，好事才能有地方進來。","日子不是用來趕的，是用來好好過的。","別忘了，休息也是前進的一部分。","今天的微小努力，是明天的底氣。","給自己一點時間，答案會慢慢清楚。","認真生活，也記得為自己留一點空白。","真正的進步，常藏在沒人看見的日子裡。","有些風景，只有放慢腳步才看得見。","把握眼前的溫暖，不必等到一切都完美。","心中有方向，腳下的路就不會白走。","不急著成為誰，先好好做自己。","有勇氣重新開始，就是一種成長。","別讓昨天的遺憾，偷走今天的晴朗。","每一次嘗試，都讓你比昨天多懂一些。","珍惜願意陪你走一段路的人。","給生活一點秩序，也給心情一點自由。","不是每朵花都同時盛開，不用著急。","先照顧好自己，才有餘力擁抱世界。","小小的堅持，會帶來意想不到的變化。","能夠安心吃一頓飯，也是一種幸福。","不必事事如意，心安就很珍貴。","每個清晨，都是重新選擇的機會。","把複雜的事拆小，路就會變得清楚。","有些美好，不需要任何理由。","別怕走得慢，怕的是忘了為何出發。","把感謝說出口，讓溫暖有地方停留。","今天能做好的事，就值得認真對待。","真正重要的事，往往需要耐心。","不比較花開的時間，只欣賞自己的季節。","想念的人，就找機會問候一聲。","偶爾停下來，看看你已經走了多遠。","不一定每天都有收穫，但每天都能學習。","把心情整理好，再去面對新的挑戰。","留一點善意，也留一點給自己。","成功不只是一個結果，也是走過的每一步。","晴天適合出門，雨天也適合安靜。","把握此刻，比擔心尚未到來的時刻重要。","願你忙有所值，閒有所趣。","生活不必盛大，溫暖就很好。","懂得適時放下，才能騰出雙手迎接新的事物。","每個認真過的今天，都有自己的意義。","做不到全部，也可以先做好一件。","讓問題成為學習，而不是責怪自己的理由。","把時間留給值得的人，把心力留給重要的事。","有些事情不必立刻決定，慢慢想也很好。","每一天留下一點笑容，日子就更明亮。","不需要向所有人證明你走得多快。","簡單的日常，往往是最踏實的幸福。","不論天氣如何，都別忘了帶著好心情。","把每次挫折當成調整方向的提醒。","有能力說不，也是一種照顧自己。","忙碌之中，記得抬頭看看天空。","一步一步來，事情總會變得有眉目。","今天無須滿分，有進步就值得肯定。","把幸福放在當下，而不是遙遠的將來。","不必等風停了，才學著安穩地走。","心懷感謝，生活就多一點柔軟。","認真聽人說話，也是一種溫柔。","善待自己的努力，即使結果還沒出現。","願你做事有熱情，休息時有安心。","每一次深呼吸，都是重新整理自己的機會。","別因一次失敗，就忘了曾經的勇敢。","照顧好日常，夢想才有落腳的地方。","生活的節奏，可以由自己慢慢找回來。","心裡有光，便能看見平凡中的美好。","把每件小事做好，就在為未來鋪路。","慢慢累積，不必急著看見答案。","保持好奇，世界就不會只有一種樣子。","和喜歡的人分享日常，就是很好的時光。","今天的你，也值得被溫柔對待。","從能做到的地方開始，就是好開始。","順境記得珍惜，逆境記得照顧自己。","不是所有問題都要今天解決。","別把自己困在別人的期待裡。","多一點理解，少一點急著下結論。","有時最好的安排，是好好睡一覺。","願每個平凡的早晨，都有值得期待的事。","不要忽略那些悄悄支持你的人。","走自己的路，也欣賞別人的風景。","做決定前留一點安靜，心會更清楚。","在每個忙碌的日子裡，找一個放鬆的片刻。","讓好習慣成為照亮生活的小燈。","不必事事掌控，可以相信自己能夠應對。","把喜歡的事做久一點，生活便有更多樂趣。","願你在前進的同時，也懂得欣賞現在。"];
 var stage=document.getElementById('stage'), mode='auto', lastDate='', weather=null, request=null, weatherTimer=null, weatherError=false;
 function el(id){return document.getElementById(id);}
 function set(id,value){el(id).textContent=value;}
@@ -128,10 +134,14 @@ function fit(){
  stage.style.webkitTransform=stage.style.transform='scale('+s+')';
 }
 function applyMode(d){var night=mode==='night'||(mode==='auto'&&(d.getUTCHours()>=21||d.getUTCHours()<7));stage.className=night?'night':'';set('mode',(night?'☾ ':'☀ ')+(mode==='auto'?'自動':mode==='night'?'夜間':'日間'));}
+function dailyQuote(d){
+ var day=Math.floor(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/DAY),base=Math.floor(Date.UTC(2027,0,1)/DAY);
+ return dailyQuotes[((day-base)%dailyQuotes.length+dailyQuotes.length)%dailyQuotes.length];
+}
 function tick(){
  var d=taipei(),id=iso(d);
  set('clock',pad(d.getUTCHours())+':'+pad(d.getUTCMinutes()));set('seconds',':'+pad(d.getUTCSeconds()));
- if(lastDate!==id){lastDate=id;set('date-zh',(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日・星期'+week[d.getUTCDay()]);set('date-en',enWeek[d.getUTCDay()]+', '+enMonth[d.getUTCMonth()]+' '+d.getUTCDate()+', '+d.getUTCFullYear());set('lunar',lunar(d));calendar(d);if(weather)renderWeather();else placeholders();}
+ if(lastDate!==id){lastDate=id;set('date-zh',(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日・星期'+week[d.getUTCDay()]);set('date-en',enWeek[d.getUTCDay()]+', '+enMonth[d.getUTCMonth()]+' '+d.getUTCDate()+', '+d.getUTCFullYear());set('lunar',lunar(d));set('daily-quote',dailyQuote(d));calendar(d);if(weather)renderWeather();else placeholders();}
  applyMode(d);
 }
 function weatherKind(code){if(code===0)return 'sun';if(code===1||code===2)return 'partly';if(code===3)return 'cloud';if(code===45||code===48)return 'fog';if(code>=95)return 'storm';if((code>=71&&code<=77)||code===85||code===86)return 'snow';if((code>=51&&code<=67)||code===80||code===81||code===82)return 'rain';return 'unknown';}
