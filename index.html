@@ -92,7 +92,7 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 .daily-quote{flex:1;min-width:0;text-align:center;font-size:26px;line-height:1.35;letter-spacing:.3px;font-weight:550;white-space:nowrap}
 #stage.night .daily-label{border-color:#383a3a}
 /* In-app Taiwan watchlist; matches the Magic Clock palette. */
-#stocks-view{display:none;width:100%;height:100%}
+#stocks-view,#us-stocks-view,#news-view{display:none;width:100%;height:100%}
 .stock-header{height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #777975;padding:0 4px 11px}
 .stock-title{font-size:30px;font-weight:700;line-height:1}
 .stock-actions{display:flex;align-items:center}
@@ -125,15 +125,31 @@ button.stock-card{cursor:pointer}
 #stage.night .stock-empty{background:transparent}
 #stage.night .stock-meta,#stage.night .stock-footer,#stage.night .stock-code,#stage.night .stock-date{color:#757d7b}
 #stage.night .stock-up{color:#bc6662}#stage.night .stock-down{color:#538b66}
-#stock-editor{display:none;position:absolute;left:0;top:0;width:1024px;height:768px;background:rgba(0,0,0,.72);z-index:10;align-items:center;justify-content:center}
+#stock-editor,#us-editor{display:none;position:absolute;left:0;top:0;width:1024px;height:768px;background:rgba(0,0,0,.72);z-index:10;align-items:center;justify-content:center}
 .stock-dialog{width:460px;padding:24px;border:1px solid #858784;border-radius:13px;background:#202426;color:#f4e9d5}
 .stock-dialog h2{font-size:28px;margin:0 0 14px}
 .stock-dialog label{display:block;font-size:17px;margin-bottom:8px}
-.stock-dialog input{width:100%;border:1px solid #858784;border-radius:8px;background:#131516;color:#f4e9d5;padding:10px;font-size:24px;font-family:Arial,Helvetica,sans-serif}
+.stock-dialog input,.stock-dialog select{width:100%;border:1px solid #858784;border-radius:8px;background:#131516;color:#f4e9d5;padding:10px;font-size:24px;font-family:Arial,Helvetica,sans-serif}
 .stock-dialog-actions{margin-top:15px;display:flex;justify-content:flex-end}
 .stock-dialog-actions .stock-control{font-size:17px}
 .stock-dialog-actions .save-stock{background:#af582e;color:#fff}
-#stock-edit-message{min-height:24px;line-height:24px;font-size:15px;color:#ff9693;margin-top:5px}
+#stock-edit-message,#us-edit-message{min-height:24px;line-height:24px;font-size:15px;color:#ff9693;margin-top:5px}
+/* Focus headline list, shared tray styling and large touch targets. */
+.news-list{height:590px;display:flex;flex-direction:column}
+.news-row{display:flex;align-items:center;flex:1;min-height:0;border-bottom:1px solid #414747;padding:10px 12px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.news-row:active{background:#282c2d}
+.news-number{flex:0 0 43px;height:43px;line-height:43px;border-radius:8px;background:#353c3d;color:#f4e9d5;text-align:center;font-size:23px;font-weight:700;margin-right:19px}
+.news-content{flex:1;min-width:0}
+.news-headline{font-size:24px;font-weight:650;line-height:1.35;max-height:65px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word}
+.news-byline{font-size:15px;color:#a2aaa9;margin-top:6px;line-height:20px}
+.news-source{color:#e2b282;margin-right:12px}
+.news-footer{height:55px;display:flex;align-items:center;justify-content:space-between;padding:0 5px;font-size:16px;color:#a2aaa9}
+.news-footer a{color:inherit}
+.news-footer button:disabled{opacity:.35}
+.news-empty{display:flex;flex:1;align-items:center;justify-content:center;color:#a2aaa9;font-size:22px;text-align:center}
+#stage.night .news-row{border-color:#303333}
+#stage.night .news-number{background:#262c2d;color:#bcb5a9}
+#stage.night .news-byline{color:#8d9593}
 </style>
 </head>
 <body>
@@ -157,8 +173,8 @@ button.stock-card{cursor:pointer}
 <nav class="shortcut-panel" aria-label="常用捷徑">
 <a class="shortcut music" href="https://music.youtube.com/" target="_blank" rel="noopener" aria-label="開啟 YouTube Music"><span class="shortcut-icon" aria-hidden="true">♫</span><span class="shortcut-label">YT Music</span></a>
 <a class="shortcut tw" href="#stocks" aria-label="開啟今日台股觀察清單"><span class="shortcut-icon" aria-hidden="true">↗</span><span class="shortcut-label">今日台股</span></a>
-<a class="shortcut us" href="https://tw.stock.yahoo.com/world-indices/" target="_blank" rel="noopener" aria-label="開啟今日美股"><span class="shortcut-icon" aria-hidden="true">↗</span><span class="shortcut-label">今日美股</span></a>
-<a class="shortcut news" href="https://www.cna.com.tw/list/headlines.aspx" target="_blank" rel="noopener" aria-label="開啟今日頭條"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">今日頭條</span></a>
+<a class="shortcut us" href="#us-stocks" aria-label="開啟今日美股觀察清單"><span class="shortcut-icon" aria-hidden="true">↗</span><span class="shortcut-label">今日美股</span></a>
+<a class="shortcut news" href="#focus-news" aria-label="開啟焦點新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">焦點新聞</span></a>
 <span class="shortcut unassigned" aria-label="尚未設定的捷徑"><span class="shortcut-icon" aria-hidden="true">—</span></span>
 </nav>
 <div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
@@ -172,6 +188,25 @@ button.stock-card{cursor:pointer}
 <div class="stock-grid" id="stock-grid"></div>
 <div class="stock-footer"><span>點選自選格新增／編輯上市股票或 ETF</span><a href="https://www.twse.com.tw/" target="_blank" rel="noopener">資料來源：臺灣證券交易所・盤後行情</a></div>
 </section>
+<section id="us-stocks-view" aria-label="美股觀察清單" aria-hidden="true">
+<div class="stock-header"><div class="stock-title">美股觀察清單</div><div class="stock-actions"><button id="us-refresh" class="stock-control">更新行情</button><button id="us-back" class="stock-control">‹ 回到時鐘</button></div></div>
+<div class="stock-meta"><span id="us-date">美東最近交易日收盤</span><span id="us-status">近 20 個交易日走勢</span></div>
+<div class="stock-grid" id="us-grid"></div>
+<div class="stock-footer"><span>點選格子新增／編輯美股與 ETF</span><a href="https://finance.yahoo.com/" target="_blank" rel="noopener">資料來源：Yahoo Finance・收盤行情（非即時）</a></div>
+</section>
+<section id="news-view" aria-label="焦點新聞" aria-hidden="true">
+<div class="stock-header"><div class="stock-title">焦點新聞</div><div class="stock-actions"><button id="news-refresh" class="stock-control">更新新聞</button><button id="news-back" class="stock-control">‹ 回到時鐘</button></div></div>
+<div class="stock-meta"><span>ETtoday 東森新聞雲</span><span id="news-status">正在載入焦點新聞</span></div>
+<div class="news-list" id="news-list"></div>
+<div class="news-footer"><a href="https://www.ettoday.net/news/focus/%E7%84%A6%E9%BB%9E%E6%96%B0%E8%81%9E/" target="_blank" rel="noopener">前往 ETtoday 焦點新聞原頁 ↗</a><div class="stock-actions"><span id="news-page">1 / 1</span><button id="news-prev" class="stock-control">‹ 上一頁</button><button id="news-next" class="stock-control">下一頁 ›</button></div></div>
+</section>
+<div id="us-editor" role="dialog" aria-modal="true" aria-label="美股自選股票設定">
+<form class="stock-dialog" id="us-form">
+<h2>設定美股自選</h2><label for="us-input">選擇支援的指數、美股或 ETF</label><select id="us-input"></select>
+<div id="us-edit-message" role="status"></div>
+<div class="stock-dialog-actions"><button type="button" id="us-remove" class="stock-control">移除</button><button type="button" id="us-cancel" class="stock-control">取消</button><button type="submit" class="stock-control save-stock">儲存</button></div>
+</form>
+</div>
 <div id="stock-editor" role="dialog" aria-modal="true" aria-label="自選股票設定">
 <form class="stock-dialog" id="stock-form">
 <h2>設定自選股票</h2><label for="stock-input">上市股票或 ETF 代號（例如 2330、0050）</label><input id="stock-input" maxlength="7" type="text" autocorrect="off" autocapitalize="characters" autocomplete="off" placeholder="輸入股票代號">
@@ -359,8 +394,11 @@ function refreshStockData(){
  pump();
 }
 function syncStockView(){
- var open=location.hash==='#stocks';
- stockOpen=open;el('clock-view').style.display=open?'none':'block';el('stocks-view').style.display=open?'block':'none';el('stocks-view').setAttribute('aria-hidden',open?'false':'true');
+ var open=location.hash==='#stocks';usOpen=location.hash==='#us-stocks';newsOpen=location.hash==='#focus-news';
+ stockOpen=open;el('clock-view').style.display=open||usOpen||newsOpen?'none':'block';
+ [['stocks-view',open],['us-stocks-view',usOpen],['news-view',newsOpen]].forEach(function(v){el(v[0]).style.display=v[1]?'block':'none';el(v[0]).setAttribute('aria-hidden',v[1]?'false':'true');});
+ if(usOpen){renderUsGrid();if(!usAttempt||Date.now()-usAttempt>=5*60000)loadUs();}else closeUsEditor();
+ if(newsOpen){renderNews();if(!newsAttempt||Date.now()-newsAttempt>=5*60000)loadNews();}
  if(open){renderStockGrid();if(!stockLastAttempt||Date.now()-stockLastAttempt>=5*60000)refreshStockData();}
  else closeStockEditor();
 }
@@ -372,8 +410,69 @@ el('stock-remove').onclick=function(){if(stockEdited<1)return;stockSlots[stockEd
 el('stock-form').onsubmit=function(event){event.preventDefault();if(stockEdited<1)return;var code=el('stock-input').value.trim().toUpperCase();if(!validStockCode(code)){set('stock-edit-message','請輸入有效的上市股票或 ETF 代號。');return;}if(stockSlots.indexOf(code)!==-1&&stockSlots[stockEdited]!==code){set('stock-edit-message','這個代號已在清單中。');return;}stockSlots[stockEdited]=code;safeSet('magic-stock-slots-v1',JSON.stringify(stockSlots));closeStockEditor();refreshStockData();};
 el('stocks-back').onclick=function(){location.hash='';syncStockView();};
 el('stocks-refresh').onclick=refreshStockData;
-window.addEventListener('hashchange',syncStockView);window.addEventListener('online',function(){if(stockOpen)refreshStockData();});
-setInterval(function(){if(stockOpen&&Date.now()-stockLastAttempt>=15*60000)refreshStockData();},60000);
+/* Static snapshots: GitHub's public raw-file endpoint supports cross-origin
+   requests and scheduled commits need not rebuild Pages. The deployed
+   same-origin initial snapshot is a fallback. Never invent missing prices. */
+var usNames={'^DJI':'道瓊工業指數','^IXIC':'那斯達克綜合','^GSPC':'標普 500','^SOX':'費城半導體','AAPL':'蘋果','MSFT':'微軟','NVDA':'輝達','AMZN':'亞馬遜','GOOGL':'Alphabet','META':'Meta','TSLA':'特斯拉','AVGO':'博通','AMD':'超微','TSM':'台積電 ADR','MU':'美光','PLTR':'Palantir','SPY':'SPDR 標普500','QQQ':'Invesco QQQ','VOO':'Vanguard S&P 500','VTI':'Vanguard 全美股市','SOXX':'iShares 半導體','SMH':'VanEck 半導體','IWM':'羅素 2000 ETF','DIA':'道瓊 ETF'};
+var usDefaults=['^DJI','^IXIC','^GSPC','^SOX','','','','','','','',''],usSlots=usDefaults.slice(),usData=null,usOpen=false,usBusy=false,usError=false,usAttempt=0,usEdited=-1;
+var newsData=null,newsOpen=false,newsBusy=false,newsError=false,newsAttempt=0,newsPage=0;
+function knownUS(c){return typeof c==='string'&&Object.prototype.hasOwnProperty.call(usNames,c);}
+function validUS(d){if(!d||!d.symbols||typeof d.updated_at!=='string')return false;return Object.keys(d.symbols).some(function(k){return knownUS(k)&&validUSRecord(d.symbols[k]);});}
+function validUSRecord(rec){return rec&&Array.isArray(rec.rows)&&rec.rows.length>=2&&rec.rows.length<=20&&rec.rows.every(function(r){return r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&typeof r.price==='number'&&isFinite(r.price)&&r.price>0&&typeof r.change==='number'&&isFinite(r.change);});}
+function validNews(d){return d&&typeof d.updated_at==='string'&&Array.isArray(d.items)&&d.items.length>0&&d.items.every(function(n){return n&&typeof n.title==='string'&&typeof n.time==='string'&&typeof n.url==='string'&&/^https:\/\/[a-z0-9-]+\.ettoday\.net\/news\//i.test(n.url);});}
+try{var u=JSON.parse(safeGet('magic-us-slots-v1'));if(Array.isArray(u)&&u.length===12)usSlots=u.map(function(x){return knownUS(x)?x:'';});}catch(e){}
+try{var cachedUS=JSON.parse(safeGet('magic-us-market-v1'));if(validUS(cachedUS))usData=cachedUS;}catch(e){}
+try{var cachedNews=JSON.parse(safeGet('magic-focus-news-v1'));if(validNews(cachedNews))newsData=cachedNews;}catch(e){}
+function snapshot(file,validate,done){
+ var prefix='https://raw.githubusercontent.com/yyennetflix/magic-clock/main/',urls=[prefix+file,'./'+file],i=0;
+ function next(){
+ if(i>=urls.length){done(null,true);return;}
+ var req=new XMLHttpRequest(),fallback=i>0,finished=false,url=urls[i++]+'?t='+Math.floor(Date.now()/60000);
+ function fail(){if(!finished){finished=true;next();}}
+ try{req.open('GET',url,true);req.timeout=12000;req.onload=function(){if(req.status!==200){fail();return;}try{var data=JSON.parse(req.responseText);if(!validate(data)){fail();return;}if(!finished){finished=true;done(data,fallback);}}catch(e){fail();}};req.onerror=req.ontimeout=req.onabort=fail;req.send();}catch(e){fail();}
+ }
+ next();
+}
+function snapshotFresh(a,b){return !b||String(a.updated_at)>=String(b.updated_at);}
+function snapshotTime(d){if(!d)return '';var stamp=Date.parse(d.updated_at);if(!isFinite(stamp))return '';var t=new Date(stamp+8*3600000);return iso(t).slice(5).replace('-','/')+' '+pad(t.getUTCHours())+':'+pad(t.getUTCMinutes());}
+function snapshotOld(d,hours){var stamp=d?Date.parse(d.updated_at):NaN;return !isFinite(stamp)||Date.now()-stamp>hours*3600000;}
+function usCard(code,i){
+ if(!code)return '<div class="stock-slot"><button class="stock-card stock-empty" data-slot="'+i+'"><span class="stock-plus">+</span><span class="stock-add-label">新增自選</span></button></div>';
+ var rec=usData&&usData.symbols[code],row=validUSRecord(rec)?rec.rows[rec.rows.length-1]:null,pct=stockPct(row),cls=pct===null||pct===0?'stock-flat':pct>0?'stock-up':'stock-down',change=pct===null?'—':(pct>0?'▲ +':pct<0?'▼ ':'')+pct.toFixed(2)+'%';
+ var s='<div class="stock-slot"><button class="stock-card" data-slot="'+i+'"><div class="stock-card-head"><span class="stock-name">'+stockEsc(usNames[code])+'</span><span class="stock-change '+cls+'">'+change+'</span></div><div class="stock-value-row"><span class="stock-value">'+(code.charAt(0)==='^'?'':'<span class="stock-currency">US$</span>')+(row?stockFmt(row.price,2):'—')+'</span><span class="stock-code">'+stockEsc(code)+'</span></div>';
+ if(row)s+=stockSpark(rec.rows,cls)+'<div class="stock-date">'+stockEsc(row.date)+(usError?' · 快取':'')+'</div>';
+ else s+='<div class="stock-unavailable">'+(usBusy?'載入行情中…':'暫無收盤行情')+'</div>';
+ return s+'</button></div>';
+}
+function renderUsGrid(){
+ var latest='',s='';
+ for(var i=0;i<12;i++){var code=usSlots[i],rec=usData&&usData.symbols[code];s+=usCard(code,i);if(validUSRecord(rec)&&rec.rows[rec.rows.length-1].date>latest)latest=rec.rows[rec.rows.length-1].date;}
+ el('us-grid').innerHTML=s;set('us-date',latest?'美東最近交易日收盤：'+latest:'美東最近交易日收盤');
+ set('us-status',(usBusy?'更新中… · ':usError?'快取 · ':snapshotOld(usData,96)?'待更新 · ':'')+'近 20 個交易日走勢');
+}
+function loadUs(){if(usBusy)return;usBusy=true;usAttempt=Date.now();renderUsGrid();snapshot('us-market.json',validUS,function(data,fallback){usBusy=false;usError=!data||fallback;if(data&&snapshotFresh(data,usData)){usData=data;safeSet('magic-us-market-v1',JSON.stringify(data));}renderUsGrid();});}
+function closeUsEditor(){el('us-editor').style.display='none';usEdited=-1;}
+function editUsSlot(i){if(i<0||i>11)return;usEdited=i;var opts='<option value="">請選擇代號</option>';Object.keys(usNames).forEach(function(c){if(usSlots.indexOf(c)===-1||usSlots[i]===c)opts+='<option value="'+stockEsc(c)+'">'+stockEsc(usNames[c]+' ('+c+')')+'</option>';});el('us-input').innerHTML=opts;el('us-input').value=usSlots[i];el('us-remove').style.display=usSlots[i]?'inline-block':'none';set('us-edit-message','');el('us-editor').style.display='flex';}
+el('us-grid').onclick=function(event){var t=event.target;while(t&&t!==el('us-grid')){var slot=t.getAttribute&&t.getAttribute('data-slot');if(slot!==null&&slot!==undefined){editUsSlot(Number(slot));return;}t=t.parentNode;}};
+el('us-cancel').onclick=closeUsEditor;
+el('us-remove').onclick=function(){if(usEdited<0)return;usSlots[usEdited]='';safeSet('magic-us-slots-v1',JSON.stringify(usSlots));closeUsEditor();renderUsGrid();};
+el('us-form').onsubmit=function(event){event.preventDefault();if(usEdited<0)return;var c=el('us-input').value;if(!knownUS(c)){set('us-edit-message','請選擇有效代號。');return;}if(usSlots.indexOf(c)!==-1&&usSlots[usEdited]!==c){set('us-edit-message','這個代號已在清單中。');return;}usSlots[usEdited]=c;safeSet('magic-us-slots-v1',JSON.stringify(usSlots));closeUsEditor();renderUsGrid();};
+el('us-back').onclick=el('stocks-back').onclick;el('us-refresh').onclick=loadUs;
+function renderNews(){
+ var items=newsData?newsData.items:[],pages=Math.max(1,Math.ceil(items.length/6)),s='';newsPage=Math.min(newsPage,pages-1);
+ for(var i=newsPage*6;i<Math.min(newsPage*6+6,items.length);i++){
+ var n=items[i];s+='<a class="news-row" href="'+stockEsc(n.url)+'" target="_blank" rel="noopener"><span class="news-number">'+(i+1)+'</span><div class="news-content"><div class="news-headline">'+stockEsc(n.title)+'</div><div class="news-byline"><span class="news-source">ETtoday</span>'+stockEsc(n.time?'擷取時 '+n.time:'')+'</div></div></a>';
+ }
+ if(!s)s='<div class="news-empty">'+(newsBusy?'載入焦點新聞中…':'暫時無法取得新聞，請點更新或前往原網站。')+'</div>';
+ el('news-list').innerHTML=s;set('news-page',(newsPage+1)+' / '+pages);el('news-prev').disabled=newsPage===0;el('news-next').disabled=newsPage>=pages-1;
+ set('news-status',newsBusy?'更新中…':(newsError||snapshotOld(newsData,3)?'快取・':'')+(newsData?'台北時間更新 '+snapshotTime(newsData):'暫無資料'));
+}
+function loadNews(){if(newsBusy)return;newsBusy=true;newsAttempt=Date.now();renderNews();snapshot('focus-news.json',validNews,function(data,fallback){newsBusy=false;newsError=!data||fallback;if(data&&snapshotFresh(data,newsData)){newsData=data;safeSet('magic-focus-news-v1',JSON.stringify(data));}renderNews();});}
+el('news-prev').onclick=function(){if(newsPage>0){newsPage--;renderNews();}};
+el('news-next').onclick=function(){if(newsData&&(newsPage+1)*6<newsData.items.length){newsPage++;renderNews();}};
+el('news-back').onclick=el('stocks-back').onclick;el('news-refresh').onclick=loadNews;
+window.addEventListener('hashchange',syncStockView);window.addEventListener('online',function(){if(stockOpen)refreshStockData();if(usOpen)loadUs();if(newsOpen)loadNews();});
+setInterval(function(){if(stockOpen&&Date.now()-stockLastAttempt>=15*60000)refreshStockData();if(usOpen&&Date.now()-usAttempt>=15*60000)loadUs();if(newsOpen&&Date.now()-newsAttempt>=15*60000)loadNews();},60000);
 syncStockView();
 
 var saved=safeGet('magic-clock-mode');if(saved==='day'||saved==='night'||saved==='auto')mode=saved;
