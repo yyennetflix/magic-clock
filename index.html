@@ -23,29 +23,85 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 .header-right{display:flex;align-items:center;font-size:19px}
 #mode{color:inherit;border:0;background:none;font:inherit;padding:0 10px 0 0;cursor:pointer;line-height:31px;touch-action:manipulation}
 #sun-times{margin-right:17px}
-.location{border-left:1px solid #777975;padding-left:17px}
+.location{border:0;border-left:1px solid #777975;background:none;color:inherit;font:inherit;padding:0 0 0 13px;max-width:205px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:31px;cursor:pointer;touch-action:manipulation}
+#location-editor{display:none;position:absolute;left:0;top:0;width:1024px;height:768px;z-index:21;background:rgba(0,0,0,.74);align-items:center;justify-content:center}
+.location-dialog{width:570px;padding:20px 24px}
+.location-form-row{display:flex;align-items:center}
+.location-form-row input{flex:1;min-width:0;width:auto;font-family:inherit;font-size:22px}
+.location-form-row button{margin-left:8px;min-height:47px;background:#af582e;color:#fff;white-space:nowrap}
+.location-hint{font-size:15px;color:#aeb1ac;margin:9px 0}
+.location-results{display:flex;flex-wrap:wrap;max-height:360px;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;align-content:flex-start}
+.location-choice{width:calc(50% - 8px);min-height:51px;margin:4px;padding:6px 10px;display:flex;flex-direction:column;justify-content:center;background:#16191b;border:1px solid #646865;border-radius:7px;text-align:left;color:inherit;font:inherit;cursor:pointer;min-width:0}
+.location-choice b{font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.location-choice span{color:#aaa9a1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.location-choice.selected{border-color:#f49a64;background:#483124}
+#location-message{min-height:22px;font-size:15px;line-height:22px;color:#f4b78d;margin:5px 0 0}
+#stage.night .location{border-color:#383a3a}
 .columns{display:flex;margin-top:20px;height:603px}
 .left{width:52%;padding-right:5px;display:flex;flex-direction:column}
 .right{width:48%;padding-left:5px;display:flex;flex-direction:column}
 .panel{border:1.5px solid #777975;border-radius:11px;background:transparent;overflow:hidden}
-.clock-panel{height:350px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:4px}
+.overview-panel{height:286px;flex-shrink:0;padding:9px 15px 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 .clock-row{display:flex;align-items:baseline;justify-content:center;width:100%;white-space:nowrap}
-.clock{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:188px;letter-spacing:-13px;line-height:1.04;color:#ff773e;font-variant-numeric:tabular-nums}
-.seconds{font-family:Arial,Helvetica,sans-serif;font-size:44px;font-weight:700;margin-left:12px;letter-spacing:-2px}
+.clock{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:128px;letter-spacing:-8px;line-height:1.04;color:#ff773e;font-variant-numeric:tabular-nums}
+.seconds{font-family:Arial,Helvetica,sans-serif;font-size:33px;font-weight:700;margin-left:10px;letter-spacing:-1.5px}
 .orange{color:#ff773e}
-.date-zh{font-size:51px;font-weight:650;line-height:1.35;letter-spacing:-1px;margin-top:13px;white-space:nowrap}
-.date-en{font-family:Arial,Helvetica,sans-serif;font-size:26px;line-height:1.3;margin-top:4px}
-.weather-panel{height:243px;margin-top:10px;padding:16px 25px 12px}
-.weather-main{height:149px;display:flex;align-items:center}
-.weather-main .weather-icon{width:46%;height:142px;display:flex;align-items:center;justify-content:center}
-.weather-main .weather-icon svg{width:94%;height:94%}
-.weather-divider{height:122px;border-left:1px solid #777975;margin:0 22px 0 4px}
-.temp{font-family:Arial,Helvetica,sans-serif;font-size:88px;line-height:1;white-space:nowrap;font-weight:bold;letter-spacing:-3px}
-.temp small{font-size:43px;letter-spacing:-1px;vertical-align:top;line-height:1.43}
-.desc{font-size:37px;line-height:1.3;font-weight:600;margin-top:7px}
-.wx-details{display:flex;align-items:center;justify-content:space-around;border-top:1px solid #777975;padding-top:15px;font-size:26px;white-space:nowrap;line-height:1.18}
-.wx-details>div{width:50%;text-align:center}
-.wx-details>div+div{border-left:1px solid #777975}
+.date-zh{font-size:31px;font-weight:650;line-height:35px;letter-spacing:-.5px;white-space:nowrap}
+.date-en{font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:22px}
+.overview-weather{width:100%;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #777975;margin-top:9px;padding-top:5px;min-height:64px}
+.weather-main{display:flex;align-items:center;min-width:0;flex:1}
+.weather-main .weather-icon{width:79px;height:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:9px}
+.weather-main .weather-icon svg{width:100%;height:100%}
+.weather-divider{display:none}
+.temp{font-family:Arial,Helvetica,sans-serif;font-size:40px;line-height:1;white-space:nowrap;font-weight:bold;letter-spacing:-1.5px}
+.temp small{font-size:22px;letter-spacing:-.5px;vertical-align:top;line-height:1.6}
+.desc{font-size:19px;line-height:21px;font-weight:600;white-space:nowrap}
+.wx-details{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-left:1px solid #777975;padding-left:15px;font-size:18px;line-height:27px;white-space:nowrap;min-width:140px}
+#stage.night .overview-weather,#stage.night .dashboard-panel .board-head,#stage.night .board-foot,#stage.night .board-quote,#stage.night .board-news-row{border-color:#383a3a}
+.dashboard-panel{height:307px;margin-top:10px;flex-shrink:0;padding:10px 13px 8px;display:flex;flex-direction:column}
+.board-head{height:33px;flex-shrink:0;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid #414648;padding:0 0 7px}
+.board-heading{font-size:21px;font-weight:700;line-height:25px}
+.board-pause{height:28px;border:1px solid #666b6b;border-radius:6px;background:#24272a;color:inherit;padding:0 10px;font-weight:600;font-family:inherit;font-size:15px;line-height:25px;white-space:nowrap;touch-action:manipulation;cursor:pointer;margin-top:-3px}
+.board-tabs{display:flex;flex-shrink:0;height:34px;margin:5px -2px 4px}
+.board-tab{width:25%;height:33px;margin:0 2px;border:1px solid #555b5d;border-radius:6px;background:transparent;color:#aaa89f;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer;touch-action:manipulation;white-space:nowrap;padding:0}
+.board-tab.active{background:#463024;border-color:#df8a55;color:#ffc092}
+.board-data{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.board-quotes{display:flex;flex-wrap:wrap;align-content:stretch;height:100%;margin:0 -3px}
+.board-quote{width:50%;padding:3px 7px;border-bottom:1px solid #3e4443;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.board-quotes.dense .board-quote{height:25%;padding:1px 7px}.board-quotes.dense .board-quote-name,.board-quotes.dense .board-quote-change{line-height:17px}.board-quotes.dense .board-quote-price{font-size:21px;line-height:22px}
+.board-quotes.spacious .board-quote{height:50%;border:1px solid #3e4443}
+.board-quote-top,.board-quote-bottom{display:flex;align-items:baseline;justify-content:space-between;white-space:nowrap;min-width:0}
+.board-quote-name{font-size:15px;font-weight:650;overflow:hidden;text-overflow:ellipsis;min-width:0;margin-right:5px}
+.board-quote-change{font:700 15px/19px Arial,Helvetica,sans-serif;flex-shrink:0}
+.board-quote-price{font:700 23px/25px Arial,Helvetica,sans-serif;letter-spacing:-.4px}
+.board-quote-code{font-size:12px;color:#999b96;margin-left:5px}
+.board-quotes.spacious .board-quote-name{font-size:17px}
+.board-quotes.spacious .board-quote-price{font-size:28px;line-height:33px}
+.board-quotes.spacious .board-quote-change{font-size:17px}
+.board-quotes.spacious .board-quote{padding:7px 10px}
+.board-news-row{display:flex;flex-direction:column;justify-content:center;color:inherit;text-decoration:none;min-height:0;height:33.333%;padding:4px 2px;border-bottom:1px solid #414648}
+.board-news-row:last-child{border-bottom:0}
+.board-news-title{font-size:18px;line-height:22px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.board-news-time{font-size:13px;line-height:17px;color:#a6aaa5;margin-top:2px}
+.board-foot{height:28px;flex-shrink:0;border-top:1px solid #414648;padding-top:5px;display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
+.board-status{font-size:12px;color:#a6aaa5;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.board-more{font-size:15px;font-weight:650;text-decoration:none;color:#ffac76;margin-left:9px}
+.board-empty{font-size:19px;text-align:center;color:#b3b3ad;margin:auto;line-height:1.65;padding:12px}
+.board-radio{padding:8px 5px;display:flex;align-items:center;min-height:0}
+.board-radio-disc{width:78px;height:78px;flex-shrink:0;border:1px solid #a87455;background:#35271f;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 45px/1 Arial,Helvetica,sans-serif;color:#ffac76;margin-right:15px}
+.board-radio-text{min-width:0;flex:1;overflow:hidden}
+.board-radio-station{font-size:17px;font-weight:700;color:#ffac76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-radio-title{font-size:30px;line-height:34px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;margin:4px 0}
+.board-radio-artist{font-size:18px;line-height:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.board-radio-state{font-size:14px;line-height:20px;color:#aaa89f;margin-top:3px}
+.board-radio-actions{display:flex;flex-wrap:wrap;justify-content:center;margin-top:3px}
+.board-radio-link{font-size:15px;font-family:inherit;font-weight:600;text-decoration:none;border:1px solid #666b6b;background:#24272a;color:inherit;border-radius:6px;padding:5px 9px;margin:2px 3px;white-space:nowrap}
+#stage.night .board-tab.active{color:#bd875e;background:#33241c;border-color:#85583e}
+#stage.night .board-radio-disc{opacity:.55}
+#stage.night .board-radio-station,#stage.night .board-more{color:#b97c52}
+#stage.night .board-status,#stage.night .board-news-time,#stage.night .board-radio-state{color:#777b75}
+#stage.night .board-quote .stock-up{color:#ad5352}
+#stage.night .board-quote .stock-down{color:#58906a}
 .calendar-panel{height:246px;padding:8px 13px 8px}
 .month{font-size:29px;font-weight:650;text-align:center;line-height:34px;letter-spacing:-1px;margin:0 0 4px}
 .calendar{width:100%;border-collapse:collapse;table-layout:fixed;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans CJK TC",Arial,sans-serif}
@@ -235,16 +291,21 @@ button.stock-card{cursor:pointer}
 <body>
 <div id="stage">
 <div id="clock-view">
-<header><div id="lunar">農曆 —</div><div class="header-right"><button id="radio-clock-stop" aria-label="停止網路廣播">■ 停止廣播</button><button id="bedside-settings" type="button" aria-label="設定極簡床頭鐘模式" aria-haspopup="dialog">☾ 床頭鐘</button><button id="mode" title="切換自動／日間／夜間模式" aria-label="切換日夜模式">☀ 自動</button><span id="sun-times">日出 —　日落 —</span><span class="location">林口・新北市</span></div></header>
+<header><div id="lunar">農曆 —</div><div class="header-right"><button id="radio-clock-stop" aria-label="停止網路廣播">■ 停止廣播</button><button id="bedside-settings" type="button" aria-label="設定極簡床頭鐘模式" aria-haspopup="dialog">☾ 床頭鐘</button><button id="mode" title="切換自動／日間／夜間模式" aria-label="切換日夜模式">☀ 自動</button><span id="sun-times">日出 —　日落 —</span><button type="button" class="location" id="weather-location" aria-haspopup="dialog" aria-label="更換天氣地點">林口・新北市 ▾</button></div></header>
 <main class="columns">
 <div class="left">
-<section class="panel clock-panel" aria-label="現在時間">
+<section class="panel overview-panel" aria-label="現在時間與天氣">
 <div class="clock-row"><span class="clock" id="clock">00:00</span><span class="seconds orange" id="seconds">:00</span></div>
 <div class="date-zh" id="date-zh">—</div><div class="date-en" id="date-en">—</div>
-</section>
-<section class="panel weather-panel" aria-label="目前天氣">
+<div class="overview-weather" aria-label="目前天氣">
 <div class="weather-main"><div class="weather-icon" id="current-icon"></div><div class="weather-divider"></div><div><div class="temp"><span id="current-temp">—</span><small>°C</small></div><div class="desc" id="current-desc">載入中</div></div></div>
 <div class="wx-details"><div>濕度 <span id="humidity">—</span>%</div><div>降雨機率 <span id="rain">—</span>%</div></div>
+</div></section>
+<section class="panel dashboard-panel" aria-label="自動輪播資訊看板">
+<div class="board-head"><span class="board-heading">資訊看板</span><button type="button" id="board-pause" class="board-pause" aria-pressed="false" aria-label="暫停自動輪播">Ⅱ 暫停輪播</button></div>
+<nav class="board-tabs" aria-label="切換資訊看板"><button type="button" class="board-tab active" id="board-tab-0" aria-pressed="true">台股</button><button type="button" class="board-tab" id="board-tab-1" aria-pressed="false">美股</button><button type="button" class="board-tab" id="board-tab-2" aria-pressed="false">即時新聞</button><button type="button" class="board-tab" id="board-tab-3" aria-pressed="false">電台歌曲</button></nav>
+<div class="board-data" id="board-data"><div class="board-empty">載入行情中…</div></div>
+<div class="board-foot"><span class="board-status" id="board-status">最近交易日收盤</span><a class="board-more" href="#stocks" id="board-more">完整清單 ›</a></div>
 </section>
 </div>
 <div class="right">
@@ -262,6 +323,14 @@ button.stock-card{cursor:pointer}
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
 </div>
+<div id="location-editor" role="dialog" aria-modal="true" aria-label="更換天氣地點" aria-hidden="true">
+<div class="stock-dialog location-dialog"><h2>天氣地點</h2>
+<form id="location-form"><label for="location-input">搜尋城市、地區或英文地名</label><div class="location-form-row"><input id="location-input" type="search" maxlength="60" placeholder="例如：板橋、東京、Singapore" autocorrect="off" autocomplete="off"><button type="submit" class="stock-control">搜尋</button></div></form>
+<div class="location-hint">點選地點即更新現在天氣、五日預報與當地日出日落。時鐘仍採台北時間。</div>
+<div class="location-results" id="location-results"></div>
+<div id="location-message" role="status"></div>
+<div class="stock-dialog-actions"><button type="button" id="location-presets" class="stock-control">常用地點</button><button type="button" id="location-cancel" class="stock-control">關閉</button></div>
+</div></div>
 <section id="bedside-view" aria-hidden="true" aria-label="極簡床頭鐘">
 <button id="bedside-exit" type="button" aria-label="離開床頭鐘，回到完整時鐘"><span id="bedside-time">00:00</span></button>
 </section>
@@ -338,6 +407,29 @@ var lunarMonths=[[17902,"戊戌","臘月"],[17932,"己亥","正月"],[17962,"己
 var DAY=86400000, week=['日','一','二','三','四','五','六'], enWeek=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], enMonth=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var dailyQuotes=["新的一年，把每一天過成自己喜歡的樣子。","慢一點也沒關係，只要你仍在前進。","平凡的日子，也值得用心收藏。","先完成今天的小事，明天才會更從容。","不必把每一步都走得完美，走下去就好。","把心放寬，好事才能有地方進來。","日子不是用來趕的，是用來好好過的。","別忘了，休息也是前進的一部分。","今天的微小努力，是明天的底氣。","給自己一點時間，答案會慢慢清楚。","認真生活，也記得為自己留一點空白。","真正的進步，常藏在沒人看見的日子裡。","有些風景，只有放慢腳步才看得見。","把握眼前的溫暖，不必等到一切都完美。","心中有方向，腳下的路就不會白走。","不急著成為誰，先好好做自己。","有勇氣重新開始，就是一種成長。","別讓昨天的遺憾，偷走今天的晴朗。","每一次嘗試，都讓你比昨天多懂一些。","珍惜願意陪你走一段路的人。","給生活一點秩序，也給心情一點自由。","不是每朵花都同時盛開，不用著急。","先照顧好自己，才有餘力擁抱世界。","小小的堅持，會帶來意想不到的變化。","能夠安心吃一頓飯，也是一種幸福。","不必事事如意，心安就很珍貴。","每個清晨，都是重新選擇的機會。","把複雜的事拆小，路就會變得清楚。","有些美好，不需要任何理由。","別怕走得慢，怕的是忘了為何出發。","把感謝說出口，讓溫暖有地方停留。","今天能做好的事，就值得認真對待。","真正重要的事，往往需要耐心。","不比較花開的時間，只欣賞自己的季節。","想念的人，就找機會問候一聲。","偶爾停下來，看看你已經走了多遠。","不一定每天都有收穫，但每天都能學習。","把心情整理好，再去面對新的挑戰。","留一點善意，也留一點給自己。","成功不只是一個結果，也是走過的每一步。","晴天適合出門，雨天也適合安靜。","把握此刻，比擔心尚未到來的時刻重要。","願你忙有所值，閒有所趣。","生活不必盛大，溫暖就很好。","懂得適時放下，才能騰出雙手迎接新的事物。","每個認真過的今天，都有自己的意義。","做不到全部，也可以先做好一件。","讓問題成為學習，而不是責怪自己的理由。","把時間留給值得的人，把心力留給重要的事。","有些事情不必立刻決定，慢慢想也很好。","每一天留下一點笑容，日子就更明亮。","不需要向所有人證明你走得多快。","簡單的日常，往往是最踏實的幸福。","不論天氣如何，都別忘了帶著好心情。","把每次挫折當成調整方向的提醒。","有能力說不，也是一種照顧自己。","忙碌之中，記得抬頭看看天空。","一步一步來，事情總會變得有眉目。","今天無須滿分，有進步就值得肯定。","把幸福放在當下，而不是遙遠的將來。","不必等風停了，才學著安穩地走。","心懷感謝，生活就多一點柔軟。","認真聽人說話，也是一種溫柔。","善待自己的努力，即使結果還沒出現。","願你做事有熱情，休息時有安心。","每一次深呼吸，都是重新整理自己的機會。","別因一次失敗，就忘了曾經的勇敢。","照顧好日常，夢想才有落腳的地方。","生活的節奏，可以由自己慢慢找回來。","心裡有光，便能看見平凡中的美好。","把每件小事做好，就在為未來鋪路。","慢慢累積，不必急著看見答案。","保持好奇，世界就不會只有一種樣子。","和喜歡的人分享日常，就是很好的時光。","今天的你，也值得被溫柔對待。","從能做到的地方開始，就是好開始。","順境記得珍惜，逆境記得照顧自己。","不是所有問題都要今天解決。","別把自己困在別人的期待裡。","多一點理解，少一點急著下結論。","有時最好的安排，是好好睡一覺。","願每個平凡的早晨，都有值得期待的事。","不要忽略那些悄悄支持你的人。","走自己的路，也欣賞別人的風景。","做決定前留一點安靜，心會更清楚。","在每個忙碌的日子裡，找一個放鬆的片刻。","讓好習慣成為照亮生活的小燈。","不必事事掌控，可以相信自己能夠應對。","把喜歡的事做久一點，生活便有更多樂趣。","願你在前進的同時，也懂得欣賞現在。","早晨的第一口空氣，值得慢慢感受。","把桌面收乾淨，也替心情騰點空間。","一碗熱湯，能讓忙碌的日子柔和些。","從窗外的光線，讀出今天的不同。","好好洗個澡，把一天的疲憊留在水裡。","時鐘走得平穩，生活不必一直加速。","為自己泡杯茶，把這一刻還給自己。","晚餐桌上的笑聲，比精緻的菜單珍貴。","把鑰匙放回原處，明天少一分慌張。","一首喜歡的歌，足夠陪你走一段路。","留意巷口的花，它們正在悄悄改變。","即使行程很滿，仍可以好好吃早餐。","把窗戶打開，讓微風替房間換個心情。","今天買束花，並不需要特別的理由。","把尋常的午後，過成值得回味的時光。","路邊的樹影，也是城市送來的小禮物。","不被通知打擾的十分鐘，留給自己。","親手做好一件東西，日子就多了溫度。","安靜地喝完一杯水，再繼續忙碌。","回家時放慢腳步，讓心比人先到家。","黃昏的顏色，總能替一天畫上句點。","一個整齊的抽屜，也是一份小小成就。","記住今天聞到的香氣，留住這個季節。","每次散步，都能為熟悉的路找到新意。","在生活的縫隙裡，收藏幾個舒服的瞬間。","試著在還不確定時，也往前踏一步。","學會新的方法，比證明自己更有趣。","別讓準備的時間，悄悄取代開始的勇氣。","事情做得扎實，時間自然會給出回應。","想法寫在紙上，就有了可以行動的起點。","從自己能控制的部分開始改變。","今天不會的事，明天可以再練一次。","長路的第一步，從來不需要盛大的儀式。","調整方向不是退步，而是看清了路。","花點時間弄懂原因，比急著找答案重要。","不夠熟練的時候，更值得耐心練習。","把做錯的地方記下來，下次就有新選擇。","先問一個好問題，再尋找一個好答案。","累積本事的過程，不一定每次都有掌聲。","做事有條理，才有餘裕面對意外。","試過不同的路，才能知道哪條適合自己。","能承認不懂，是學習很好的開端。","先做一個可用的版本，再讓它慢慢變好。","遇到卡關時，換個角度也許就能通過。","想做的事情，從一個小小的承諾開始。","每次把話說清楚，也是在練習思考。","今天多一次嘗試，就多一種可能。","把難事分段完成，終點就不再遙遠。","別小看已經掌握的基本功。","努力的價值，不只在於最後的分數。","替家人留一盞燈，是最簡單的牽掛。","真正的陪伴，不一定要說很多話。","把別人的好放在心上，也記得回應。","有空時打通電話，別只在心裡惦記。","先讓對方說完，再決定怎麼回答。","願意一起吃飯的人，是生活中的福氣。","把承諾做到，勝過說得動聽。","留一張椅子，給想和你聊聊的人。","一句辛苦了，可能是別人期待的安慰。","不必每次都同意，仍能尊重彼此。","和家人共享平凡小事，就是珍貴的記憶。","笑著問候，也能讓陌生的早晨親切起來。","不懂對方的選擇時，先試著理解。","重要的人值得你放下手機，認真聽一會。","不吝嗇讚美，但也別勉強自己討好。","分享好消息的人，值得你真心替他開心。","誤會時願意開口，關係才能重新呼吸。","一頓飯的時間，也可以好好關心彼此。","記得別人的喜好，是一種細緻的溫柔。","能一起沉默而不尷尬的人，很難得。","請在忙碌中，替親近的人留一點時間。","溝通不是為了贏，而是讓彼此更靠近。","善意不需要熱烈，有時只是一句提醒。","把不知道的感受，試著說給對方聽。","慢慢了解一個人，比迅速評斷更有意思。","把自己的感受，當成值得聽見的聲音。","不是每場爭論，都值得耗費一整天。","給心情一個出口，不必急著要求答案。","知道何時停手，也是一種成熟。","允許自己偶爾沒有任何計畫。","別把別人的期待，當成自己的時間表。","保持界線，才有長久相處的舒適。","情緒來的時候，先陪自己待一會。","回顧事情時，記得也看見自己做對的部分。","把不屬於自己的責任，輕輕放回原處。","能夠坦然休息，也需要練習。","當心裡太擁擠，寫下來會清楚一點。","今天不想說話，也可以先安靜一下。","用適合自己的步調，走完需要走的路。","不被讚同時，仍可以好好對待自己。","留一些時間不做選擇，讓思緒慢慢沉澱。","找到舒服的界線，比追求完美的平衡實際。","別讓一件不順利的事，替整天命名。","對自己誠實，比表現得很堅強重要。","有些日子只要安穩度過，就已經很好。","休息不是欠誰的時間，而是照顧自己的方式。","適時把待辦清單收起來，看看身邊的人。","不用每一個空檔，都填上另一件事。","想清楚自己的需要，再安排下一步。","相較外界的喧鬧，內心的安靜更值得珍惜。","春天的新葉，提醒我們改變可以很輕柔。","雨聲落在窗邊，忙碌也有了柔軟的背景。","夏天的傍晚，適合在風裡慢慢走。","秋天的光，總像替熟悉的街道換了色彩。","冬日的暖陽，讓冷空氣也有幾分可愛。","天空每天都不同，不妨抬頭看一次。","遠方的山一直在，眼前的路慢慢走。","花不會催促自己盛開，我們也不必著急。","海風吹散雜念，也帶來一點遼闊。","等雲移開，看看原來被遮住的光。","細雨不必等停，也能有自己的節奏。","走進樹蔭裡，會發現喧囂也有邊界。","一片落葉的色彩，值得多看幾秒。","月亮沒有行程，卻每天都來到天空。","清晨街道的寧靜，讓城市顯得溫柔。","陽光穿過窗簾時，別忘了停下欣賞。","風經過樹梢的聲音，是免費的自然音樂。","季節交替，是日子沒有停在原地的證明。","一場午後雨，替天空洗出新的顏色。","傍晚的路燈亮起，就讓腳步慢下來吧。","夜空有時看不清星星，仍有自己的美。","沿著熟悉的河岸，也可以遇見新風景。","用心感受溫度，而不只是查看天氣。","冷天有暖意，熱天有微風，日子自有安排。","從大自然學習，安靜地完成自己的變化。","試著用不同顏色，替平凡的事物添點趣味。","看見老東西的新用途，是創造的樂趣。","把靈感記在隨手可見的地方。","不急著評價一個想法，先讓它長大一點。","翻開一本沒讀過的書，去別人的世界走走。","問問自己：這件事還能怎麼做？","好奇心會讓熟悉的生活重新變得有趣。","一張白紙，不必等到靈感完整才落筆。","願意拆開研究，就有機會找到新的解法。","作品不夠完美，也值得好好欣賞。","把喜歡的細節留下，做出自己的風格。","從小小的實驗裡，發現更大的可能。","少一點先入為主，多一點認真觀察。","一個奇怪的問題，也可能通往有趣的發現。","做些不為產出的事，讓想像力透口氣。","學會欣賞不同的審美，世界就寬了一些。","看著熟悉的物件，試想它還能成為什麼。","新點子不必立刻實現，先留一個位置給它。","真正的開心，是投入過程時忘了看時間。","把生活遇見的小發現，存成自己的素材。","一個小改動，常能帶來意想不到的方便。","允許靈感從不起眼的地方冒出來。","讀一篇陌生領域的文章，讓思緒換個方向。","平常就保持觀察，創意便不必等到特別時刻。","做出你自己喜歡的東西，就是值得的理由。","把最需要專注的事，留給精神最好的時刻。","知道今天的重點，才能安心放下次要的事。","開會前先想清楚，要一起解決什麼問題。","把事情交代明白，是對彼此時間的尊重。","忙到忘記方向時，不妨重新確認目標。","困難的任務，也可以由簡單的部分開頭。","將做過的經驗整理下來，方便未來使用。","比起忙碌的表象，真正的成果更值得在意。","把工作做好之外，也記得照顧自己的節奏。","每天結束前，為明天留一個清楚的起點。","善於求助不代表能力不足，而是懂得合作。","完成一段任務後，給自己一點喘息空間。","認真確認細節，能免去往後更多麻煩。","用清楚的問題，換取更有用的討論。","容易忘記的事，就交給筆記幫你記住。","把等待的時間拿來整理，而不是乾著急。","忙碌時更需要安排，不必什麼都同時進行。","今天把基礎做好，明天就有更多選擇。","留一點提前量，讓意外不必變成慌亂。","少一個不必要的步驟，多一分從容。","合作的價值，在於讓每個人都能發揮。","事情先分類，心裡就少了一團混亂。","把困難說清楚，解法往往就更容易出現。","以認真的態度完成，也以平常心接受結果。","踏實完成當下，讓下一個任務順利接續。","原本的計畫行不通，就替自己找個新入口。","生活需要調整時，別急著否定過去的努力。","逆風的時候，學會讓步伐更穩。","偶爾迷路也不奇怪，停下來看地圖就好。","尚未達成的目標，仍可以重新安排。","錯過一次機會，不代表未來沒有別的門。","做不下去時，暫時離開再回來也可以。","被打亂的節奏，可以一點一點找回來。","不要因為眼前的一段彎路，否定整趟旅程。","變動之中，先抓住自己能確認的事情。","勇氣有時不是迎上去，而是承認需要幫忙。","一段不如預期的經歷，也會留下有用的線索。","重新安排優先順序，讓下一次更合適。","放下不再適合的做法，才有空間接受新的。","先照顧當下的自己，未來可以慢慢規劃。","承認有限，反而能更清楚地用好手上的資源。","世界沒有照著劇本走，也不代表故事不好。","傷心的事情，允許它需要時間修復。","要走長遠的路，耐心比一時衝刺可靠。","有些答案，要在生活繼續之後才會出現。","遇到變化時，找回一件熟悉的小事。","就算今天的腳步不如昨日，也依然算數。","相信累積的經驗，並願意繼續修正。","把未完成的事，留給下一個有力氣的自己。","每一次重新站穩，都值得一份肯定。","享受擁有的東西，不必一直追逐下一樣。","好的生活，是能認出什麼對自己重要。","把時間用在心甘情願的事情上。","挑幾件真正喜歡的物品，好好使用它們。","日子裡的富足，也可以是一下午的安閒。","一個舒服的角落，比塞滿東西的房間珍貴。","沒有安排的假日，正好可以自由呼吸。","把日子過得有滋味，不需要繁複的形式。","適合自己的選擇，比流行的選項重要。","好好認識已經擁有的資源，也是一種智慧。","少一點匆忙購買，多一點認真挑選。","品味藏在細節裡，也藏在對事物的珍惜。","偶爾慢慢逛市場，看看季節送來的食材。","東西不一定要最新，合用才是關鍵。","一段不追趕時間的對話，非常奢侈也非常簡單。","留住心愛的老物件，讓它繼續參與生活。","善用手邊的小工具，比等待完美設備實際。","選擇讓自己自在的日常，而不是好看的表象。","用心照顧一件物品，也是在延長它的故事。","把喜歡的味道留給值得紀念的日子。","慢慢享受一頓飯，別讓它只是行程的空檔。","知道什麼已經足夠，心就有了休息的地方。","給自己留些安靜的時光，無須安排用途。","最好的回憶，往往不需要昂貴的準備。","日子不必一直加東西，也可以減少一些負擔。","把今天寫下幾句，留給未來的自己。","舊照片裡的笑容，提醒我們曾經多麼認真生活。","記住一段旅程的感受，而不只記得抵達過哪裡。","平常的對話，日後也許就是最想念的聲音。","時間帶走一些東西，也替我們留下經驗。","珍惜能和喜歡的人共享的普通星期天。","每天找一件值得記下的事。","故事不一定要轟轟烈烈，真實就很動人。","給自己寫一封信，日後再看看此刻的想法。","忙完之後回想，哪些片刻讓你真的快樂？","一張車票，也能喚醒一整段風景。","別只記得結果，也記住陪伴你的人。","在熟悉的地方拍張照片，看看歲月的變化。","新的記憶，從願意留意眼前開始。","把重要的日期記好，也留意尋常的每一天。","有些回憶不需要修飾，保持原樣就很美。","不妨重聽老朋友的故事，會有不同的理解。","人生許多轉折，當時看來只是平凡的一天。","把能做的事做好，不必預演每個未來。","有些願望會改變，請允許自己重新想像。","給喜歡的事物一點專注，它就有了停留的理由。","今天的日常，可能是明天想念的景象。","願意回頭整理，是為了帶著經驗繼續走。","時間沒有要求我們時時忙碌。","好好生活，便是給時間最真誠的回覆。","明天的天氣還不確定，今天仍能準備好心情。","願我們看到新的可能，也不忘珍惜現有的美好。","從心裡最想做的一件小事開始。","一個明亮的早晨，能帶來重新出發的氣息。","不必把未來想得很遠，先把眼前看清楚。","讓計畫為生活服務，而不是讓生活服從計畫。","願你遇到值得投入的事，也能享受完成後的休息。","保持期待，但也給結果留一些彈性。","明天有明天的安排，此刻只需要安然在這裡。","把想見的人約出來，讓期待成為真實的行動。","可以為未來努力，同時喜歡現在的自己。","願每一次出發，都帶著對世界的好奇。","一步步把想法實現，就能看見生活的變化。","為喜歡的明天，做一件今天能完成的小事。","把期待放在自己能努力的方向上。","希望不是保證，而是仍然願意往前看看。","給新的開始一點時間，讓它長成適合的樣子。","即使還看不見終點，也可以欣賞沿途。","帶著經驗迎接下一天，不必背著昨天的責備。","願每個夜晚，有值得放下的累與滿足的心。","不急著決定所有事情，也能迎接新的可能。","試著相信，平凡的努力會讓生活多些選擇。","願你在晴雨之間，都找到讓自己舒服的方式。","把今天的感謝帶到明天，讓日子延續溫暖。","回望一路的足跡，再帶著笑容開始新的循環。"];
 var stage=document.getElementById('stage'), mode='auto', lastDate='', weather=null, request=null, weatherTimer=null, weatherError=false;
+var LOCATION_KEY='magic-weather-place-v1',WEATHER_CACHE='magic-weather-data-v3',weatherLocalDate='',locationEditing=false,locationSearchSeq=0,locationChoices=[];
+var locationPresets=[
+ {name:'林口',region:'新北市',country:'台灣',lat:25.0764,lon:121.3782},
+ {name:'板橋',region:'新北市',country:'台灣',lat:25.01427,lon:121.46719},
+ {name:'台北市',region:'',country:'台灣',lat:25.05306,lon:121.52639},
+ {name:'桃園',region:'桃園市',country:'台灣',lat:24.99368,lon:121.29696},
+ {name:'台中市',region:'',country:'台灣',lat:24.1469,lon:120.6839},
+ {name:'台南市',region:'',country:'台灣',lat:22.99259,lon:120.20507},
+ {name:'高雄市',region:'',country:'台灣',lat:22.61626,lon:120.31333},
+ {name:'新竹市',region:'',country:'台灣',lat:24.80361,lon:120.96861},
+ {name:'基隆市',region:'',country:'台灣',lat:25.13089,lon:121.74094},
+ {name:'宜蘭',region:'宜蘭縣',country:'台灣',lat:24.757,lon:121.753},
+ {name:'花蓮',region:'花蓮縣',country:'台灣',lat:23.97694,lon:121.60444},
+ {name:'台東',region:'台東縣',country:'台灣',lat:22.75991,lon:121.14457},
+ {name:'屏東',region:'屏東縣',country:'台灣',lat:22.67135,lon:120.482}
+],weatherPlace=locationPresets[0];
+function validPlace(p){return p&&typeof p.name==='string'&&p.name.trim()&&p.name.length<=70&&typeof p.region==='string'&&p.region.length<=70&&typeof p.country==='string'&&p.country.length<=70&&typeof p.lat==='number'&&isFinite(p.lat)&&Math.abs(p.lat)<=90&&typeof p.lon==='number'&&isFinite(p.lon)&&Math.abs(p.lon)<=180;}
+function placeKey(p){return p.lat.toFixed(4)+','+p.lon.toFixed(4);}
+try{var savedPlace=JSON.parse(safeGet(LOCATION_KEY));if(validPlace(savedPlace))weatherPlace=savedPlace;}catch(e){}
+function weatherNow(data){var offset=data&&typeof data.utc_offset_seconds==='number'&&isFinite(data.utc_offset_seconds)?data.utc_offset_seconds:28800;return new Date(Date.now()+offset*1000);}
+function placeLabel(p){var region=p.region&&p.region!==p.name?p.region:(p.country!=='台灣'?p.country:'');return p.name+(region?'・'+region:'');}
+function updatePlaceLabel(){set('weather-location',placeLabel(weatherPlace)+' ▾');el('weather-location').setAttribute('title',placeLabel(weatherPlace)+'：點擊更換天氣地點');}
+
 function el(id){return document.getElementById(id);}
 function set(id,value){el(id).textContent=value;}
 function pad(n){return n<10?'0'+n:String(n);}
@@ -377,7 +469,7 @@ function tick(){
  var d=taipei(),id=iso(d);
  set('clock',pad(d.getUTCHours())+':'+pad(d.getUTCMinutes()));set('seconds',':'+pad(d.getUTCSeconds()));
  if(lastDate!==id){lastDate=id;set('date-zh',(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日・星期'+week[d.getUTCDay()]);set('date-en',enWeek[d.getUTCDay()]+', '+enMonth[d.getUTCMonth()]+' '+d.getUTCDate()+', '+d.getUTCFullYear());set('lunar',lunar(d));set('daily-quote',dailyQuote(d));calendar(d);if(weather)renderWeather();else placeholders();}
- applyMode(d);updateBedside(d);
+ if(weather&&iso(weatherNow(weather.data))!==weatherLocalDate)renderWeather();applyMode(d);updateBedside(d);dashboardTick();
 }
 function weatherKind(code){if(code===0)return 'sun';if(code===1||code===2)return 'partly';if(code===3)return 'cloud';if(code===45||code===48)return 'fog';if(code>=95)return 'storm';if((code>=71&&code<=77)||code===85||code===86)return 'snow';if((code>=51&&code<=67)||code===80||code===81||code===82)return 'rain';return 'unknown';}
 function weatherName(code){var k=weatherKind(code);return {sun:'晴朗',partly:'晴時多雲',cloud:'陰天',fog:'霧',rain:'有雨',snow:'下雪',storm:'雷雨',unknown:'待更新'}[k];}
@@ -396,7 +488,7 @@ function icon(code,isDay){
  return head+'<g transform="translate(7,-10)">'+cloud+'</g>'+drops+'</svg>';
 }
 function number(v){return typeof v==='number'&&isFinite(v)?Math.round(v):'—';}
-function forecastDate(offset){var d=taipei();return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+offset));}
+function forecastDate(offset){var d=weatherNow(weather&&weather.data);return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+offset));}
 function drawForecast(data){
  var out='';
  for(var i=1;i<=5;i++){
@@ -410,11 +502,11 @@ function placeholders(){el('current-icon').innerHTML=icon(null,true);drawForecas
 function valid(data){return data&&data.current&&typeof data.current.temperature_2m==='number'&&typeof data.current.weather_code==='number'&&data.daily&&Array.isArray(data.daily.time)&&Array.isArray(data.daily.weather_code)&&Array.isArray(data.daily.temperature_2m_max)&&Array.isArray(data.daily.temperature_2m_min)&&Array.isArray(data.daily.precipitation_probability_max)&&Array.isArray(data.daily.sunrise)&&Array.isArray(data.daily.sunset)&&data.hourly&&Array.isArray(data.hourly.time)&&Array.isArray(data.hourly.precipitation_probability);}
 function renderWeather(){
  if(!weather||!valid(weather.data))return;
- var data=weather.data,c=data.current,daily=data.daily,now=taipei(),today=daily.time.indexOf(iso(now)),h=iso(now)+'T'+pad(now.getUTCHours())+':00',idx=data.hourly.time.indexOf(h);
- set('current-temp',number(c.temperature_2m));set('current-desc',weatherName(c.weather_code));el('current-icon').innerHTML=icon(c.weather_code,c.is_day!==0);
+ var data=weather.data,c=data.current,daily=data.daily,now=weatherNow(data),today=daily.time.indexOf(iso(now)),h=iso(now)+'T'+pad(now.getUTCHours())+':00',idx=data.hourly.time.indexOf(h);
+ weatherLocalDate=iso(now);set('current-temp',number(c.temperature_2m));set('current-desc',weatherName(c.weather_code));el('current-icon').innerHTML=icon(c.weather_code,c.is_day!==0);
  set('humidity',number(c.relative_humidity_2m));set('rain',idx>=0?number(data.hourly.precipitation_probability[idx]):'—');
  var rise=today>=0&&daily.sunrise[today]?daily.sunrise[today].slice(11,16):'—',fall=today>=0&&daily.sunset[today]?daily.sunset[today].slice(11,16):'—';
- set('sun-times','日出 '+rise+'　日落 '+fall);
+ set('sun-times','日出 '+rise+'　日落 '+fall);el('sun-times').setAttribute('title',placeLabel(weatherPlace)+' 當地時間');
  drawForecast(daily);
  var old=Date.now()-weather.saved>30*60*1000||weatherError, t=new Date(weather.saved+8*3600000);
  set('refresh',(old?'快取・':'最後更新：')+iso(t).replace(/-/g,'/')+' '+pad(t.getUTCHours())+':'+pad(t.getUTCMinutes())+(weatherError?' ↻':''));
@@ -427,13 +519,63 @@ function failed(){
 function schedule(ms){clearTimeout(weatherTimer);weatherTimer=setTimeout(loadWeather,ms);}
 function loadWeather(){
  if(request)return;clearTimeout(weatherTimer);set('refresh','更新天氣中…');
- var xhr=new XMLHttpRequest();request=xhr;
- var url='https://api.open-meteo.com/v1/forecast?latitude=25.0764&longitude=121.3782&current=temperature_2m,relative_humidity_2m,weather_code,is_day&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Asia%2FTaipei&forecast_days=7';
- xhr.open('GET',url,true);xhr.timeout=15000;
- xhr.onload=function(){if(xhr.status!==200){failed();return;}try{var d=JSON.parse(xhr.responseText);if(!valid(d))throw new Error('data');weather={data:d,saved:Date.now()};weatherError=false;safeSet('magic-clock-weather-linkou-v2',JSON.stringify(weather));request=null;renderWeather();schedule(15*60000);}catch(e){failed();}};
- xhr.onerror=xhr.ontimeout=xhr.onabort=failed;
- try{xhr.send();}catch(e){failed();}
+ var xhr=new XMLHttpRequest(),key=placeKey(weatherPlace);request=xhr;
+ var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(weatherPlace.lat)+'&longitude='+encodeURIComponent(weatherPlace.lon)+'&current=temperature_2m,relative_humidity_2m,weather_code,is_day&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&forecast_days=7';
+ function current(){return request===xhr&&key===placeKey(weatherPlace);}
+ function fail(){if(current())failed();}
+ try{xhr.open('GET',url,true);xhr.timeout=15000;
+ xhr.onload=function(){if(!current())return;if(xhr.status!==200){fail();return;}try{var d=JSON.parse(xhr.responseText);if(!valid(d))throw new Error('data');weather={data:d,saved:Date.now(),place:key};weatherError=false;safeSet(WEATHER_CACHE,JSON.stringify(weather));request=null;renderWeather();schedule(15*60000);}catch(e){fail();}};
+ xhr.onerror=xhr.ontimeout=xhr.onabort=fail;xhr.send();}catch(e){fail();}
 }
+function restorePlaceWeather(){
+ try{var c=JSON.parse(safeGet(WEATHER_CACHE));if(c&&c.place===placeKey(weatherPlace)&&valid(c.data)&&typeof c.saved==='number'){weather=c;renderWeather();return;}}catch(e){}
+ // Only the original Linkou coordinates can reuse the legacy cache.
+ if(placeKey(weatherPlace)===placeKey(locationPresets[0]))try{var old=JSON.parse(safeGet('magic-clock-weather-linkou-v2'));if(old&&valid(old.data)&&typeof old.saved==='number'){weather=old;renderWeather();}}catch(e){}
+}
+function showLocationChoices(items,message){
+ locationChoices=items;var out='';
+ for(var i=0;i<items.length;i++){var p=items[i],sub=[p.region,p.country].filter(function(x){return x&&x!==p.name;}).join('・');out+='<button type="button" class="location-choice'+(placeKey(p)===placeKey(weatherPlace)?' selected':'')+'" data-location="'+i+'"><b>'+stockEsc(p.name)+'</b><span>'+stockEsc(sub||'目前選擇')+'</span></button>';}
+ el('location-results').innerHTML=out;set('location-message',message||'');
+}
+function openLocationEditor(){
+ locationEditing=true;locationSearchSeq++;el('location-editor').style.display='flex';el('location-editor').setAttribute('aria-hidden','false');el('location-input').value='';showLocationChoices(locationPresets,'常用地點');
+}
+function closeLocationEditor(){
+ locationEditing=false;locationSearchSeq++;el('location-editor').style.display='none';el('location-editor').setAttribute('aria-hidden','true');
+}
+function selectWeatherPlace(p){
+ if(!validPlace(p))return;closeLocationEditor();var same=placeKey(p)===placeKey(weatherPlace);weatherPlace=p;safeSet(LOCATION_KEY,JSON.stringify(p));updatePlaceLabel();
+ if(!same){
+  var oldRequest=request;request=null;if(oldRequest&&oldRequest.abort)try{oldRequest.abort();}catch(e){}
+  clearTimeout(weatherTimer);weather=null;weatherLocalDate='';weatherError=false;
+  set('current-temp','—');set('current-desc','載入中');set('humidity','—');set('rain','—');set('sun-times','日出 —　日落 —');placeholders();restorePlaceWeather();
+ }
+ loadWeather();
+}
+function normalizedPlace(q){return q.toLowerCase().replace(/臺/g,'台').replace(/[市區縣\s]/g,'');}
+function searchWeatherPlaces(q){
+ q=q.trim();if(!q){showLocationChoices(locationPresets,'常用地點');return;}
+ var seq=++locationSearchSeq,norm=normalizedPlace(q),matches=locationPresets.filter(function(p){return normalizedPlace(p.name)===norm||normalizedPlace(p.name+p.region)===norm||normalizedPlace(p.region+p.name)===norm;});
+ if(matches.length){showLocationChoices(matches,'選擇搜尋結果');return;}
+ if(q.length<2){showLocationChoices([],'請輸入至少兩個字元。');return;}
+ showLocationChoices([],'搜尋中…');
+ var xhr=new XMLHttpRequest(),finished=false,url='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=12&language=zh&format=json';
+ function done(ok){if(finished)return;finished=true;if(seq!==locationSearchSeq||!locationEditing)return;
+  if(!ok){showLocationChoices([],'搜尋暫時失敗，可改用常用地點。');return;}
+  try{var raw=JSON.parse(xhr.responseText).results||[],items=[],seen={};raw.forEach(function(x){
+   var country=x.country_code==='TW'?'台灣':String(x.country||x.country_code||'').slice(0,70),region=String(x.admin2||x.admin1||'').slice(0,70),name=String(x.name||'').slice(0,70);
+   var p={name:name,region:region===name?'':region,country:country,lat:x.latitude,lon:x.longitude};
+   if(validPlace(p)&&!seen[placeKey(p)]){seen[placeKey(p)]=true;items.push(p);}
+  });showLocationChoices(items,items.length?'確認城市與國家後選擇。':'找不到地點，請試更短的名稱或英文拼音。');}catch(e){showLocationChoices([],'搜尋暫時失敗，請重試。');}
+ }
+ try{xhr.open('GET',url,true);xhr.timeout=10000;xhr.onload=function(){done(xhr.status===200);};xhr.onerror=xhr.ontimeout=xhr.onabort=function(){done(false);};xhr.send();}catch(e){done(false);}
+}
+el('weather-location').onclick=openLocationEditor;
+el('location-cancel').onclick=closeLocationEditor;
+el('location-presets').onclick=function(){locationSearchSeq++;el('location-input').value='';showLocationChoices(locationPresets,'常用地點');};
+el('location-form').onsubmit=function(e){e.preventDefault();searchWeatherPlaces(el('location-input').value);try{el('location-input').blur();}catch(e){}};
+el('location-results').onclick=function(e){var t=e.target;while(t&&t!==el('location-results')){var n=t.getAttribute&&t.getAttribute('data-location');if(n!==null&&n!==undefined&&locationChoices[+n]){selectWeatherPlace(locationChoices[+n]);return;}t=t.parentNode;}};
+updatePlaceLabel();
 /* TWSE official daily data, no credentials or proxy; charts show actual recent closes. */
 var stockDefaults=['INDEX','2330','0050','00631L','2454','00662','00670L','','','','',''],stockSlots=stockDefaults.slice(),stockCache={},stockErrors={},stockLoading={},stockOpen=false,stockBusy=false,stockRefreshAgain=false,stockLastAttempt=0,stockEdited=-1;
 var stockNames={INDEX:'台股加權指數','2330':'台積電','0050':'元大台灣50','00631L':'元大台灣50正2','2454':'聯發科','00662':'富邦NASDAQ','00670L':'富邦NASDAQ正2'};
@@ -646,7 +788,7 @@ function clearRadioTimers(){
 }
 function releaseRadioAudio(){try{radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();}catch(e){}}
 function stopRadio(){
- radioRequest++;clearRadioTimers();radioActive=-1;radioPlaying=false;radioPlayingAt=0;radioRetryCount=0;radioPhase='idle';radioStatus='';
+ radioRequest++;clearRadioTimers();boardResetRadio('');radioActive=-1;radioPlaying=false;radioPlayingAt=0;radioRetryCount=0;radioPhase='idle';radioStatus='';
  releaseRadioAudio();renderRadio();
 }
 function radioBlock(seq){
@@ -675,7 +817,7 @@ function radioWatch(seq){
 }
 function connectRadio(i,automatic){
  var rec=getRadio(radioSlots[i]);if(!rec){stopRadio();return;}
- clearRadioTimers();var seq=++radioRequest;radioPlaying=false;radioPlayingAt=0;radioActive=i;
+ clearRadioTimers();var seq=++radioRequest;radioPlaying=false;radioPlayingAt=0;boardResetRadio('');radioActive=i;
  radioPhase='connecting';radioStatus=automatic?'正在自動重連…':'連線中…';
  releaseRadioAudio();
  if(navigator.onLine===false){radioFailure(seq);return;}
@@ -833,8 +975,8 @@ function nextBedsideEnd(d){
 function updateBedside(d){
  var home=el('clock-view').style.display!=='none';
  if(bedsideManualUntil&&d.getTime()>=bedsideManualUntil)bedsideManualUntil=0;
- if(!home){bedsideManualUntil=0;if(bedsideEditing)closeBedsideEditor();}
- var w=bedsideWindow(d),show=home&&!bedsideEditing&&(bedsideManualUntil>0||!!(w&&w!==bedsideDismissed));
+ if(!home){bedsideManualUntil=0;if(bedsideEditing)closeBedsideEditor();if(locationEditing)closeLocationEditor();}
+ var w=bedsideWindow(d),show=home&&!bedsideEditing&&!locationEditing&&(bedsideManualUntil>0||!!(w&&w!==bedsideDismissed));
  if(show!==bedsideActive){
   bedsideActive=show;el('bedside-view').style.display=show?'block':'none';
   el('bedside-view').setAttribute('aria-hidden',show?'false':'true');el('clock-view').style.visibility=show?'hidden':'';
@@ -885,6 +1027,111 @@ el('bedside-cancel').onclick=function(){closeBedsideEditor();updateBedside(taipe
 el('bedside-form').onsubmit=function(event){event.preventDefault();saveBedside(false);};
 el('bedside-now').onclick=function(){saveBedside(true);};
 el('bedside-exit').onclick=bedsideDismiss;
+/* Compact home-only information dashboard. Reuse the user's watchlists,
+   news snapshots and radio player; only refresh the visible type. */
+var BOARD_PERIOD=20000,BOARD_REFRESH=15*60000,boardPage=0,boardPaused=false,
+ boardNext=0,boardVisible=false,boardLastRender=0,boardMarkup='',boardStatus='',
+ boardRoutes=['#stocks','#us-stocks','#latest-news','#radio'],
+ boardLinks=['完整清單 ›','完整清單 ›','更多新聞 ›','選擇電台 ›'],
+ boardRadioId='',boardRadioSeq=0,boardRadioTry=0,boardRadioSong=null,boardRadioBusy=false,boardRadioFailed=false;
+function dashboardIsVisible(){return el('clock-view').style.display!=='none'&&!bedsideActive&&!bedsideEditing&&!locationEditing&&!document.hidden;}
+function dashboardPage(n){
+ boardPage=(n+4)%4;boardNext=Date.now()+BOARD_PERIOD;
+ for(var i=0;i<4;i++){var b=el('board-tab-'+i);b.className='board-tab'+(i===boardPage?' active':'');b.setAttribute('aria-pressed',i===boardPage?'true':'false');}
+ el('board-more').setAttribute('href',boardRoutes[boardPage]);set('board-more',boardLinks[boardPage]);
+ boardLastRender=0;dashboardTick(true);
+}
+for(var bi=0;bi<4;bi++){(function(i){el('board-tab-'+i).onclick=function(){dashboardPage(i);};})(bi);}
+el('board-pause').onclick=function(){
+ boardPaused=!boardPaused;boardNext=Date.now()+BOARD_PERIOD;
+ set('board-pause',boardPaused?'▶ 恢復輪播':'Ⅱ 暫停輪播');el('board-pause').setAttribute('aria-pressed',boardPaused?'true':'false');el('board-pause').setAttribute('aria-label',boardPaused?'恢復自動輪播':'暫停自動輪播');
+};
+function dashboardQuotes(us){
+ var codes=(us?usSlots:stockSlots).filter(function(c){return !!c;}).slice(0,8),out='',latest='',mixed=false,missing=false,hasError=false;
+ for(var i=0;i<codes.length;i++){
+  var c=codes[i],rec=us?usData&&usData.symbols[c]:stockCache[c],row=rec&&Array.isArray(rec.rows)&&rec.rows.length?rec.rows[rec.rows.length-1]:null,pct=stockPct(row),cls=pct===null||pct===0?'stock-flat':pct>0?'stock-up':'stock-down',
+   name=us?usNames[c]:(stockNames[c]||(rec&&rec.name)||c),code=c==='INDEX'?'TAIEX':c;
+  if(row&&row.date){if(latest&&row.date!==latest)mixed=true;if(row.date>latest)latest=row.date;}else missing=true;
+  if(!us&&stockErrors[c])hasError=true;
+  out+='<div class="board-quote"><div class="board-quote-top"><span class="board-quote-name" title="'+stockEsc(name)+'">'+stockEsc(name)+'</span><span class="board-quote-change '+cls+'">'+(pct===null?'—':(pct>0?'+':'')+pct.toFixed(2)+'%')+'</span></div><div class="board-quote-bottom"><span class="board-quote-price">'+(row?stockFmt(row.price,2):'—')+'</span><span class="board-quote-code">'+stockEsc(code)+'</span></div></div>';
+ }
+ var busy=us?usBusy:stockBusy,status=(us?'美東':'台股')+'收盤'+(latest?' '+latest:'')+(busy?' · 更新中…':hasError||us&&usError?' · 快取':missing?' · 部分待更新':'')+(mixed?' · 日期不一':'');
+ return {html:out?'<div class="board-quotes '+(codes.length>4?'dense':'spacious')+'">'+out+'</div>':'<div class="board-empty">尚未新增自選，點完整清單設定。</div>',status:status};
+}
+function dashboardNews(){
+ var items=newsData?newsData.items:[],out='';
+ for(var i=0;i<Math.min(3,items.length);i++){var n=items[i];out+='<a class="board-news-row" href="'+stockEsc(n.url)+'" target="_blank" rel="noopener"><span class="board-news-title">'+stockEsc(n.title)+'</span><span class="board-news-time">ETtoday · '+stockEsc(n.time.slice(5))+'</span></a>';}
+ return {html:out||'<div class="board-empty">'+(newsBusy?'載入即時新聞中…':'暫時無法取得新聞')+'</div>',status:'ETtoday '+(newsData?'更新 '+snapshotTime(newsData):'')+(newsBusy?' · 更新中…':newsError||snapshotOld(newsData,.5)?' · 快取／待更新':'')};
+}
+/* Read public song metadata only, never record or send audio for identification.
+   Triton supplies track start/duration; SomaFM supplies a playlist timestamp. */
+function boardMetadataUrl(id){
+ if(id==='yes933')return 'https://np.tritondigital.com/public/nowplaying?mountName=YES933_PREM&numberToFetch=1&eventType=track';
+ if(['groovesalad','sonicuniverse','seventies','folkfwd'].indexOf(id)!==-1)return 'https://somafm.com/songs/'+id+'.json';
+ return '';
+}
+function boardRadioCurrent(){var rec=radioActive<0?null:getRadio(radioSlots[radioActive]);return rec||null;}
+function boardResetRadio(id){boardRadioId=id;boardRadioSeq++;boardRadioTry=0;boardRadioSong=null;boardRadioBusy=false;boardRadioFailed=false;}
+function boardTrack(id,req){
+ var title='',artist='',album='',start=NaN,end=NaN,source='';
+ if(id==='yes933'){
+  var xml=req.responseXML;if(!xml&&typeof DOMParser!=='undefined')xml=new DOMParser().parseFromString(req.responseText,'application/xml');
+  var entries=xml&&xml.getElementsByTagName('nowplaying-info');if(!entries||!entries.length)return null;
+  var entry=entries[0],props=entry.getElementsByTagName('property'),p={};
+  for(var i=0;i<props.length;i++)p[props[i].getAttribute('name')]=props[i].textContent;
+  title=p.track_title||p.cue_title;artist=p.track_artist_name;album=p.track_album_name||'';
+  start=Number(p.cue_time_start)||Number(entry.getAttribute('timestamp'))*1000;
+  var duration=Number(p.cue_time_duration);if(duration>0&&duration<=60*60000)end=start+duration+15000;
+  else end=start+3*60000;
+  source='Triton Digital';
+ }else{
+  var data=JSON.parse(req.responseText),song=data&&data.id===id&&data.songs&&data.songs[0];if(!song)return null;
+  title=song.title;artist=song.artist;album=song.album||'';start=Number(song.date)*1000;end=start+10*60000;source='SomaFM 播放紀錄';
+ }
+ var now=Date.now();
+ if(typeof title!=='string'||!title.trim()||typeof artist!=='string'||!artist.trim()||!isFinite(start)||start>now+60000||!isFinite(end)||end<=now)return null;
+ return {title:title.trim().slice(0,160),artist:artist.trim().slice(0,120),album:typeof album==='string'?album.slice(0,120):'',start:start,end:end,source:source};
+}
+function boardFetchTrack(rec){
+ if(!rec||!rec.id||!boardMetadataUrl(rec.id)||!radioPlaying||boardRadioBusy||Date.now()-boardRadioTry<30000&&boardRadioTry)return;
+ var id=rec.id,seq=boardRadioSeq,url=boardMetadataUrl(id),req=new XMLHttpRequest(),finished=false;boardRadioTry=Date.now();boardRadioBusy=true;
+ function done(ok){if(finished)return;finished=true;if(seq!==boardRadioSeq||id!==boardRadioId)return;boardRadioBusy=false;var song=null;if(ok){try{song=boardTrack(id,req);}catch(e){}}
+ boardRadioSong=song;boardRadioFailed=!song;boardLastRender=0;}
+ try{req.open('GET',url+(url.indexOf('?')<0?'?':'&')+'t='+Math.floor(Date.now()/30000),true);req.timeout=9000;req.onload=function(){done(req.status===200);};req.onerror=req.ontimeout=req.onabort=function(){done(false);};req.send();}catch(e){done(false);}
+}
+function dashboardRadio(){
+ var rec=boardRadioCurrent(),id=rec?(rec.id||'custom:'+rec.url):'';
+ if(id!==boardRadioId)boardResetRadio(id);
+ if(!rec)return {html:'<div class="board-radio"><div class="board-radio-disc">♫</div><div class="board-radio-text"><div class="board-radio-title">尚未播放電台</div><div class="board-radio-artist">選擇喜歡的頻道開始收聽</div></div></div><div class="board-radio-actions"><a class="board-radio-link" href="#radio">選擇電台</a></div>',status:'播放時顯示可取得的歌曲資料'};
+ if(!radioPlaying&&boardRadioSong)boardRadioSong=null;
+ if(boardRadioSong&&boardRadioSong.end<=Date.now())boardRadioSong=null;
+ boardFetchTrack(rec);
+ var song=radioPlaying?boardRadioSong:null,supported=!!boardMetadataUrl(rec.id),primary=song?song.title:radioPlaying?(supported?(boardRadioBusy?'正在取得曲名…':'暫時沒有曲名'):'直播播放中'):(radioStatus||'連線中…'),
+ secondary=song?song.artist+(song.album?' · '+song.album:''):radioPlaying?(supported?'電台可能正在播節目或尚未公布曲名':'此電台未提供可直接讀取的曲名'):'歌曲資料將在恢復播放後更新',
+ shazam=song?'https://www.google.com/search?q='+encodeURIComponent('site:shazam.com/song '+song.artist+' '+song.title):'https://www.shazam.com/',
+ link=song?'搜尋 Shazam 歌曲 ↗':'開啟 Shazam ↗',
+ stationLink=rec.id==='icrt'?'<a class="board-radio-link" href="https://www.icrt.com.tw/music_log.php?mlevel1=12&amp;mlevel2=33" target="_blank" rel="noopener">ICRT 官方曲目 ↗</a>':'';
+ return {html:'<div class="board-radio"><div class="board-radio-disc">♫</div><div class="board-radio-text"><div class="board-radio-station">'+stockEsc(rec.name)+' · '+stockEsc(rec.label)+'</div><div class="board-radio-title">'+stockEsc(primary)+'</div><div class="board-radio-artist">'+stockEsc(secondary)+'</div><div class="board-radio-state">'+stockEsc(song?'電台公開曲目 · '+(rec.id==='yes933'?'目前節目資訊':'最近播放紀錄'):radioStatus||'')+'</div></div></div><div class="board-radio-actions"><a class="board-radio-link" href="'+stockEsc(shazam)+'" target="_blank" rel="noopener">'+link+'</a>'+stationLink+'</div>',status:song?'來源：'+song.source:supported?'曲名取自電台公開資料':'Shazam 需用支援裝置手動辨識'};
+}
+function dashboardTick(force){
+ var now=Date.now(),visible=dashboardIsVisible();
+ // Discard radio metadata whenever the active station changes, even while in another page.
+ var active=boardRadioCurrent(),id=active?(active.id||'custom:'+active.url):'';
+ if(id!==boardRadioId)boardResetRadio(id);
+ if(!radioPlaying&&boardRadioSong)boardRadioSong=null;
+ if(!visible){boardVisible=false;return;}
+ if(!boardVisible){boardVisible=true;boardNext=now+BOARD_PERIOD;force=true;}
+ if(!boardPaused&&now>=boardNext){dashboardPage(boardPage+1);return;}
+ if(!force&&now-boardLastRender<1000)return;
+ boardLastRender=now;
+ var r;
+ if(boardPage===0){if(!stockBusy&&(!stockLastAttempt||now-stockLastAttempt>=BOARD_REFRESH))refreshStockData();r=dashboardQuotes(false);}
+ else if(boardPage===1){if(!usBusy&&(!usAttempt||now-usAttempt>=BOARD_REFRESH))loadUs();r=dashboardQuotes(true);}
+ else if(boardPage===2){if(!newsBusy&&(!newsAttempt||now-newsAttempt>=BOARD_REFRESH))loadNews();r=dashboardNews();}
+ else r=dashboardRadio();
+ if(r.html!==boardMarkup){boardMarkup=r.html;el('board-data').innerHTML=r.html;}
+ if(r.status!==boardStatus){boardStatus=r.status;set('board-status',r.status);}
+}
 window.addEventListener('hashchange',syncStockView);window.addEventListener('online',function(){if(stockOpen)refreshStockData();if(usOpen)loadUs();if(newsOpen)loadNews();});
 setInterval(function(){if(stockOpen&&Date.now()-stockLastAttempt>=15*60000)refreshStockData();if(usOpen&&Date.now()-usAttempt>=15*60000)loadUs();if(newsOpen&&Date.now()-newsAttempt>=15*60000)loadNews();},60000);
 syncStockView();
@@ -892,7 +1139,7 @@ syncStockView();
 var saved=safeGet('magic-clock-mode');if(saved==='day'||saved==='night'||saved==='auto')mode=saved;
 el('mode').onclick=function(){mode=mode==='auto'?'day':mode==='day'?'night':'auto';safeSet('magic-clock-mode',mode);applyMode(taipei());};
 el('refresh').onclick=loadWeather;
-try{var cached=JSON.parse(safeGet('magic-clock-weather-linkou-v2'));if(cached&&valid(cached.data)&&typeof cached.saved==='number'){weather=cached;renderWeather();}}catch(e){}
+restorePlaceWeather();
 window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,250);});window.addEventListener('online',loadWeather);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){fit();tick();if(!weather||Date.now()-weather.saved>15*60000)loadWeather();}});
 fit();tick();setInterval(tick,500);loadWeather();
