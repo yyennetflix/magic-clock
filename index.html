@@ -55,15 +55,34 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 .calendar.six td{height:30px}.calendar.six td span{height:29px;line-height:29px;width:31px}
 .weekend{color:#ff8281}
 .today span{border-radius:50%;background:#ff773e;color:#fff5e4}
-.forecast-panel{height:252px;margin-top:12px;padding:15px 7px;display:flex;align-items:stretch}
-.forecast-item{width:20%;text-align:center;border-right:1px solid #777975;display:flex;align-items:center;flex-direction:column;justify-content:space-between;min-width:0;padding:2px 0 8px}
+/* Compact five-day strip and raised hardware-style shortcut keys. */
+.forecast-panel{height:126px;margin-top:12px;padding:7px 5px;display:flex;align-items:stretch}
+.forecast-item{width:20%;text-align:center;border-right:1px solid #777975;display:flex;align-items:center;flex-direction:column;justify-content:space-between;min-width:0;padding:2px 0}
 .forecast-item:last-child{border-right:0}
-.forecast-day{font-size:21px;font-weight:600;white-space:nowrap}
-.forecast-date{font-family:Arial,Helvetica,sans-serif;font-size:20px;margin-top:4px}
-.forecast-item .weather-icon{height:60px;width:82px;margin:4px 0}
+.forecast-heading{white-space:nowrap;line-height:19px}
+.forecast-day{font-size:15px;font-weight:600}
+.forecast-date{font-family:Arial,Helvetica,sans-serif;font-size:13px;margin-left:4px}
+.forecast-item .weather-icon{height:35px;width:54px;margin:1px 0}
 .forecast-item .weather-icon svg{width:100%;height:100%}
-.forecast-hi,.forecast-lo{font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:bold;line-height:1.3;white-space:nowrap}
-.forecast-rain{font-size:15px;color:#9bacb5}
+.forecast-range{white-space:nowrap;line-height:23px}
+.forecast-hi,.forecast-lo{font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:bold}
+.forecast-slash{font-size:13px;color:#777975;margin:0 2px}
+.forecast-rain{font-size:13px;line-height:17px;color:#9bacb5}
+.shortcut-panel{height:116px;margin-top:10px;padding:5px 2px 11px;display:flex;align-items:center}
+.shortcut{position:relative;flex:1 1 0;min-width:0;height:93px;margin:0 4px 5px;color:#fff6e6;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,.23);border-radius:10px;background:#303336;display:flex;flex-direction:column;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:0 5px 0 #080909,inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.24);transition:transform .08s ease,box-shadow .08s ease}
+.shortcut:first-child{margin-left:0}.shortcut:last-child{margin-right:0}
+.shortcut:active{transform:translateY(4px);-webkit-transform:translateY(4px);box-shadow:0 1px 0 #080909,inset 0 2px 4px rgba(0,0,0,.32)}
+.shortcut.music{background:#ab3437;background:linear-gradient(#ca494b,#922529)}
+.shortcut.tw{background:#27764d;background:linear-gradient(#348b60,#205b3f)}
+.shortcut.us{background:#315b92;background:linear-gradient(#4679b4,#294c7d)}
+.shortcut.news{background:#b26824;background:linear-gradient(#ca8337,#965015)}
+.shortcut.unassigned{background:#242628;background:linear-gradient(#35383b,#282b2e);color:#747779;opacity:.7;box-shadow:0 5px 0 #080909,inset 0 1px 0 rgba(255,255,255,.1)}
+.shortcut.unassigned:active{transform:none;-webkit-transform:none;box-shadow:0 5px 0 #080909,inset 0 1px 0 rgba(255,255,255,.1)}
+.shortcut-icon{display:block;font-family:Arial,Helvetica,sans-serif;font-size:31px;font-weight:700;line-height:34px;margin-bottom:5px}
+.shortcut-label{display:block;font-size:15px;font-weight:700;line-height:19px;white-space:nowrap}
+.shortcut.music .shortcut-label{font-family:Arial,Helvetica,sans-serif;font-size:14px}
+#stage.night .shortcut{opacity:.6}
+#stage.night .shortcut.unassigned{opacity:.48}
 .footer{display:flex;align-items:center;justify-content:space-between;padding:11px 7px 0;font-size:13px;line-height:18px;white-space:nowrap;color:inherit}
 .footer a{color:inherit;text-decoration:none;opacity:.72}
 #refresh{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;line-height:18px}
@@ -72,10 +91,54 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 .daily-label{flex:0 0 auto;padding-right:19px;margin-right:20px;border-right:1px solid #777975;font-size:22px;line-height:32px;font-weight:600;white-space:nowrap}
 .daily-quote{flex:1;min-width:0;text-align:center;font-size:26px;line-height:1.35;letter-spacing:.3px;font-weight:550;white-space:nowrap}
 #stage.night .daily-label{border-color:#383a3a}
+/* In-app Taiwan watchlist; matches the Magic Clock palette. */
+#stocks-view{display:none;width:100%;height:100%}
+.stock-header{height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #777975;padding:0 4px 11px}
+.stock-title{font-size:30px;font-weight:700;line-height:1}
+.stock-actions{display:flex;align-items:center}
+.stock-control{font-family:inherit;font-size:19px;font-weight:600;color:inherit;background:#24272a;border:1px solid #666b6b;border-radius:8px;padding:8px 15px;margin-left:10px;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.stock-control:active{background:#3b4143}
+.stock-meta{height:35px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;font-size:17px;color:#b9b8ae;white-space:nowrap}
+.stock-grid{display:flex;flex-wrap:wrap;margin:0 -5px;height:620px;align-content:flex-start}
+.stock-slot{width:33.3333%;height:155px;padding:5px}
+.stock-card{display:flex;flex-direction:column;width:100%;height:100%;padding:10px 12px 8px;border:1px solid #777975;border-radius:10px;color:inherit;background:#171a1b;text-align:left;font-family:inherit;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button.stock-card{cursor:pointer}
+.stock-card:active{border-color:#ff773e}
+.stock-card-head{display:flex;align-items:center;justify-content:space-between;white-space:nowrap;margin-bottom:2px}
+.stock-name{font-size:19px;line-height:25px;font-weight:700;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.stock-change{font-size:17px;font-weight:700;margin-left:8px;border-radius:5px;line-height:23px;white-space:nowrap;padding:0 5px}
+.stock-up{color:#ff7977}.stock-down{color:#71cb91}.stock-flat{color:#d6d4cc}
+.stock-value-row{display:flex;align-items:baseline;justify-content:space-between;white-space:nowrap}
+.stock-value{font-family:Arial,Helvetica,sans-serif;font-size:31px;font-weight:700;letter-spacing:-.5px;line-height:1.15}
+.stock-currency{font-size:16px;font-weight:500;letter-spacing:0;margin-right:4px}
+.stock-code{font-size:13px;color:#9da4a5;margin-left:5px}
+.stock-spark{height:43px;width:100%;margin-top:auto;display:block}
+.stock-date{font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#a2aaa9;line-height:14px;text-align:right}
+.stock-empty{border-style:dashed;border-color:#4e5352;color:#9a9f9d;align-items:center;justify-content:center;background:transparent}
+.stock-empty .stock-plus{font-size:30px;line-height:35px;font-weight:400;color:#ff773e}
+.stock-empty .stock-add-label{font-size:17px;line-height:25px}
+.stock-unavailable{margin-top:auto;font-size:15px;color:#a4acab;line-height:1.4}
+.stock-footer{height:27px;display:flex;align-items:center;justify-content:space-between;padding:0 5px;color:#a2aaa9;font-size:13px;white-space:nowrap}
+.stock-footer a{color:inherit}
+#stage.night .stock-header,#stage.night .stock-card{border-color:#383a3a}
+#stage.night .stock-card{background:#141616}
+#stage.night .stock-empty{background:transparent}
+#stage.night .stock-meta,#stage.night .stock-footer,#stage.night .stock-code,#stage.night .stock-date{color:#757d7b}
+#stage.night .stock-up{color:#bc6662}#stage.night .stock-down{color:#538b66}
+#stock-editor{display:none;position:absolute;left:0;top:0;width:1024px;height:768px;background:rgba(0,0,0,.72);z-index:10;align-items:center;justify-content:center}
+.stock-dialog{width:460px;padding:24px;border:1px solid #858784;border-radius:13px;background:#202426;color:#f4e9d5}
+.stock-dialog h2{font-size:28px;margin:0 0 14px}
+.stock-dialog label{display:block;font-size:17px;margin-bottom:8px}
+.stock-dialog input{width:100%;border:1px solid #858784;border-radius:8px;background:#131516;color:#f4e9d5;padding:10px;font-size:24px;font-family:Arial,Helvetica,sans-serif}
+.stock-dialog-actions{margin-top:15px;display:flex;justify-content:flex-end}
+.stock-dialog-actions .stock-control{font-size:17px}
+.stock-dialog-actions .save-stock{background:#af582e;color:#fff}
+#stock-edit-message{min-height:24px;line-height:24px;font-size:15px;color:#ff9693;margin-top:5px}
 </style>
 </head>
 <body>
 <div id="stage">
+<div id="clock-view">
 <header><div id="lunar">農曆 —</div><div class="header-right"><button id="mode" title="切換自動／日間／夜間模式" aria-label="切換日夜模式">☀ 自動</button><span id="sun-times">日出 —　日落 —</span><span class="location">林口・新北市</span></div></header>
 <main class="columns">
 <div class="left">
@@ -91,10 +154,31 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 <div class="right">
 <section class="panel calendar-panel" aria-label="本月月曆"><h1 class="month" id="month">—</h1><table class="calendar" id="calendar"><thead><tr><th class="weekend">日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th class="weekend">六</th></tr></thead><tbody id="days"></tbody></table></section>
 <section class="panel forecast-panel" id="forecast" aria-label="未來五日天氣"></section>
+<nav class="shortcut-panel" aria-label="常用捷徑">
+<a class="shortcut music" href="https://music.youtube.com/" target="_blank" rel="noopener" aria-label="開啟 YouTube Music"><span class="shortcut-icon" aria-hidden="true">♫</span><span class="shortcut-label">YT Music</span></a>
+<a class="shortcut tw" href="#stocks" aria-label="開啟今日台股觀察清單"><span class="shortcut-icon" aria-hidden="true">↗</span><span class="shortcut-label">今日台股</span></a>
+<a class="shortcut us" href="https://tw.stock.yahoo.com/world-indices/" target="_blank" rel="noopener" aria-label="開啟今日美股"><span class="shortcut-icon" aria-hidden="true">↗</span><span class="shortcut-label">今日美股</span></a>
+<a class="shortcut news" href="https://www.cna.com.tw/list/headlines.aspx" target="_blank" rel="noopener" aria-label="開啟今日頭條"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">今日頭條</span></a>
+<span class="shortcut unassigned" aria-label="尚未設定的捷徑"><span class="shortcut-icon" aria-hidden="true">—</span></span>
+</nav>
 <div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
+</div>
+<section id="stocks-view" aria-label="台股觀察清單" aria-hidden="true">
+<div class="stock-header"><div class="stock-title">台股觀察清單</div><div class="stock-actions"><button id="stocks-refresh" class="stock-control">更新行情</button><button id="stocks-back" class="stock-control">‹ 回到時鐘</button></div></div>
+<div class="stock-meta"><span id="stock-date">最近交易日收盤</span><span id="stock-status">近 20 個交易日走勢</span></div>
+<div class="stock-grid" id="stock-grid"></div>
+<div class="stock-footer"><span>點選自選格新增／編輯上市股票或 ETF</span><a href="https://www.twse.com.tw/" target="_blank" rel="noopener">資料來源：臺灣證券交易所・盤後行情</a></div>
+</section>
+<div id="stock-editor" role="dialog" aria-modal="true" aria-label="自選股票設定">
+<form class="stock-dialog" id="stock-form">
+<h2>設定自選股票</h2><label for="stock-input">上市股票或 ETF 代號（例如 2330、0050）</label><input id="stock-input" maxlength="7" type="text" autocorrect="off" autocapitalize="characters" autocomplete="off" placeholder="輸入股票代號">
+<div id="stock-edit-message" role="status"></div>
+<div class="stock-dialog-actions"><button type="button" id="stock-remove" class="stock-control">移除</button><button type="button" id="stock-cancel" class="stock-control">取消</button><button type="submit" class="stock-control save-stock">儲存</button></div>
+</form>
+</div>
 </div>
 <script>
 (function(){
@@ -167,7 +251,7 @@ function drawForecast(data){
  for(var i=1;i<=5;i++){
  var d=forecastDate(i),id=iso(d),idx=data?data.time.indexOf(id):-1;
  var code=idx>=0?data.weather_code[idx]:null,hi=idx>=0?number(data.temperature_2m_max[idx]):'—',lo=idx>=0?number(data.temperature_2m_min[idx]):'—',rain=idx>=0?number(data.precipitation_probability_max[idx]):'—';
- out+='<div class="forecast-item"><div><div class="forecast-day">週'+week[d.getUTCDay()]+'</div><div class="forecast-date">'+(d.getUTCMonth()+1)+'/'+d.getUTCDate()+'</div></div><div class="weather-icon">'+icon(code,true)+'</div><div><div class="forecast-hi orange">'+hi+'°C</div><div class="forecast-lo">'+lo+'°C</div><div class="forecast-rain">'+rain+'%</div></div></div>';
+ out+='<div class="forecast-item"><div class="forecast-heading"><span class="forecast-day">週'+week[d.getUTCDay()]+'</span><span class="forecast-date">'+(d.getUTCMonth()+1)+'/'+d.getUTCDate()+'</span></div><div class="weather-icon">'+icon(code,true)+'</div><div class="forecast-range" aria-label="最高 '+hi+' 度，最低 '+lo+' 度"><span class="forecast-hi orange">'+hi+'°</span><span class="forecast-slash">/</span><span class="forecast-lo">'+lo+'°</span></div><div class="forecast-rain">'+rain+'%</div></div>';
  }
  el('forecast').innerHTML=out;
 }
@@ -199,6 +283,99 @@ function loadWeather(){
  xhr.onerror=xhr.ontimeout=xhr.onabort=failed;
  try{xhr.send();}catch(e){failed();}
 }
+/* TWSE official daily data, no credentials or proxy; charts show actual recent closes. */
+var stockDefaults=['INDEX','2330','0050','00631L','','','','','','','',''],stockSlots=stockDefaults.slice(),stockCache={},stockErrors={},stockLoading={},stockOpen=false,stockBusy=false,stockRefreshAgain=false,stockLastAttempt=0,stockEdited=-1;
+var stockNames={INDEX:'台股加權指數','2330':'台積電','0050':'元大台灣50','00631L':'元大台灣50正2'};
+function validStockCode(s){return typeof s==='string'&&/^[0-9]{4,6}[A-Z]?$/.test(s);}
+try{var storedSlots=JSON.parse(safeGet('magic-stock-slots-v1'));if(Array.isArray(storedSlots)&&storedSlots.length===12){stockSlots=storedSlots.map(function(code,i){return i===0?'INDEX':validStockCode(code)?code:'';});}}catch(e){}
+try{var storedStocks=JSON.parse(safeGet('magic-stock-data-v1'));if(storedStocks&&typeof storedStocks==='object')stockCache=storedStocks;}catch(e){}
+function stockEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function stockNum(s){var clean=String(s==null?'':s).replace(/,/g,'').trim();return /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(clean)?Number(clean):null;}
+function stockRocDate(s){var p=String(s).match(/^(\d{2,3})\/(\d{1,2})\/(\d{1,2})$/);return p?(Number(p[1])+1911)+'-'+pad(Number(p[2]))+'-'+pad(Number(p[3])):'';}
+function stockFmt(n,dp){if(typeof n!=='number'||!isFinite(n))return '—';var parts=n.toFixed(dp).split('.');parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return parts.join('.');}
+function stockMonth(offset){var now=taipei(),d=offset===0?now:new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-offset+1,0));return String(d.getUTCFullYear())+pad(d.getUTCMonth()+1)+pad(d.getUTCDate());}
+function stockRequestMonth(code,offset,done){
+ var date=stockMonth(offset),isIndex=code==='INDEX';
+ var url='https://www.twse.com.tw/rwd/zh/afterTrading/'+(isIndex?'FMTQIK?date='+date:'STOCK_DAY?date='+date+'&stockNo='+encodeURIComponent(code))+'&response=json';
+ var req=new XMLHttpRequest(),finished=false;
+ function finish(err,result){if(!finished){finished=true;done(err,result);}}
+ try{req.open('GET',url,true);req.timeout=15000;
+ req.onload=function(){if(req.status!==200){finish(true,null);return;}try {
+ var raw=JSON.parse(req.responseText);
+ if(raw.stat!=='OK'||!Array.isArray(raw.data)){finish(false,{name:'',rows:[]});return;}
+ var rows=[];
+ for(var i=0;i<raw.data.length;i++){var a=raw.data[i],dt=stockRocDate(a[0]),price=stockNum(a[isIndex?4:6]),change=stockNum(a[isIndex?5:7]);if(dt&&price!==null&&price>0)rows.push({date:dt,price:price,change:change});}
+ var name=stockNames[code]||code;
+ if(!isIndex){var title=String(raw.title||''),match=title.match(new RegExp('\\b'+code+'\\s+(.+?)\\s+各日成交資訊'));if(match&&match[1].trim())name=match[1].trim();}
+ finish(false,{name:name,rows:rows});
+ }catch(e){finish(true,null);}};
+ req.onerror=req.ontimeout=req.onabort=function(){finish(true,null);};req.send();}catch(e){finish(true,null);}
+}
+function stockFetch(code,done){
+ var rows={},name=stockNames[code]||code,m=0,netErr=false;
+ function next(){stockRequestMonth(code,m,function(err,result){
+ if(err){netErr=true;}else if(result){if(result.name)name=result.name;for(var i=0;i<result.rows.length;i++)rows[result.rows[i].date]=result.rows[i];}
+ var keys=Object.keys(rows).sort();
+ if(!err&&keys.length<20&&m<2){m++;next();return;}
+ if(!keys.length){done(netErr?null:false);return;}
+ var selected=keys.slice(-20).map(function(k){return rows[k];});done({name:name,rows:selected,partial:netErr,saved:Date.now()});
+ });}
+ next();
+}
+function stockPct(row){if(!row||typeof row.change!=='number'||!isFinite(row.change)||row.price-row.change<=0)return null;return row.change/(row.price-row.change)*100;}
+function stockSpark(rows,cls){
+ if(!Array.isArray(rows)||rows.length<2)return '<div class="stock-unavailable">歷史資料不足</div>';
+ var vals=rows.map(function(r){return r.price;}),lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),points=[],color=cls==='stock-up'?'#ff7977':cls==='stock-down'?'#71cb91':'#b6bab7',lastX,lastY;
+ for(var i=0;i<vals.length;i++){lastX=5+i*270/(vals.length-1);lastY=hi===lo?22:4+(hi-vals[i])*34/(hi-lo);points.push(lastX.toFixed(1)+','+lastY.toFixed(1));}
+ return '<svg class="stock-spark" viewBox="0 0 280 43" preserveAspectRatio="none" aria-hidden="true"><line x1="5" y1="41" x2="275" y2="41" stroke="#3a4242" stroke-width="1"/><polyline points="'+points.join(' ')+'" fill="none" stroke="'+color+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/><circle cx="'+lastX.toFixed(1)+'" cy="'+lastY.toFixed(1)+'" r="3" fill="'+color+'"/></svg>';
+}
+function stockCard(code,i){
+ if(!code)return '<div class="stock-slot"><button class="stock-card stock-empty" data-slot="'+i+'"><span class="stock-plus">+</span><span class="stock-add-label">新增自選</span></button></div>';
+ var rec=stockCache[code],row=rec&&Array.isArray(rec.rows)&&rec.rows.length?rec.rows[rec.rows.length-1]:null,name=stockEsc((rec&&rec.name)||stockNames[code]||code),pct=stockPct(row),cls=pct===null||pct===0?'stock-flat':pct>0?'stock-up':'stock-down',change=pct===null?'—':(pct>0?'▲ +':pct<0?'▼ ':'')+pct.toFixed(2)+'%',tag=i===0?'div':'button',attrs=i===0?'':' data-slot="'+i+'"';
+ var s='<div class="stock-slot"><'+tag+' class="stock-card"'+attrs+'><div class="stock-card-head"><span class="stock-name">'+name+'</span><span class="stock-change '+cls+'">'+stockEsc(change)+'</span></div><div class="stock-value-row"><span class="stock-value">'+(code==='INDEX'?'':'<span class="stock-currency">NT$</span>')+(row?stockFmt(row.price,2):'—')+'</span><span class="stock-code">'+(code==='INDEX'?'TAIEX':stockEsc(code))+'</span></div>';
+ if(row){s+=stockSpark(rec.rows,cls)+'<div class="stock-date">'+stockEsc(row.date)+(stockErrors[code]?' · 快取':'')+'</div>';}
+ else{s+='<div class="stock-unavailable">'+(stockLoading[code]?'載入行情中…':stockErrors[code]==='missing'?'查無上市行情，請確認代號':stockErrors[code]?'無法連線，請更新行情':'等待更新')+'</div>';}
+ return s+'</'+tag+'></div>';
+}
+function renderStockGrid(){
+ var s='',latest='',anyErr=false,anyLoading=false;
+ for(var i=0;i<12;i++){var code=stockSlots[i],rec=stockCache[code];s+=stockCard(code,i);if(rec&&rec.rows&&rec.rows.length){var date=rec.rows[rec.rows.length-1].date;if(date>latest)latest=date;}if(stockErrors[code])anyErr=true;if(stockLoading[code])anyLoading=true;}
+ el('stock-grid').innerHTML=s;
+ set('stock-date',latest?'最近交易日收盤：'+latest:'最近交易日收盤');
+ set('stock-status',(anyLoading?'更新行情中… · ':anyErr?'部分資料未更新 · ':'')+'近 20 個交易日走勢');
+}
+function refreshStockData(){
+ if(stockBusy){stockRefreshAgain=true;return;}
+ var codes=stockSlots.filter(function(c,i,a){return c&&a.indexOf(c)===i;}),cursor=0,active=0;
+ stockBusy=true;stockLastAttempt=Date.now();stockRefreshAgain=false;codes.forEach(function(c){stockLoading[c]=true;delete stockErrors[c];});renderStockGrid();
+ function pump(){
+ while(active<2&&cursor<codes.length){(function(code){active++;stockFetch(code,function(result){
+ if(result){var prev=stockCache[code],oldDate=prev&&prev.rows&&prev.rows.length?prev.rows[prev.rows.length-1].date:'',newDate=result.rows[result.rows.length-1].date;if(newDate>=oldDate)stockCache[code]=result;if(result.partial)stockErrors[code]='network';}
+ else stockErrors[code]=result===false?'missing':'network';
+ delete stockLoading[code];active--;safeSet('magic-stock-data-v1',JSON.stringify(stockCache));renderStockGrid();pump();
+ });})(codes[cursor++]);}
+ if(active===0&&cursor>=codes.length){stockBusy=false;renderStockGrid();if(stockRefreshAgain){stockRefreshAgain=false;refreshStockData();}}
+ }
+ pump();
+}
+function syncStockView(){
+ var open=location.hash==='#stocks';
+ stockOpen=open;el('clock-view').style.display=open?'none':'block';el('stocks-view').style.display=open?'block':'none';el('stocks-view').setAttribute('aria-hidden',open?'false':'true');
+ if(open){renderStockGrid();if(!stockLastAttempt||Date.now()-stockLastAttempt>=5*60000)refreshStockData();}
+ else closeStockEditor();
+}
+function closeStockEditor(){el('stock-editor').style.display='none';stockEdited=-1;}
+function editStockSlot(i){if(i<1||i>11)return;stockEdited=i;el('stock-input').value=stockSlots[i];el('stock-remove').style.display=stockSlots[i]?'inline-block':'none';set('stock-edit-message','');el('stock-editor').style.display='flex';try{el('stock-input').focus();}catch(e){}}
+el('stock-grid').onclick=function(event){var target=event.target;while(target&&target!==el('stock-grid')){var slot=target.getAttribute&&target.getAttribute('data-slot');if(slot!==null&&slot!==undefined){editStockSlot(Number(slot));return;}target=target.parentNode;}};
+el('stock-cancel').onclick=closeStockEditor;
+el('stock-remove').onclick=function(){if(stockEdited<1)return;stockSlots[stockEdited]='';safeSet('magic-stock-slots-v1',JSON.stringify(stockSlots));closeStockEditor();renderStockGrid();};
+el('stock-form').onsubmit=function(event){event.preventDefault();if(stockEdited<1)return;var code=el('stock-input').value.trim().toUpperCase();if(!validStockCode(code)){set('stock-edit-message','請輸入有效的上市股票或 ETF 代號。');return;}if(stockSlots.indexOf(code)!==-1&&stockSlots[stockEdited]!==code){set('stock-edit-message','這個代號已在清單中。');return;}stockSlots[stockEdited]=code;safeSet('magic-stock-slots-v1',JSON.stringify(stockSlots));closeStockEditor();refreshStockData();};
+el('stocks-back').onclick=function(){location.hash='';syncStockView();};
+el('stocks-refresh').onclick=refreshStockData;
+window.addEventListener('hashchange',syncStockView);window.addEventListener('online',function(){if(stockOpen)refreshStockData();});
+setInterval(function(){if(stockOpen&&Date.now()-stockLastAttempt>=15*60000)refreshStockData();},60000);
+syncStockView();
+
 var saved=safeGet('magic-clock-mode');if(saved==='day'||saved==='night'||saved==='auto')mode=saved;
 el('mode').onclick=function(){mode=mode==='auto'?'day':mode==='day'?'night':'auto';safeSet('magic-clock-mode',mode);applyMode(taipei());};
 el('refresh').onclick=loadWeather;
