@@ -48,7 +48,10 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 .orange{color:#ff773e}
 .date-zh{font-size:31px;font-weight:650;line-height:35px;letter-spacing:-.5px;white-space:nowrap}
 .date-en{font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:22px}
-.overview-weather{width:100%;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #777975;margin-top:9px;padding-top:5px;min-height:64px}
+.overview-weather{width:100%;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #777975;margin-top:9px;padding-top:5px;min-height:64px;text-decoration:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.overview-weather:active{background:#252827}
+.overview-weather:after{content:'›';color:#ffac76;font-size:28px;font-family:Arial,sans-serif;line-height:32px;margin-left:7px;flex-shrink:0}
+#stage.night .overview-weather:after{color:#a96f49}
 .weather-main{display:flex;align-items:center;min-width:0;flex:1}
 .weather-main .weather-icon{width:79px;height:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:9px}
 .weather-main .weather-icon svg{width:100%;height:100%}
@@ -150,7 +153,59 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 .daily-quote{flex:1;min-width:0;text-align:center;font-size:26px;line-height:1.35;letter-spacing:.3px;font-weight:550;white-space:nowrap}
 #stage.night .daily-label{border-color:#383a3a}
 /* In-app Taiwan watchlist; matches the Magic Clock palette. */
-#stocks-view,#us-stocks-view,#news-view,#radio-view,#todo-view{display:none;width:100%;height:100%}
+#stocks-view,#us-stocks-view,#news-view,#radio-view,#todo-view,#weather-view{display:none;width:100%;height:100%}
+.weather-head-title{display:flex;align-items:baseline;min-width:0;flex:1;overflow:hidden;white-space:nowrap}
+.weather-head-title .stock-title{flex-shrink:0}
+.weather-head-place{margin-left:14px;padding-left:14px;border-left:1px solid #777975;font-size:23px;font-weight:600;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.weather-head-actions{flex-shrink:0}
+.weather-summary{height:182px;display:flex;padding:12px 14px;background:#171a1b}
+.weather-hero{width:32%;display:flex;flex-direction:column;justify-content:center;padding:2px 14px 2px 6px;border-right:1px solid #4e5352;min-width:0}
+.weather-hero-main{display:flex;align-items:center;margin-top:1px}
+.weather-hero-main .weather-icon{width:100px;height:81px;flex-shrink:0;margin-right:10px}
+.weather-hero-main .weather-icon svg{width:100%;height:100%}
+.weather-hero-label{font-size:16px;color:#b5b8b0;line-height:19px}
+.weather-hero-temp{font:700 56px/1 Arial,Helvetica,sans-serif;letter-spacing:-3px;white-space:nowrap}
+.weather-hero-temp small{font-size:30px;letter-spacing:-1px;vertical-align:top;line-height:1.5}
+.weather-hero-desc{font-size:23px;line-height:26px;font-weight:650;white-space:nowrap}
+.weather-hero-range{font-size:18px;line-height:23px;font-weight:600;white-space:nowrap}
+.weather-hero-sun{font-size:16px;color:#b9bbb5;line-height:21px;white-space:nowrap}
+.weather-metrics{width:68%;display:flex;flex-wrap:wrap;padding-left:9px}
+.weather-metric{width:33.333%;height:50%;padding:4px 12px 3px;display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:hidden}
+.weather-metric:nth-child(-n+3){border-bottom:1px solid #3d4241}
+.weather-metric:not(:nth-child(3n)){border-right:1px solid #3d4241}
+.weather-metric-name{font-size:16px;line-height:19px;color:#b9bbb5;white-space:nowrap}
+.weather-metric-value{font-family:Arial,Helvetica,sans-serif;font-size:29px;line-height:31px;font-weight:700;white-space:nowrap;letter-spacing:-.4px}
+.weather-metric-value small{font-family:inherit;font-size:17px;margin-left:3px;font-weight:500;letter-spacing:0}
+.weather-metric-note{font-size:13px;line-height:16px;color:#a9aeaa;white-space:nowrap}
+.weather-hour-panel,.weather-week-panel{padding:10px 11px 8px;margin-top:10px;display:flex;flex-direction:column;background:#171a1b}
+.weather-hour-panel{height:194px}
+.weather-week-panel{height:225px}
+.weather-subhead{height:31px;flex-shrink:0;display:flex;align-items:flex-start;justify-content:space-between;padding:0 4px 6px;border-bottom:1px solid #4e5352;white-space:nowrap}
+.weather-subhead h2{font-size:22px;line-height:25px;font-weight:700;margin:0}
+.weather-subhead span{font-size:15px;line-height:25px;color:#b9bbb5}
+.weather-hour-grid,.weather-week-grid{flex:1;display:flex;min-height:0;margin-top:5px}
+.weather-hour,.weather-day{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-right:1px solid #4b5150;text-align:center;padding:2px 3px 1px;overflow:hidden}
+.weather-hour:last-child,.weather-day:last-child{border-right:0}
+.weather-hour-time{font:700 22px/25px Arial,Helvetica,sans-serif;white-space:nowrap}
+.weather-hour-date{font-size:13px;line-height:16px;color:#a9aeaa}
+.weather-hour .weather-icon{height:42px;width:65px;display:flex;align-items:center;justify-content:center}
+.weather-hour .weather-icon svg,.weather-day .weather-icon svg{width:100%;height:100%}
+.weather-hour-temp{font:700 27px/29px Arial,Helvetica,sans-serif;white-space:nowrap}
+.weather-hour-rain{font-size:17px;line-height:19px;color:#9fbdc9;white-space:nowrap}
+.weather-day-name{font-size:19px;line-height:23px;font-weight:650;white-space:nowrap}
+.weather-day-date{font:500 15px/18px Arial,Helvetica,sans-serif;color:#b9bbb5;white-space:nowrap}
+.weather-day .weather-icon{height:43px;width:69px}
+.weather-day-desc{font-size:16px;line-height:19px;white-space:nowrap}
+.weather-day-range{font:700 24px/26px Arial,Helvetica,sans-serif;white-space:nowrap}
+.weather-day-rain,.weather-day-mm{font-size:15px;line-height:19px;color:#9fbdc9;white-space:nowrap}
+.weather-day-mm{font-size:13px;line-height:17px;color:#a9aeaa}
+.weather-detail-footer{height:26px;font-size:13px;display:flex;align-items:center;justify-content:space-between;padding:4px 5px 0;white-space:nowrap;color:#a2aaa9}
+.weather-detail-footer a{color:inherit}
+#stage.night .weather-summary,#stage.night .weather-hour-panel,#stage.night .weather-week-panel{background:#141617}
+#stage.night .weather-hero,#stage.night .weather-metric,#stage.night .weather-subhead,#stage.night .weather-hour,#stage.night .weather-day,#stage.night .weather-head-place{border-color:#383a3a}
+#stage.night .weather-hero-label,#stage.night .weather-hero-sun,#stage.night .weather-metric-name,#stage.night .weather-metric-note,#stage.night .weather-subhead span,#stage.night .weather-hour-date,#stage.night .weather-day-date,#stage.night .weather-day-mm{color:#777b75}
+#stage.night .weather-hour-rain,#stage.night .weather-day-rain{color:#697b81}
+
 .stock-header{height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #777975;padding:0 4px 11px}
 .stock-title{font-size:30px;font-weight:700;line-height:1}
 .stock-actions{display:flex;align-items:center}
@@ -297,10 +352,10 @@ button.stock-card{cursor:pointer}
 <section class="panel overview-panel" aria-label="現在時間與天氣">
 <div class="clock-row"><span class="clock" id="clock">00:00</span><span class="seconds orange" id="seconds">:00</span></div>
 <div class="date-zh" id="date-zh">—</div><div class="date-en" id="date-en">—</div>
-<div class="overview-weather" aria-label="目前天氣">
+<a class="overview-weather" id="weather-detail-link" href="#weather" aria-label="開啟詳細天氣">
 <div class="weather-main"><div class="weather-icon" id="current-icon"></div><div class="weather-divider"></div><div><div class="temp"><span id="current-temp">—</span><small>°C</small></div><div class="desc" id="current-desc">載入中</div></div></div>
 <div class="wx-details"><div>濕度 <span id="humidity">—</span>%</div><div>降雨機率 <span id="rain">—</span>%</div></div>
-</div></section>
+</a></section>
 <section class="panel dashboard-panel" aria-label="自動輪播資訊看板">
 <div class="board-head"><span class="board-heading">資訊看板</span><button type="button" id="board-pause" class="board-pause" aria-pressed="false" aria-label="暫停自動輪播">Ⅱ 暫停輪播</button></div>
 <nav class="board-tabs" aria-label="切換資訊看板"><button type="button" class="board-tab active" id="board-tab-0" aria-pressed="true">台股</button><button type="button" class="board-tab" id="board-tab-1" aria-pressed="false">美股</button><button type="button" class="board-tab" id="board-tab-2" aria-pressed="false">即時新聞</button><button type="button" class="board-tab" id="board-tab-3" aria-pressed="false">電台歌曲</button></nav>
@@ -345,6 +400,17 @@ button.stock-card{cursor:pointer}
 <div class="stock-dialog-actions"><button type="button" id="bedside-cancel" class="stock-control">取消</button><button type="button" id="bedside-now" class="stock-control">儲存並立即開啟</button><button type="submit" class="stock-control save-stock">儲存</button></div>
 </form></div>
 <audio id="radio-audio" preload="none" playsinline webkit-playsinline x-webkit-airplay="allow"></audio>
+<section id="weather-view" aria-label="詳細天氣" aria-hidden="true">
+<div class="stock-header"><div class="weather-head-title"><div class="stock-title">詳細天氣</div><span class="weather-head-place" id="weather-detail-place">林口・新北市</span></div><div class="stock-actions weather-head-actions"><button id="weather-detail-location" class="stock-control" aria-haspopup="dialog">更換地點</button><button id="weather-detail-refresh" class="stock-control">更新天氣</button><button id="weather-back" class="stock-control">‹ 回到時鐘</button></div></div>
+<div class="stock-meta"><span id="weather-detail-local">當地日期 —</span><span id="weather-detail-status" role="status">載入天氣中…</span></div>
+<section class="panel weather-summary" aria-label="目前天氣及詳細數據">
+<div class="weather-hero"><span class="weather-hero-label">目前天氣</span><div class="weather-hero-main"><div class="weather-icon" id="weather-detail-icon"></div><div><div class="weather-hero-temp orange"><span id="weather-detail-temp">—</span><small>°C</small></div><div class="weather-hero-desc" id="weather-detail-desc">—</div></div></div><div class="weather-hero-range" id="weather-detail-range">最高 —　最低 —</div><div class="weather-hero-sun" id="weather-detail-sun">日出 —　日落 —</div></div>
+<div class="weather-metrics" id="weather-detail-metrics"></div>
+</section>
+<section class="panel weather-hour-panel" aria-label="未來24小時天氣"><div class="weather-subhead"><h2>未來 24 小時</h2><span>每 3 小時・當地時間</span></div><div class="weather-hour-grid" id="weather-detail-hours"></div></section>
+<section class="panel weather-week-panel" aria-label="七日天氣預報"><div class="weather-subhead"><h2>七日預報</h2><span>每日最高 / 最低溫・降雨機率</span></div><div class="weather-week-grid" id="weather-detail-days"></div></section>
+<div class="weather-detail-footer"><span>天氣為模型預報，數據可能與實際觀測不同。</span><a href="https://open-meteo.com/" target="_blank" rel="noopener">資料來源：Open-Meteo</a></div>
+</section>
 <section id="radio-view" aria-label="網路廣播" aria-hidden="true">
 <div class="stock-header"><div class="stock-title">網路廣播</div><div class="stock-actions"><button id="radio-edit" class="stock-control" aria-pressed="false">編輯頻道</button><button id="radio-back" class="stock-control">‹ 回到時鐘</button></div></div>
 <div class="radio-player"><div class="radio-player-text"><div class="radio-current" id="radio-current">請選擇電台</div><div class="radio-state" id="radio-state" role="status">點一下電台即可播放，不需登入</div></div><button id="radio-stop" class="stock-control radio-stop" disabled>■ 停止</button></div>
@@ -407,7 +473,7 @@ var lunarMonths=[[17902,"戊戌","臘月"],[17932,"己亥","正月"],[17962,"己
 var DAY=86400000, week=['日','一','二','三','四','五','六'], enWeek=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], enMonth=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var dailyQuotes=["新的一年，把每一天過成自己喜歡的樣子。","慢一點也沒關係，只要你仍在前進。","平凡的日子，也值得用心收藏。","先完成今天的小事，明天才會更從容。","不必把每一步都走得完美，走下去就好。","把心放寬，好事才能有地方進來。","日子不是用來趕的，是用來好好過的。","別忘了，休息也是前進的一部分。","今天的微小努力，是明天的底氣。","給自己一點時間，答案會慢慢清楚。","認真生活，也記得為自己留一點空白。","真正的進步，常藏在沒人看見的日子裡。","有些風景，只有放慢腳步才看得見。","把握眼前的溫暖，不必等到一切都完美。","心中有方向，腳下的路就不會白走。","不急著成為誰，先好好做自己。","有勇氣重新開始，就是一種成長。","別讓昨天的遺憾，偷走今天的晴朗。","每一次嘗試，都讓你比昨天多懂一些。","珍惜願意陪你走一段路的人。","給生活一點秩序，也給心情一點自由。","不是每朵花都同時盛開，不用著急。","先照顧好自己，才有餘力擁抱世界。","小小的堅持，會帶來意想不到的變化。","能夠安心吃一頓飯，也是一種幸福。","不必事事如意，心安就很珍貴。","每個清晨，都是重新選擇的機會。","把複雜的事拆小，路就會變得清楚。","有些美好，不需要任何理由。","別怕走得慢，怕的是忘了為何出發。","把感謝說出口，讓溫暖有地方停留。","今天能做好的事，就值得認真對待。","真正重要的事，往往需要耐心。","不比較花開的時間，只欣賞自己的季節。","想念的人，就找機會問候一聲。","偶爾停下來，看看你已經走了多遠。","不一定每天都有收穫，但每天都能學習。","把心情整理好，再去面對新的挑戰。","留一點善意，也留一點給自己。","成功不只是一個結果，也是走過的每一步。","晴天適合出門，雨天也適合安靜。","把握此刻，比擔心尚未到來的時刻重要。","願你忙有所值，閒有所趣。","生活不必盛大，溫暖就很好。","懂得適時放下，才能騰出雙手迎接新的事物。","每個認真過的今天，都有自己的意義。","做不到全部，也可以先做好一件。","讓問題成為學習，而不是責怪自己的理由。","把時間留給值得的人，把心力留給重要的事。","有些事情不必立刻決定，慢慢想也很好。","每一天留下一點笑容，日子就更明亮。","不需要向所有人證明你走得多快。","簡單的日常，往往是最踏實的幸福。","不論天氣如何，都別忘了帶著好心情。","把每次挫折當成調整方向的提醒。","有能力說不，也是一種照顧自己。","忙碌之中，記得抬頭看看天空。","一步一步來，事情總會變得有眉目。","今天無須滿分，有進步就值得肯定。","把幸福放在當下，而不是遙遠的將來。","不必等風停了，才學著安穩地走。","心懷感謝，生活就多一點柔軟。","認真聽人說話，也是一種溫柔。","善待自己的努力，即使結果還沒出現。","願你做事有熱情，休息時有安心。","每一次深呼吸，都是重新整理自己的機會。","別因一次失敗，就忘了曾經的勇敢。","照顧好日常，夢想才有落腳的地方。","生活的節奏，可以由自己慢慢找回來。","心裡有光，便能看見平凡中的美好。","把每件小事做好，就在為未來鋪路。","慢慢累積，不必急著看見答案。","保持好奇，世界就不會只有一種樣子。","和喜歡的人分享日常，就是很好的時光。","今天的你，也值得被溫柔對待。","從能做到的地方開始，就是好開始。","順境記得珍惜，逆境記得照顧自己。","不是所有問題都要今天解決。","別把自己困在別人的期待裡。","多一點理解，少一點急著下結論。","有時最好的安排，是好好睡一覺。","願每個平凡的早晨，都有值得期待的事。","不要忽略那些悄悄支持你的人。","走自己的路，也欣賞別人的風景。","做決定前留一點安靜，心會更清楚。","在每個忙碌的日子裡，找一個放鬆的片刻。","讓好習慣成為照亮生活的小燈。","不必事事掌控，可以相信自己能夠應對。","把喜歡的事做久一點，生活便有更多樂趣。","願你在前進的同時，也懂得欣賞現在。","早晨的第一口空氣，值得慢慢感受。","把桌面收乾淨，也替心情騰點空間。","一碗熱湯，能讓忙碌的日子柔和些。","從窗外的光線，讀出今天的不同。","好好洗個澡，把一天的疲憊留在水裡。","時鐘走得平穩，生活不必一直加速。","為自己泡杯茶，把這一刻還給自己。","晚餐桌上的笑聲，比精緻的菜單珍貴。","把鑰匙放回原處，明天少一分慌張。","一首喜歡的歌，足夠陪你走一段路。","留意巷口的花，它們正在悄悄改變。","即使行程很滿，仍可以好好吃早餐。","把窗戶打開，讓微風替房間換個心情。","今天買束花，並不需要特別的理由。","把尋常的午後，過成值得回味的時光。","路邊的樹影，也是城市送來的小禮物。","不被通知打擾的十分鐘，留給自己。","親手做好一件東西，日子就多了溫度。","安靜地喝完一杯水，再繼續忙碌。","回家時放慢腳步，讓心比人先到家。","黃昏的顏色，總能替一天畫上句點。","一個整齊的抽屜，也是一份小小成就。","記住今天聞到的香氣，留住這個季節。","每次散步，都能為熟悉的路找到新意。","在生活的縫隙裡，收藏幾個舒服的瞬間。","試著在還不確定時，也往前踏一步。","學會新的方法，比證明自己更有趣。","別讓準備的時間，悄悄取代開始的勇氣。","事情做得扎實，時間自然會給出回應。","想法寫在紙上，就有了可以行動的起點。","從自己能控制的部分開始改變。","今天不會的事，明天可以再練一次。","長路的第一步，從來不需要盛大的儀式。","調整方向不是退步，而是看清了路。","花點時間弄懂原因，比急著找答案重要。","不夠熟練的時候，更值得耐心練習。","把做錯的地方記下來，下次就有新選擇。","先問一個好問題，再尋找一個好答案。","累積本事的過程，不一定每次都有掌聲。","做事有條理，才有餘裕面對意外。","試過不同的路，才能知道哪條適合自己。","能承認不懂，是學習很好的開端。","先做一個可用的版本，再讓它慢慢變好。","遇到卡關時，換個角度也許就能通過。","想做的事情，從一個小小的承諾開始。","每次把話說清楚，也是在練習思考。","今天多一次嘗試，就多一種可能。","把難事分段完成，終點就不再遙遠。","別小看已經掌握的基本功。","努力的價值，不只在於最後的分數。","替家人留一盞燈，是最簡單的牽掛。","真正的陪伴，不一定要說很多話。","把別人的好放在心上，也記得回應。","有空時打通電話，別只在心裡惦記。","先讓對方說完，再決定怎麼回答。","願意一起吃飯的人，是生活中的福氣。","把承諾做到，勝過說得動聽。","留一張椅子，給想和你聊聊的人。","一句辛苦了，可能是別人期待的安慰。","不必每次都同意，仍能尊重彼此。","和家人共享平凡小事，就是珍貴的記憶。","笑著問候，也能讓陌生的早晨親切起來。","不懂對方的選擇時，先試著理解。","重要的人值得你放下手機，認真聽一會。","不吝嗇讚美，但也別勉強自己討好。","分享好消息的人，值得你真心替他開心。","誤會時願意開口，關係才能重新呼吸。","一頓飯的時間，也可以好好關心彼此。","記得別人的喜好，是一種細緻的溫柔。","能一起沉默而不尷尬的人，很難得。","請在忙碌中，替親近的人留一點時間。","溝通不是為了贏，而是讓彼此更靠近。","善意不需要熱烈，有時只是一句提醒。","把不知道的感受，試著說給對方聽。","慢慢了解一個人，比迅速評斷更有意思。","把自己的感受，當成值得聽見的聲音。","不是每場爭論，都值得耗費一整天。","給心情一個出口，不必急著要求答案。","知道何時停手，也是一種成熟。","允許自己偶爾沒有任何計畫。","別把別人的期待，當成自己的時間表。","保持界線，才有長久相處的舒適。","情緒來的時候，先陪自己待一會。","回顧事情時，記得也看見自己做對的部分。","把不屬於自己的責任，輕輕放回原處。","能夠坦然休息，也需要練習。","當心裡太擁擠，寫下來會清楚一點。","今天不想說話，也可以先安靜一下。","用適合自己的步調，走完需要走的路。","不被讚同時，仍可以好好對待自己。","留一些時間不做選擇，讓思緒慢慢沉澱。","找到舒服的界線，比追求完美的平衡實際。","別讓一件不順利的事，替整天命名。","對自己誠實，比表現得很堅強重要。","有些日子只要安穩度過，就已經很好。","休息不是欠誰的時間，而是照顧自己的方式。","適時把待辦清單收起來，看看身邊的人。","不用每一個空檔，都填上另一件事。","想清楚自己的需要，再安排下一步。","相較外界的喧鬧，內心的安靜更值得珍惜。","春天的新葉，提醒我們改變可以很輕柔。","雨聲落在窗邊，忙碌也有了柔軟的背景。","夏天的傍晚，適合在風裡慢慢走。","秋天的光，總像替熟悉的街道換了色彩。","冬日的暖陽，讓冷空氣也有幾分可愛。","天空每天都不同，不妨抬頭看一次。","遠方的山一直在，眼前的路慢慢走。","花不會催促自己盛開，我們也不必著急。","海風吹散雜念，也帶來一點遼闊。","等雲移開，看看原來被遮住的光。","細雨不必等停，也能有自己的節奏。","走進樹蔭裡，會發現喧囂也有邊界。","一片落葉的色彩，值得多看幾秒。","月亮沒有行程，卻每天都來到天空。","清晨街道的寧靜，讓城市顯得溫柔。","陽光穿過窗簾時，別忘了停下欣賞。","風經過樹梢的聲音，是免費的自然音樂。","季節交替，是日子沒有停在原地的證明。","一場午後雨，替天空洗出新的顏色。","傍晚的路燈亮起，就讓腳步慢下來吧。","夜空有時看不清星星，仍有自己的美。","沿著熟悉的河岸，也可以遇見新風景。","用心感受溫度，而不只是查看天氣。","冷天有暖意，熱天有微風，日子自有安排。","從大自然學習，安靜地完成自己的變化。","試著用不同顏色，替平凡的事物添點趣味。","看見老東西的新用途，是創造的樂趣。","把靈感記在隨手可見的地方。","不急著評價一個想法，先讓它長大一點。","翻開一本沒讀過的書，去別人的世界走走。","問問自己：這件事還能怎麼做？","好奇心會讓熟悉的生活重新變得有趣。","一張白紙，不必等到靈感完整才落筆。","願意拆開研究，就有機會找到新的解法。","作品不夠完美，也值得好好欣賞。","把喜歡的細節留下，做出自己的風格。","從小小的實驗裡，發現更大的可能。","少一點先入為主，多一點認真觀察。","一個奇怪的問題，也可能通往有趣的發現。","做些不為產出的事，讓想像力透口氣。","學會欣賞不同的審美，世界就寬了一些。","看著熟悉的物件，試想它還能成為什麼。","新點子不必立刻實現，先留一個位置給它。","真正的開心，是投入過程時忘了看時間。","把生活遇見的小發現，存成自己的素材。","一個小改動，常能帶來意想不到的方便。","允許靈感從不起眼的地方冒出來。","讀一篇陌生領域的文章，讓思緒換個方向。","平常就保持觀察，創意便不必等到特別時刻。","做出你自己喜歡的東西，就是值得的理由。","把最需要專注的事，留給精神最好的時刻。","知道今天的重點，才能安心放下次要的事。","開會前先想清楚，要一起解決什麼問題。","把事情交代明白，是對彼此時間的尊重。","忙到忘記方向時，不妨重新確認目標。","困難的任務，也可以由簡單的部分開頭。","將做過的經驗整理下來，方便未來使用。","比起忙碌的表象，真正的成果更值得在意。","把工作做好之外，也記得照顧自己的節奏。","每天結束前，為明天留一個清楚的起點。","善於求助不代表能力不足，而是懂得合作。","完成一段任務後，給自己一點喘息空間。","認真確認細節，能免去往後更多麻煩。","用清楚的問題，換取更有用的討論。","容易忘記的事，就交給筆記幫你記住。","把等待的時間拿來整理，而不是乾著急。","忙碌時更需要安排，不必什麼都同時進行。","今天把基礎做好，明天就有更多選擇。","留一點提前量，讓意外不必變成慌亂。","少一個不必要的步驟，多一分從容。","合作的價值，在於讓每個人都能發揮。","事情先分類，心裡就少了一團混亂。","把困難說清楚，解法往往就更容易出現。","以認真的態度完成，也以平常心接受結果。","踏實完成當下，讓下一個任務順利接續。","原本的計畫行不通，就替自己找個新入口。","生活需要調整時，別急著否定過去的努力。","逆風的時候，學會讓步伐更穩。","偶爾迷路也不奇怪，停下來看地圖就好。","尚未達成的目標，仍可以重新安排。","錯過一次機會，不代表未來沒有別的門。","做不下去時，暫時離開再回來也可以。","被打亂的節奏，可以一點一點找回來。","不要因為眼前的一段彎路，否定整趟旅程。","變動之中，先抓住自己能確認的事情。","勇氣有時不是迎上去，而是承認需要幫忙。","一段不如預期的經歷，也會留下有用的線索。","重新安排優先順序，讓下一次更合適。","放下不再適合的做法，才有空間接受新的。","先照顧當下的自己，未來可以慢慢規劃。","承認有限，反而能更清楚地用好手上的資源。","世界沒有照著劇本走，也不代表故事不好。","傷心的事情，允許它需要時間修復。","要走長遠的路，耐心比一時衝刺可靠。","有些答案，要在生活繼續之後才會出現。","遇到變化時，找回一件熟悉的小事。","就算今天的腳步不如昨日，也依然算數。","相信累積的經驗，並願意繼續修正。","把未完成的事，留給下一個有力氣的自己。","每一次重新站穩，都值得一份肯定。","享受擁有的東西，不必一直追逐下一樣。","好的生活，是能認出什麼對自己重要。","把時間用在心甘情願的事情上。","挑幾件真正喜歡的物品，好好使用它們。","日子裡的富足，也可以是一下午的安閒。","一個舒服的角落，比塞滿東西的房間珍貴。","沒有安排的假日，正好可以自由呼吸。","把日子過得有滋味，不需要繁複的形式。","適合自己的選擇，比流行的選項重要。","好好認識已經擁有的資源，也是一種智慧。","少一點匆忙購買，多一點認真挑選。","品味藏在細節裡，也藏在對事物的珍惜。","偶爾慢慢逛市場，看看季節送來的食材。","東西不一定要最新，合用才是關鍵。","一段不追趕時間的對話，非常奢侈也非常簡單。","留住心愛的老物件，讓它繼續參與生活。","善用手邊的小工具，比等待完美設備實際。","選擇讓自己自在的日常，而不是好看的表象。","用心照顧一件物品，也是在延長它的故事。","把喜歡的味道留給值得紀念的日子。","慢慢享受一頓飯，別讓它只是行程的空檔。","知道什麼已經足夠，心就有了休息的地方。","給自己留些安靜的時光，無須安排用途。","最好的回憶，往往不需要昂貴的準備。","日子不必一直加東西，也可以減少一些負擔。","把今天寫下幾句，留給未來的自己。","舊照片裡的笑容，提醒我們曾經多麼認真生活。","記住一段旅程的感受，而不只記得抵達過哪裡。","平常的對話，日後也許就是最想念的聲音。","時間帶走一些東西，也替我們留下經驗。","珍惜能和喜歡的人共享的普通星期天。","每天找一件值得記下的事。","故事不一定要轟轟烈烈，真實就很動人。","給自己寫一封信，日後再看看此刻的想法。","忙完之後回想，哪些片刻讓你真的快樂？","一張車票，也能喚醒一整段風景。","別只記得結果，也記住陪伴你的人。","在熟悉的地方拍張照片，看看歲月的變化。","新的記憶，從願意留意眼前開始。","把重要的日期記好，也留意尋常的每一天。","有些回憶不需要修飾，保持原樣就很美。","不妨重聽老朋友的故事，會有不同的理解。","人生許多轉折，當時看來只是平凡的一天。","把能做的事做好，不必預演每個未來。","有些願望會改變，請允許自己重新想像。","給喜歡的事物一點專注，它就有了停留的理由。","今天的日常，可能是明天想念的景象。","願意回頭整理，是為了帶著經驗繼續走。","時間沒有要求我們時時忙碌。","好好生活，便是給時間最真誠的回覆。","明天的天氣還不確定，今天仍能準備好心情。","願我們看到新的可能，也不忘珍惜現有的美好。","從心裡最想做的一件小事開始。","一個明亮的早晨，能帶來重新出發的氣息。","不必把未來想得很遠，先把眼前看清楚。","讓計畫為生活服務，而不是讓生活服從計畫。","願你遇到值得投入的事，也能享受完成後的休息。","保持期待，但也給結果留一些彈性。","明天有明天的安排，此刻只需要安然在這裡。","把想見的人約出來，讓期待成為真實的行動。","可以為未來努力，同時喜歡現在的自己。","願每一次出發，都帶著對世界的好奇。","一步步把想法實現，就能看見生活的變化。","為喜歡的明天，做一件今天能完成的小事。","把期待放在自己能努力的方向上。","希望不是保證，而是仍然願意往前看看。","給新的開始一點時間，讓它長成適合的樣子。","即使還看不見終點，也可以欣賞沿途。","帶著經驗迎接下一天，不必背著昨天的責備。","願每個夜晚，有值得放下的累與滿足的心。","不急著決定所有事情，也能迎接新的可能。","試著相信，平凡的努力會讓生活多些選擇。","願你在晴雨之間，都找到讓自己舒服的方式。","把今天的感謝帶到明天，讓日子延續溫暖。","回望一路的足跡，再帶著笑容開始新的循環。"];
 var stage=document.getElementById('stage'), mode='auto', lastDate='', weather=null, request=null, weatherTimer=null, weatherError=false;
-var LOCATION_KEY='magic-weather-place-v1',WEATHER_CACHE='magic-weather-data-v3',weatherLocalDate='',locationEditing=false,locationSearchSeq=0,locationChoices=[];
+var LOCATION_KEY='magic-weather-place-v1',WEATHER_CACHE='magic-weather-data-v3',weatherLocalDate='',locationEditing=false,locationSearchSeq=0,locationChoices=[],weatherOpen=false;
 var locationPresets=[
  {name:'林口',region:'新北市',country:'台灣',lat:25.0764,lon:121.3782},
  {name:'板橋',region:'新北市',country:'台灣',lat:25.01427,lon:121.46719},
@@ -510,22 +576,58 @@ function renderWeather(){
  drawForecast(daily);
  var old=Date.now()-weather.saved>30*60*1000||weatherError, t=new Date(weather.saved+8*3600000);
  set('refresh',(old?'快取・':'最後更新：')+iso(t).replace(/-/g,'/')+' '+pad(t.getUTCHours())+':'+pad(t.getUTCMinutes())+(weatherError?' ↻':''));
+ if(weatherOpen)renderWeatherDetails();
 }
 function failed(){
  weatherError=true;request=null;
- if(weather)renderWeather();else{set('current-desc','天氣離線');set('refresh','連線失敗・點擊重試');}
+ if(weather)renderWeather();else{set('current-desc','天氣離線');set('refresh','連線失敗・點擊重試');if(weatherOpen)renderWeatherDetails();}
  schedule(5*60000);
 }
 function schedule(ms){clearTimeout(weatherTimer);weatherTimer=setTimeout(loadWeather,ms);}
 function loadWeather(){
  if(request)return;clearTimeout(weatherTimer);set('refresh','更新天氣中…');
- var xhr=new XMLHttpRequest(),key=placeKey(weatherPlace);request=xhr;
- var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(weatherPlace.lat)+'&longitude='+encodeURIComponent(weatherPlace.lon)+'&current=temperature_2m,relative_humidity_2m,weather_code,is_day&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&forecast_days=7';
+ var xhr=new XMLHttpRequest(),key=placeKey(weatherPlace);request=xhr;if(weatherOpen)renderWeatherDetails();
+ var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(weatherPlace.lat)+'&longitude='+encodeURIComponent(weatherPlace.lon)+'&current=temperature_2m,relative_humidity_2m,weather_code,is_day,apparent_temperature,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&hourly=precipitation_probability,temperature_2m,weather_code,is_day,uv_index&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max,precipitation_sum&timezone=auto&forecast_days=7';
  function current(){return request===xhr&&key===placeKey(weatherPlace);}
  function fail(){if(current())failed();}
  try{xhr.open('GET',url,true);xhr.timeout=15000;
  xhr.onload=function(){if(!current())return;if(xhr.status!==200){fail();return;}try{var d=JSON.parse(xhr.responseText);if(!valid(d))throw new Error('data');weather={data:d,saved:Date.now(),place:key};weatherError=false;safeSet(WEATHER_CACHE,JSON.stringify(weather));request=null;renderWeather();schedule(15*60000);}catch(e){fail();}};
  xhr.onerror=xhr.ontimeout=xhr.onabort=fail;xhr.send();}catch(e){fail();}
+}
+function detailField(o,k,i){var a=o&&o[k];return Array.isArray(a)&&i>=0?a[i]:null;}
+function detailFormat(v,decimals){return typeof v==='number'&&isFinite(v)?v.toFixed(decimals||0):'—';}
+function detailValue(v,unit,decimals){var t=detailFormat(v,decimals);return t==='—'?'—':t+unit;}
+function detailWind(d){return typeof d==='number'&&isFinite(d)?['北','東北','東','東南','南','西南','西','西北'][Math.round((d%360+360)%360/45)%8]+'風':'—';}
+function detailMetric(name,value,unit,note){
+ return '<div class="weather-metric"><span class="weather-metric-name">'+stockEsc(name)+'</span><span class="weather-metric-value">'+stockEsc(value)+(value==='—'||!unit?'':'<small>'+stockEsc(unit)+'</small>')+'</span>'+(note?'<span class="weather-metric-note">'+stockEsc(note)+'</span>':'')+'</div>';
+}
+function detailReady(data){return !!(data&&data.current&&typeof data.current.apparent_temperature==='number'&&Array.isArray(data.hourly&&data.hourly.temperature_2m)&&Array.isArray(data.hourly&&data.hourly.weather_code)&&Array.isArray(data.daily&&data.daily.precipitation_sum));}
+function renderWeatherDetails(){
+ if(!weatherOpen)return;
+ var data=weather&&valid(weather.data)?weather.data:null,c=data?data.current:{},daily=data?data.daily:null,hourly=data?data.hourly:null,now=weatherNow(data),localDay=iso(now),today=daily?daily.time.indexOf(localDay):-1,h=localDay+'T'+pad(now.getUTCHours())+':00',hour=hourly?hourly.time.indexOf(h):-1;
+ set('weather-detail-place',placeLabel(weatherPlace));set('weather-detail-local',localDay.replace(/-/g,'/')+'・當地日期');
+ var status=request?'更新天氣中…':weatherError?(data?'連線失敗・顯示快取':'連線失敗・請點更新天氣'):data?((Date.now()-weather.saved>30*60000?'快取・':'更新：')+iso(new Date(weather.saved+8*3600000)).slice(5).replace('-','/')+' '+pad(new Date(weather.saved+8*3600000).getUTCHours())+':'+pad(new Date(weather.saved+8*3600000).getUTCMinutes())+' 台北時間'):'等待更新';
+ if(data&&!detailReady(data))status+='・詳細資料待更新';
+ set('weather-detail-status',status);
+ set('weather-detail-temp',number(c.temperature_2m));set('weather-detail-desc',data?weatherName(c.weather_code):request?'載入中…':'—');el('weather-detail-icon').innerHTML=icon(c.weather_code,c.is_day!==0);
+ set('weather-detail-range','最高 '+detailValue(detailField(daily,'temperature_2m_max',today),'°')+'　最低 '+detailValue(detailField(daily,'temperature_2m_min',today),'°'));
+ var rise=detailField(daily,'sunrise',today),fall=detailField(daily,'sunset',today);
+ set('weather-detail-sun','日出 '+(typeof rise==='string'?rise.slice(11,16):'—')+'　日落 '+(typeof fall==='string'?fall.slice(11,16):'—'));
+ var windNote=detailWind(c.wind_direction_10m),gust=detailValue(c.wind_gusts_10m,' km/h');
+ if(gust!=='—')windNote+='・陣風 '+gust;
+ el('weather-detail-metrics').innerHTML=detailMetric('體感溫度',detailFormat(c.apparent_temperature),'°C','')+detailMetric('相對濕度',detailFormat(c.relative_humidity_2m),'%','')+detailMetric('降雨機率',detailFormat(detailField(hourly,'precipitation_probability',hour)),'%','目前時段')+detailMetric('風速',detailFormat(c.wind_speed_10m,1),'km/h',windNote)+detailMetric('海平面氣壓',detailFormat(c.pressure_msl),'hPa','')+detailMetric('紫外線指數',detailFormat(detailField(hourly,'uv_index',hour),1),'','目前時段');
+ var hours='',days='';
+ // Sample the next 24 hours at 3-hour intervals beginning with the next full hour.
+ var start=Math.floor(now.getTime()/3600000)*3600000+3600000;
+ for(var i=0;i<8;i++){
+  var d=new Date(start+i*3*3600000),key=iso(d)+'T'+pad(d.getUTCHours())+':00',idx=hourly?hourly.time.indexOf(key):-1,code=detailField(hourly,'weather_code',idx),isDay=detailField(hourly,'is_day',idx),temp=detailField(hourly,'temperature_2m',idx),rain=detailField(hourly,'precipitation_probability',idx);
+  hours+='<div class="weather-hour"><span class="weather-hour-time">'+pad(d.getUTCHours())+':00</span><span class="weather-hour-date">'+(d.getUTCMonth()+1)+'/'+d.getUTCDate()+'</span><div class="weather-icon">'+icon(code,isDay!==0)+'</div><span class="weather-hour-temp">'+detailValue(temp,'°')+'</span><span class="weather-hour-rain">雨 '+detailValue(rain,'%')+'</span></div>';
+ }
+ for(var j=0;j<7;j++){
+  var day=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+j)),idx2=daily?daily.time.indexOf(iso(day)):-1,code2=detailField(daily,'weather_code',idx2),hi=detailField(daily,'temperature_2m_max',idx2),lo=detailField(daily,'temperature_2m_min',idx2),rain2=detailField(daily,'precipitation_probability_max',idx2),mm=detailField(daily,'precipitation_sum',idx2);
+  days+='<div class="weather-day"><span class="weather-day-name'+(j===0?' orange':'')+'">'+(j===0?'今天':'週'+week[day.getUTCDay()])+'</span><span class="weather-day-date">'+(day.getUTCMonth()+1)+'/'+day.getUTCDate()+'</span><div class="weather-icon">'+icon(code2,true)+'</div><span class="weather-day-desc">'+(typeof code2==='number'?weatherName(code2):'待更新')+'</span><span class="weather-day-range"><span class="orange">'+detailValue(hi,'°')+'</span> / '+detailValue(lo,'°')+'</span><span class="weather-day-rain">雨 '+detailValue(rain2,'%')+'</span><span class="weather-day-mm">雨量 '+detailValue(mm,' mm',1)+'</span></div>';
+ }
+ el('weather-detail-hours').innerHTML=hours;el('weather-detail-days').innerHTML=days;
 }
 function restorePlaceWeather(){
  try{var c=JSON.parse(safeGet(WEATHER_CACHE));if(c&&c.place===placeKey(weatherPlace)&&valid(c.data)&&typeof c.saved==='number'){weather=c;renderWeather();return;}}catch(e){}
@@ -570,7 +672,7 @@ function searchWeatherPlaces(q){
  }
  try{xhr.open('GET',url,true);xhr.timeout=10000;xhr.onload=function(){done(xhr.status===200);};xhr.onerror=xhr.ontimeout=xhr.onabort=function(){done(false);};xhr.send();}catch(e){done(false);}
 }
-el('weather-location').onclick=openLocationEditor;
+el('weather-location').onclick=openLocationEditor;el('weather-detail-location').onclick=openLocationEditor;el('weather-detail-refresh').onclick=loadWeather;el('weather-back').onclick=function(){location.hash='';syncStockView();};
 el('location-cancel').onclick=closeLocationEditor;
 el('location-presets').onclick=function(){locationSearchSeq++;el('location-input').value='';showLocationChoices(locationPresets,'常用地點');};
 el('location-form').onsubmit=function(e){e.preventDefault();searchWeatherPlaces(el('location-input').value);try{el('location-input').blur();}catch(e){}};
@@ -654,13 +756,14 @@ function refreshStockData(){
  pump();
 }
 function syncStockView(){
- var open=location.hash==='#stocks';usOpen=location.hash==='#us-stocks';newsOpen=location.hash==='#latest-news'||location.hash==='#focus-news';radioOpen=location.hash==='#radio';todoOpen=location.hash==='#todo';
- stockOpen=open;el('clock-view').style.display=open||usOpen||newsOpen||radioOpen||todoOpen?'none':'block';
- [['stocks-view',open],['us-stocks-view',usOpen],['news-view',newsOpen],['radio-view',radioOpen],['todo-view',todoOpen]].forEach(function(v){el(v[0]).style.display=v[1]?'block':'none';el(v[0]).setAttribute('aria-hidden',v[1]?'false':'true');});
+ var open=location.hash==='#stocks';weatherOpen=location.hash==='#weather';usOpen=location.hash==='#us-stocks';newsOpen=location.hash==='#latest-news'||location.hash==='#focus-news';radioOpen=location.hash==='#radio';todoOpen=location.hash==='#todo';
+ stockOpen=open;el('clock-view').style.display=open||usOpen||newsOpen||radioOpen||todoOpen||weatherOpen?'none':'block';
+ [['stocks-view',open],['us-stocks-view',usOpen],['news-view',newsOpen],['radio-view',radioOpen],['todo-view',todoOpen],['weather-view',weatherOpen]].forEach(function(v){el(v[0]).style.display=v[1]?'block':'none';el(v[0]).setAttribute('aria-hidden',v[1]?'false':'true');});
  if(usOpen){renderUsGrid();if(!usAttempt||Date.now()-usAttempt>=5*60000)loadUs();}else closeUsEditor();
  if(newsOpen){renderNews();if(!newsAttempt||Date.now()-newsAttempt>=5*60000)loadNews();}
  if(radioOpen){renderRadio();}else{radioEditing=false;closeRadioEditor();}
  if(todoOpen){renderTodos();}else if(todoEditing){cancelTodoEdit();}
+ if(weatherOpen){renderWeatherDetails();if(!request&&(!weather||!detailReady(weather.data)||Date.now()-weather.saved>=15*60000))loadWeather();}
  if(open){renderStockGrid();if(!stockLastAttempt||Date.now()-stockLastAttempt>=5*60000)refreshStockData();}
  else closeStockEditor();
  updateBedside(taipei());
@@ -975,7 +1078,7 @@ function nextBedsideEnd(d){
 function updateBedside(d){
  var home=el('clock-view').style.display!=='none';
  if(bedsideManualUntil&&d.getTime()>=bedsideManualUntil)bedsideManualUntil=0;
- if(!home){bedsideManualUntil=0;if(bedsideEditing)closeBedsideEditor();if(locationEditing)closeLocationEditor();}
+ if(!home){bedsideManualUntil=0;if(bedsideEditing)closeBedsideEditor();if(locationEditing&&!weatherOpen)closeLocationEditor();}
  var w=bedsideWindow(d),show=home&&!bedsideEditing&&!locationEditing&&(bedsideManualUntil>0||!!(w&&w!==bedsideDismissed));
  if(show!==bedsideActive){
   bedsideActive=show;el('bedside-view').style.display=show?'block':'none';
