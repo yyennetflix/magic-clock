@@ -94,7 +94,7 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 .daily-quote{flex:1;min-width:0;text-align:center;font-size:26px;line-height:1.35;letter-spacing:.3px;font-weight:550;white-space:nowrap}
 #stage.night .daily-label{border-color:#383a3a}
 /* In-app Taiwan watchlist; matches the Magic Clock palette. */
-#stocks-view,#us-stocks-view,#news-view,#radio-view{display:none;width:100%;height:100%}
+#stocks-view,#us-stocks-view,#news-view,#radio-view,#todo-view{display:none;width:100%;height:100%}
 .stock-header{height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #777975;padding:0 4px 11px}
 .stock-title{font-size:30px;font-weight:700;line-height:1}
 .stock-actions{display:flex;align-items:center}
@@ -181,6 +181,35 @@ button.stock-card{cursor:pointer}
 #stage.night .radio-player{background:#171a1a;border-color:#383a3a}
 #stage.night .radio-selected{background:#211d1a;border-color:#a75b39}
 #stage.night .radio-channel,#stage.night .radio-state{color:#858c89}
+/* Local task list: large touch controls, one scrollable list and ES5 logic. */
+.todo-form{height:78px;display:flex;align-items:center;padding:10px 4px}
+.todo-input{flex:1;min-width:0;height:54px;padding:10px 15px;background:#1b1f20;border:1px solid #777975;border-radius:9px;color:inherit;font:inherit;font-size:23px;-webkit-user-select:text;user-select:text}
+.todo-input:focus{outline:2px solid #bb9fea;outline-offset:-2px}
+.todo-form .stock-control{height:54px;min-width:94px;font-size:22px}
+.todo-add{background:#62468d;border-color:#9477be;color:#fff6e6}
+#todo-cancel{display:none}
+.todo-toolbar{height:51px;display:flex;align-items:center;justify-content:space-between;padding:0 4px 6px}
+.todo-filters{display:flex;align-items:center}
+.todo-filters .stock-control{font-size:18px;min-height:44px;margin:0 8px 0 0;padding:8px 18px}
+.todo-filters .stock-control[aria-pressed="true"]{border-color:#bd9ee4;background:#4f386b;color:#fff3e4}
+.todo-count{font-size:19px;color:#b9b8ae;white-space:nowrap}
+.todo-list{height:512px;padding:3px 4px 0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.todo-row{display:flex;align-items:center;min-height:76px;padding:8px 10px;border:1px solid #5c5f5b;background:#191c1d;border-radius:9px;margin-bottom:8px}
+.todo-row:last-child{margin-bottom:3px}
+.todo-check{display:flex;align-items:center;text-align:left;flex:1;min-width:0;min-height:52px;border:0;background:none;color:inherit;font:inherit;padding:4px 0;margin-right:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.todo-box{flex:0 0 32px;width:32px;height:32px;line-height:29px;border:2px solid #9b9c94;border-radius:7px;font-size:24px;font-weight:700;text-align:center;margin-right:16px;color:#e5f6e6}
+.todo-text{min-width:0;white-space:normal;overflow-wrap:break-word;word-break:break-word;font-size:24px;line-height:1.3}
+.todo-row.done .todo-box{background:#438861;border-color:#75bd90}
+.todo-row.done .todo-text{text-decoration:line-through;color:#a0a4a0}
+.todo-row .stock-control{flex:0 0 auto;margin-left:8px;padding:8px 13px;min-height:44px;font-size:17px}
+.todo-delete{color:#ff9693}
+.todo-empty{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:23px;color:#a2aaa9}
+.todo-footer{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 5px;font-size:15px;color:#a2aaa9}
+#todo-message{color:#ffc08f}
+#stage.night .todo-row,#stage.night .todo-input{background:#151717;border-color:#383a3a}
+#stage.night .todo-count,#stage.night .todo-footer,#stage.night .todo-empty{color:#828a86}
+#stage.night .todo-row.done .todo-text{color:#646b67}
+#stage.night .todo-add,#stage.night .todo-filters .stock-control[aria-pressed="true"]{background:#3f3155;color:#c8b9d9}
 </style>
 </head>
 <body>
@@ -206,7 +235,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut tw" href="#stocks" aria-label="開啟今日台股觀察清單"><span class="shortcut-icon" aria-hidden="true">↗</span><span class="shortcut-label">今日台股</span></a>
 <a class="shortcut us" href="#us-stocks" aria-label="開啟今日美股觀察清單"><span class="shortcut-icon" aria-hidden="true">↗</span><span class="shortcut-label">今日美股</span></a>
 <a class="shortcut news" href="#focus-news" aria-label="開啟焦點新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">焦點新聞</span></a>
-<a class="shortcut calendar-link" href="https://calendar.google.com/" target="_blank" rel="noopener" aria-label="開啟 Google 日曆"><span class="shortcut-icon" aria-hidden="true">▦</span><span class="shortcut-label">行事曆</span></a>
+<a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
 <div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
@@ -246,6 +275,13 @@ button.stock-card{cursor:pointer}
 <div class="stock-meta"><span>ETtoday 東森新聞雲</span><span id="news-status">正在載入焦點新聞</span></div>
 <div class="news-list" id="news-list"></div>
 <div class="news-footer"><a href="https://www.ettoday.net/news/focus/%E7%84%A6%E9%BB%9E%E6%96%B0%E8%81%9E/" target="_blank" rel="noopener">前往 ETtoday 焦點新聞原頁 ↗</a><div class="stock-actions"><span id="news-page">1 / 1</span><button id="news-prev" class="stock-control">‹ 上一頁</button><button id="news-next" class="stock-control">下一頁 ›</button></div></div>
+</section>
+<section id="todo-view" aria-label="待辦事項" aria-hidden="true">
+<div class="stock-header"><div class="stock-title">待辦事項</div><div class="stock-actions"><button id="todo-back" type="button" class="stock-control">‹ 回到時鐘</button></div></div>
+<form id="todo-form" class="todo-form"><input id="todo-input" class="todo-input" type="text" maxlength="160" aria-label="待辦事項內容" placeholder="輸入要做的事情…" autocomplete="off"><button id="todo-submit" type="submit" class="stock-control todo-add">＋ 新增</button><button id="todo-cancel" type="button" class="stock-control">取消</button></form>
+<div class="todo-toolbar"><div class="todo-filters" aria-label="篩選待辦事項"><button id="todo-all" type="button" class="stock-control" aria-pressed="true">全部</button><button id="todo-pending" type="button" class="stock-control" aria-pressed="false">未完成</button><button id="todo-done" type="button" class="stock-control" aria-pressed="false">已完成</button></div><span class="todo-count" id="todo-count" aria-live="polite">未完成 0・已完成 0</span></div>
+<div id="todo-list" class="todo-list" aria-label="我的清單"></div>
+<div class="todo-footer"><span id="todo-storage">僅儲存在本機，不會跨裝置同步</span><span id="todo-message" role="status"></span></div>
 </section>
 <div id="us-editor" role="dialog" aria-modal="true" aria-label="美股自選股票設定">
 <form class="stock-dialog" id="us-form">
@@ -443,12 +479,13 @@ function refreshStockData(){
  pump();
 }
 function syncStockView(){
- var open=location.hash==='#stocks';usOpen=location.hash==='#us-stocks';newsOpen=location.hash==='#focus-news';radioOpen=location.hash==='#radio';
- stockOpen=open;el('clock-view').style.display=open||usOpen||newsOpen||radioOpen?'none':'block';
- [['stocks-view',open],['us-stocks-view',usOpen],['news-view',newsOpen],['radio-view',radioOpen]].forEach(function(v){el(v[0]).style.display=v[1]?'block':'none';el(v[0]).setAttribute('aria-hidden',v[1]?'false':'true');});
+ var open=location.hash==='#stocks';usOpen=location.hash==='#us-stocks';newsOpen=location.hash==='#focus-news';radioOpen=location.hash==='#radio';todoOpen=location.hash==='#todo';
+ stockOpen=open;el('clock-view').style.display=open||usOpen||newsOpen||radioOpen||todoOpen?'none':'block';
+ [['stocks-view',open],['us-stocks-view',usOpen],['news-view',newsOpen],['radio-view',radioOpen],['todo-view',todoOpen]].forEach(function(v){el(v[0]).style.display=v[1]?'block':'none';el(v[0]).setAttribute('aria-hidden',v[1]?'false':'true');});
  if(usOpen){renderUsGrid();if(!usAttempt||Date.now()-usAttempt>=5*60000)loadUs();}else closeUsEditor();
  if(newsOpen){renderNews();if(!newsAttempt||Date.now()-newsAttempt>=5*60000)loadNews();}
  if(radioOpen){renderRadio();}else{radioEditing=false;closeRadioEditor();}
+ if(todoOpen){renderTodos();}else if(todoEditing){cancelTodoEdit();}
  if(open){renderStockGrid();if(!stockLastAttempt||Date.now()-stockLastAttempt>=5*60000)refreshStockData();}
  else closeStockEditor();
 }
@@ -605,6 +642,85 @@ el('radio-cancel').onclick=closeRadioEditor;
 el('radio-remove').onclick=function(){if(radioEdited<0)return;var i=radioEdited;if(radioActive===i)stopRadio();radioSlots[i]=null;saveRadio();closeRadioEditor();renderRadio();};
 el('radio-form').onsubmit=function(event){event.preventDefault();if(radioEdited<0)return;var value=el('radio-select').value,item=value==='custom'?{name:el('radio-name').value.trim(),url:el('radio-url').value.trim()}:value,rec=getRadio(item);if(!rec){set('radio-edit-message','請選擇電台，或輸入名稱及有效 HTTPS 直播網址。');return;}for(var i=0;i<12;i++){var existing=getRadio(radioSlots[i]);if(i!==radioEdited&&existing&&existing.url===rec.url){set('radio-edit-message','此電台已在清單中。');return;}}if(radioActive===radioEdited)stopRadio();radioSlots[radioEdited]=item;saveRadio();closeRadioEditor();renderRadio();};
 el('radio-back').onclick=el('stocks-back').onclick;el('radio-stop').onclick=el('radio-clock-stop').onclick=stopRadio;
+/* The task list never leaves this browser. Separate key so app updates preserve tasks. */
+var TODO_KEY='magic-clock-todos-v1',todos=[],todoOpen=false,todoFilter='all',todoEditing='',todoStorageOK=true,todoLimit=250,todoSerial=0;
+function readTodos(){
+ try{
+  var stored=localStorage.getItem(TODO_KEY);
+  if(stored===null)return;
+  var parsed=JSON.parse(stored),seen={};
+  if(!Array.isArray(parsed))throw Error('Invalid task list');
+  for(var i=0;i<parsed.length;i++){
+   var t=parsed[i];
+   if(t&&typeof t.id==='string'&&/^t[0-9]+-[0-9]+$/.test(t.id)&&!seen[t.id]&&typeof t.text==='string'&&t.text.trim()&&t.text.length<=160&&typeof t.done==='boolean'){
+    seen[t.id]=true;todos.push({id:t.id,text:t.text,done:t.done});
+   }
+  }
+ }catch(e){todoStorageOK=false;}
+}
+function rememberTodos(){try{localStorage.setItem(TODO_KEY,JSON.stringify(todos));todoStorageOK=true;}catch(e){todoStorageOK=false;}}
+function todoIndex(id){for(var i=0;i<todos.length;i++)if(todos[i].id===id)return i;return -1;}
+function newTodoId(){var id;do{id='t'+Date.now()+'-'+(++todoSerial);}while(todoIndex(id)!==-1);return id;}
+function renderTodos(){
+ var open=0,done=0,s='';
+ todos.forEach(function(t){if(t.done)done++;else open++;});
+ set('todo-count','未完成 '+open+'・已完成 '+done);
+ ['all','pending','done'].forEach(function(f){el('todo-'+f).setAttribute('aria-pressed',todoFilter===f?'true':'false');});
+ function row(t){
+  return '<div class="todo-row'+(t.done?' done':'')+'"><button type="button" class="todo-check" role="checkbox" aria-checked="'+(t.done?'true':'false')+'" data-todo-action="toggle" data-todo-id="'+t.id+'"><span class="todo-box" aria-hidden="true">'+(t.done?'✓':'')+'</span><span class="todo-text">'+stockEsc(t.text)+'</span></button><button type="button" class="stock-control" data-todo-action="edit" data-todo-id="'+t.id+'" aria-label="編輯 '+stockEsc(t.text)+'">編輯</button><button type="button" class="stock-control todo-delete" data-todo-action="delete" data-todo-id="'+t.id+'" aria-label="刪除 '+stockEsc(t.text)+'">刪除</button></div>';
+ }
+ if(todoFilter!=='done')todos.forEach(function(t){if(!t.done)s+=row(t);});
+ if(todoFilter!=='pending')todos.forEach(function(t){if(t.done)s+=row(t);});
+ el('todo-list').innerHTML=s||'<div class="todo-empty">'+(todoFilter==='done'?'還沒有已完成的事項':todoFilter==='pending'&&todos.length?'目前沒有未完成的事項':'輸入一件想完成的事，開始你的清單。')+'</div>';
+ set('todo-storage',todoStorageOK?'僅儲存在本機，不會跨裝置同步':'無法儲存至本機，關閉頁面可能遺失清單');
+}
+function todoNotice(message){set('todo-message',message);}
+function cancelTodoEdit(){
+ todoEditing='';el('todo-input').value='';el('todo-input').placeholder='輸入要做的事情…';
+ set('todo-submit','＋ 新增');el('todo-cancel').style.display='none';todoNotice('');
+}
+function editTodo(i){
+ var t=todos[i];if(!t)return;todoEditing=t.id;el('todo-input').value=t.text;el('todo-input').placeholder='編輯待辦事項';
+ set('todo-submit','儲存');el('todo-cancel').style.display='inline-block';todoNotice('');
+ try{el('todo-input').focus();}catch(e){}
+}
+readTodos();
+el('todo-form').onsubmit=function(event){
+ event.preventDefault();var value=el('todo-input').value.trim();
+ if(!value){todoNotice('請先輸入待辦事項');return;}
+ if(value.length>160){todoNotice('請將內容縮短至 160 字元內');return;}
+ if(todoEditing){
+  var i=todoIndex(todoEditing);if(i===-1){cancelTodoEdit();todoNotice('找不到要編輯的事項');return;}
+  todos[i].text=value;
+ }else{
+  if(todos.length>=todoLimit){todoNotice('清單已滿，請先刪除不需要的事項');return;}
+  todos.unshift({id:newTodoId(),text:value,done:false});if(todoFilter==='done')todoFilter='all';
+  el('todo-list').scrollTop=0;
+ }
+ rememberTodos();cancelTodoEdit();renderTodos();
+ try{el('todo-input').blur();}catch(e){}
+};
+el('todo-cancel').onclick=cancelTodoEdit;
+['all','pending','done'].forEach(function(f){el('todo-'+f).onclick=function(){todoFilter=f;el('todo-list').scrollTop=0;todoNotice('');renderTodos();};});
+el('todo-input').oninput=function(){todoNotice('');};
+el('todo-list').onclick=function(event){
+ var t=event.target;
+ while(t&&t!==el('todo-list')){
+  var action=t.getAttribute&&t.getAttribute('data-todo-action'),id=t.getAttribute&&t.getAttribute('data-todo-id');
+  if(action&&id){
+   var i=todoIndex(id);if(i<0)return;
+   if(action==='edit'){editTodo(i);return;}
+   if(action==='toggle'){todos[i].done=!todos[i].done;}
+   else if(action==='delete'){
+    if(!window.confirm('確定刪除這項待辦事項？'))return;
+    if(todoEditing===id)cancelTodoEdit();todos.splice(i,1);
+   }else return;
+   rememberTodos();todoNotice('');renderTodos();return;
+  }
+  t=t.parentNode;
+ }
+};
+el('todo-back').onclick=el('stocks-back').onclick;
 window.addEventListener('hashchange',syncStockView);window.addEventListener('online',function(){if(stockOpen)refreshStockData();if(usOpen)loadUs();if(newsOpen)loadNews();});
 setInterval(function(){if(stockOpen&&Date.now()-stockLastAttempt>=15*60000)refreshStockData();if(usOpen&&Date.now()-usAttempt>=15*60000)loadUs();if(newsOpen&&Date.now()-newsAttempt>=15*60000)loadNews();},60000);
 syncStockView();
