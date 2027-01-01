@@ -377,6 +377,74 @@ button.stock-card{cursor:pointer}
 .bedside-silver .bedside-bottom{background:linear-gradient(180deg,#bec2b9,#e0e1d8 12%,#d2d5cd 80%,#b8bdb3 100%);border-color:#e0e3db}
 .bedside-silver .bedside-date,.bedside-silver .bedside-weather-place{color:#e1dfd5}
 .bedside-silver .bedside-separator span{background:#d9dbd2}
+/* Original low-light nixie clock: glass envelopes, electrode mesh, glowing
+   numerals and a graphite plinth. No canvas loop or external clock assets. */
+#bedside-view.bedside-nixie{background:#080605;background:radial-gradient(ellipse at 50% 42%,#27130b 0,#110a07 43%,#050505 78%)}
+#bedside-view.bedside-nixie:after{background:none}
+.bedside-nixie .bedside-clock{display:none}
+.nixie-clock{display:none;width:854px;height:324px;position:relative;align-items:flex-end;justify-content:center;margin:0}
+.bedside-nixie .nixie-clock{display:flex}
+.nixie-clock:before{content:"";position:absolute;bottom:3px;left:13px;right:13px;height:50px;border:1px solid #37302b;border-radius:8px 8px 5px 5px;background:linear-gradient(180deg,#35302e 0%,#1c1918 22%,#0b0a0a 37%,#151311 100%);box-shadow:0 7px 26px #000,0 20px 35px rgba(139,55,12,.1)}
+.nixie-tube,.nixie-colon{position:relative;display:block;flex:0 0 105px;height:282px;margin:0 5px 39px;z-index:1}
+.nixie-glass{position:absolute;left:5px;right:5px;bottom:44px;height:224px;border:1px solid #6e5041;border-radius:43px 43px 13px 13px;overflow:hidden;background:radial-gradient(ellipse at 50% 66%,rgba(142,45,6,.38),transparent 66%),linear-gradient(90deg,#1a1110 0%,#713d26 6%,#2f180e 14%,#190d09 50%,#4d2313 86%,#96664f 94%,#1c1412 100%);box-shadow:inset 2px 0 4px rgba(211,170,139,.27),inset -2px 0 3px rgba(255,220,180,.22),0 0 15px rgba(205,76,11,.16)}
+.nixie-glass:before{content:"";position:absolute;left:13px;right:10px;top:37px;bottom:17px;border:1px solid rgba(197,138,87,.19);border-radius:15px 15px 12px 12px;background:repeating-linear-gradient(60deg,transparent 0,transparent 12px,rgba(183,113,61,.15) 13px,transparent 14px),repeating-linear-gradient(-60deg,transparent 0,transparent 12px,rgba(183,113,61,.13) 13px,transparent 14px);box-shadow:inset 0 0 10px #160a05}
+.nixie-glass:after{content:"";position:absolute;top:4px;left:8px;right:8px;height:40px;border-top:3px solid rgba(244,241,226,.53);border-radius:50%;background:linear-gradient(180deg,rgba(230,214,193,.12),transparent 45%);pointer-events:none}
+.nixie-tip{position:absolute;top:1px;left:calc(50% - 8px);width:16px;height:19px;border-radius:48% 48% 25% 25%;border:1px solid #7c6961;background:linear-gradient(90deg,#211715,#b9a18c 40%,#4e3223 66%,#140c09);box-shadow:0 -2px 3px rgba(243,228,206,.15)}
+.nixie-digit{position:absolute;display:block;left:0;right:0;top:18px;height:184px;text-align:center;font-family:"Helvetica Neue","Segoe UI Light",Arial,sans-serif;font-weight:200;font-size:143px;line-height:184px;color:#ffce84;-webkit-text-stroke:.45px #ffe2a8;text-shadow:0 0 3px #fff0cc,0 0 8px #ff9d38,0 0 18px #f55c13,0 0 28px rgba(230,55,0,.9);font-variant-numeric:tabular-nums}
+.nixie-base{position:absolute;left:0;right:0;bottom:0;height:48px;border-radius:10px 10px 11px 11px;border:1px solid #49413e;background:linear-gradient(90deg,#131211,#383534 24%,#4b4744 45%,#262321 70%,#0a0909);box-shadow:0 4px 8px #000,inset 0 3px 1px #6d5d51}
+.nixie-colon{flex-basis:30px;margin-left:2px;margin-right:2px;height:282px}
+.nixie-colon .nixie-glass{left:4px;right:4px;bottom:44px;height:178px;border-radius:13px 13px 5px 5px}
+.nixie-colon .nixie-glass:before{display:none}
+.nixie-colon .nixie-glass:after{left:3px;right:3px}
+.nixie-colon .nixie-base{height:48px;border-radius:5px}
+.nixie-dot{display:block;position:absolute;left:calc(50% - 5px);width:10px;height:12px;border-radius:48%;background:#ffd28c;box-shadow:0 0 4px #ffe4a2,0 0 10px #ff8e29,0 0 18px #ff5f09}
+.nixie-dot:first-child{top:51px}.nixie-dot:nth-child(2){top:108px}
+.bedside-nixie .bedside-date{color:#b09780;letter-spacing:2px}
+.bedside-nixie .bedside-weather-place,.bedside-nixie .bedside-weather-temp,.bedside-nixie .bedside-forecast-range{color:#c6a285}
+.bedside-nixie .bedside-weather-desc,.bedside-nixie .bedside-forecast-label{color:#a28e7c}
+.bedside-nixie .bedside-current,.bedside-nixie .bedside-forecast,.bedside-nixie .bedside-forecast-day{border-color:rgba(170,113,65,.22)}
+.bedside-nixie .bedside-weather{margin-top:20px}
+#bedside-view.bedside-nixie.clock-only{background:radial-gradient(ellipse at 50% 45%,#24130d 0,#0c0705 45%,#020202 80%)}
+#bedside-view.bedside-nixie.clock-only .nixie-clock{-webkit-transform:scale(1.10);transform:scale(1.10)}
+/* Two original mechanical dial themes: warm timber and railway-inspired
+   high contrast. The same three hands are updated once per second. */
+.analog-clock{display:none;width:854px;height:324px;align-items:center;justify-content:center}
+.bedside-zen .analog-clock,.bedside-rail .analog-clock{display:flex}
+.bedside-zen .bedside-clock,.bedside-rail .bedside-clock{display:none}
+#bedside-view.bedside-zen{background:#17140f;background:radial-gradient(ellipse at 50% 45%,rgba(104,78,48,.3),transparent 57%),repeating-linear-gradient(90deg,#1c1812 0,#221b14 2px,#211a13 9px,#19160f 10px,#1d1812 46px)}
+#bedside-view.bedside-rail{background:#0a1015;background:radial-gradient(ellipse at 50% 36%,#29333a 0,#11171c 51%,#06090b 83%)}
+#bedside-view.bedside-zen:after,#bedside-view.bedside-rail:after{background:none}
+.analog-rim{position:relative;display:block;width:324px;height:324px;flex:0 0 324px;border-radius:50%;padding:13px;background:linear-gradient(145deg,#ad9a7e,#5e4831 22%,#34291e 66%,#a28564);border:1px solid #a78b67;box-shadow:0 18px 28px rgba(0,0,0,.65),inset 0 0 0 2px rgba(242,218,177,.18)}
+.analog-face{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;color:#766855;background:radial-gradient(ellipse at 37% 29%,#e3d3b3,#c2ad86 83%);border:2px solid #4f4332;box-shadow:inset 0 0 15px rgba(53,39,24,.42)}
+.analog-tick{position:absolute;display:block;left:50%;top:0;height:100%;width:0;transform-origin:0 50%;-webkit-transform-origin:0 50%}
+.analog-tick:before{content:"";display:block;position:absolute;left:-1px;top:11px;width:2px;height:8px;border-radius:2px;background:currentColor}
+.analog-tick.major:before{width:4px;height:20px;left:-2px;top:13px}
+.analog-tick.cardinal:before{width:6px;height:23px;left:-3px}
+.bedside-zen .analog-tick:not(.major){display:none}
+.bedside-zen .analog-tick.major:before{height:9px;width:3px;left:-1.5px;top:16px}
+.bedside-zen .analog-tick.cardinal:before{height:14px;width:3px;left:-1.5px}
+.analog-numeral{position:absolute;display:none;color:inherit;font:600 25px/30px Arial,Helvetica,sans-serif;text-align:center;width:38px;height:30px}
+.analog-12{left:calc(50% - 19px);top:35px}.analog-3{right:31px;top:calc(50% - 15px)}.analog-6{left:calc(50% - 19px);bottom:35px}.analog-9{left:31px;top:calc(50% - 15px)}
+.analog-pointer{position:absolute;display:block;top:0;left:0;width:100%;height:100%;transform-origin:50% 50%;-webkit-transform-origin:50% 50%}
+.analog-pointer:before{content:"";position:absolute;left:calc(50% - 4px);top:27%;width:8px;height:27%;border-radius:4px;background:#4d3a29;box-shadow:1px 1px 2px rgba(0,0,0,.14)}
+.analog-minute:before{left:calc(50% - 2.5px);top:13%;width:5px;height:41%;border-radius:3px}
+.analog-second:before{left:calc(50% - 1px);top:9%;width:2px;height:53%;border-radius:2px;background:#966044}
+.analog-pin{position:absolute;left:calc(50% - 6px);top:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:#795339;border:1px solid #af855c;box-shadow:0 1px 3px rgba(0,0,0,.36)}
+.bedside-rail .analog-rim{padding:9px;border:1px solid #969da0;background:linear-gradient(145deg,#a5a6a5,#535c63 21%,#15191c 66%,#70797e)}
+.bedside-rail .analog-face{background:radial-gradient(ellipse at 35% 30%,#e3e5df,#cdd1cb 97%);color:#242a2c;border-color:#0d1418}
+.bedside-rail .analog-numeral{display:block}
+.bedside-rail .analog-tick.major:before{height:17px}
+.bedside-rail .analog-tick.cardinal:before{height:21px}
+.bedside-rail .analog-pointer:before{background:#1d262b;width:11px;left:calc(50% - 5.5px);border-radius:1px}
+.bedside-rail .analog-minute:before{width:7px;left:calc(50% - 3.5px)}
+.bedside-rail .analog-second:before{background:#bc3828;width:3px;left:calc(50% - 1.5px);border-radius:1px}
+.bedside-rail .analog-pin{background:#b43225;border-color:#e36a52}
+.bedside-zen .bedside-date,.bedside-zen .bedside-weather-temp,.bedside-zen .bedside-weather-place{color:#c0ad8d}
+.bedside-rail .bedside-date,.bedside-rail .bedside-weather-temp,.bedside-rail .bedside-weather-place{color:#c6ced1}
+#bedside-view.bedside-zen.clock-only{background:radial-gradient(ellipse at 50% 45%,#372c20,#17120e 70%)}
+#bedside-view.bedside-rail.clock-only{background:radial-gradient(ellipse at 50% 45%,#202c33,#070a0d 70%)}
+#bedside-view.clock-only .analog-clock{-webkit-transform:scale(1.55);transform:scale(1.55)}
+.bedside-zen .bedside-weather,.bedside-rail .bedside-weather{margin-top:22px}
 .bedside-weather{display:flex;flex-direction:column;width:828px;margin-top:29px}
 .bedside-current{display:flex;align-items:center;justify-content:space-between;text-align:left;border-top:1px solid rgba(185,190,185,.23);padding:11px 5px 9px}
 .bedside-current-left{display:flex;align-items:center;text-align:left;min-width:0;flex:1}
@@ -457,7 +525,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.21</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.22</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
@@ -487,6 +555,8 @@ button.stock-card{cursor:pointer}
 <span class="bedside-face bedside-bottom bedside-moving"><span id="bedside-minute-new">00</span></span>
 <span class="bedside-hinge"></span><span class="bedside-notch hinge-left"></span><span class="bedside-notch hinge-right"></span>
 </span></span>
+<span class="nixie-clock" aria-hidden="true"><span class="nixie-tube"><span class="nixie-tip"></span><span class="nixie-glass"><span class="nixie-digit" id="nixie-digit-0">0</span></span><span class="nixie-base"></span></span><span class="nixie-tube"><span class="nixie-tip"></span><span class="nixie-glass"><span class="nixie-digit" id="nixie-digit-1">0</span></span><span class="nixie-base"></span></span><span class="nixie-colon"><span class="nixie-glass"><span class="nixie-dot"></span><span class="nixie-dot"></span></span><span class="nixie-base"></span></span><span class="nixie-tube"><span class="nixie-tip"></span><span class="nixie-glass"><span class="nixie-digit" id="nixie-digit-2">0</span></span><span class="nixie-base"></span></span><span class="nixie-tube"><span class="nixie-tip"></span><span class="nixie-glass"><span class="nixie-digit" id="nixie-digit-3">0</span></span><span class="nixie-base"></span></span><span class="nixie-colon"><span class="nixie-glass"><span class="nixie-dot"></span><span class="nixie-dot"></span></span><span class="nixie-base"></span></span><span class="nixie-tube"><span class="nixie-tip"></span><span class="nixie-glass"><span class="nixie-digit" id="nixie-digit-4">0</span></span><span class="nixie-base"></span></span><span class="nixie-tube"><span class="nixie-tip"></span><span class="nixie-glass"><span class="nixie-digit" id="nixie-digit-5">0</span></span><span class="nixie-base"></span></span></span>
+<span class="analog-clock" aria-hidden="true"><span class="analog-rim"><span class="analog-face"><span class="analog-tick major cardinal" style="-webkit-transform:rotate(0deg);transform:rotate(0deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(6deg);transform:rotate(6deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(12deg);transform:rotate(12deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(18deg);transform:rotate(18deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(24deg);transform:rotate(24deg)"></span><span class="analog-tick major" style="-webkit-transform:rotate(30deg);transform:rotate(30deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(36deg);transform:rotate(36deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(42deg);transform:rotate(42deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(48deg);transform:rotate(48deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(54deg);transform:rotate(54deg)"></span><span class="analog-tick major" style="-webkit-transform:rotate(60deg);transform:rotate(60deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(66deg);transform:rotate(66deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(72deg);transform:rotate(72deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(78deg);transform:rotate(78deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(84deg);transform:rotate(84deg)"></span><span class="analog-tick major cardinal" style="-webkit-transform:rotate(90deg);transform:rotate(90deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(96deg);transform:rotate(96deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(102deg);transform:rotate(102deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(108deg);transform:rotate(108deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(114deg);transform:rotate(114deg)"></span><span class="analog-tick major" style="-webkit-transform:rotate(120deg);transform:rotate(120deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(126deg);transform:rotate(126deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(132deg);transform:rotate(132deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(138deg);transform:rotate(138deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(144deg);transform:rotate(144deg)"></span><span class="analog-tick major" style="-webkit-transform:rotate(150deg);transform:rotate(150deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(156deg);transform:rotate(156deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(162deg);transform:rotate(162deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(168deg);transform:rotate(168deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(174deg);transform:rotate(174deg)"></span><span class="analog-tick major cardinal" style="-webkit-transform:rotate(180deg);transform:rotate(180deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(186deg);transform:rotate(186deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(192deg);transform:rotate(192deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(198deg);transform:rotate(198deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(204deg);transform:rotate(204deg)"></span><span class="analog-tick major" style="-webkit-transform:rotate(210deg);transform:rotate(210deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(216deg);transform:rotate(216deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(222deg);transform:rotate(222deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(228deg);transform:rotate(228deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(234deg);transform:rotate(234deg)"></span><span class="analog-tick major" style="-webkit-transform:rotate(240deg);transform:rotate(240deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(246deg);transform:rotate(246deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(252deg);transform:rotate(252deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(258deg);transform:rotate(258deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(264deg);transform:rotate(264deg)"></span><span class="analog-tick major cardinal" style="-webkit-transform:rotate(270deg);transform:rotate(270deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(276deg);transform:rotate(276deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(282deg);transform:rotate(282deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(288deg);transform:rotate(288deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(294deg);transform:rotate(294deg)"></span><span class="analog-tick major" style="-webkit-transform:rotate(300deg);transform:rotate(300deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(306deg);transform:rotate(306deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(312deg);transform:rotate(312deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(318deg);transform:rotate(318deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(324deg);transform:rotate(324deg)"></span><span class="analog-tick major" style="-webkit-transform:rotate(330deg);transform:rotate(330deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(336deg);transform:rotate(336deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(342deg);transform:rotate(342deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(348deg);transform:rotate(348deg)"></span><span class="analog-tick" style="-webkit-transform:rotate(354deg);transform:rotate(354deg)"></span><span class="analog-numeral analog-12">12</span><span class="analog-numeral analog-3">3</span><span class="analog-numeral analog-6">6</span><span class="analog-numeral analog-9">9</span><span id="analog-hour" class="analog-pointer analog-hour"></span><span id="analog-minute" class="analog-pointer analog-minute"></span><span id="analog-second" class="analog-pointer analog-second"></span><span class="analog-pin"></span></span></span></span>
 <span class="bedside-weather" id="bedside-weather-panel">
 <span class="bedside-current"><span class="bedside-current-left"><span class="bedside-current-icon" id="bedside-wx-icon"></span><span class="bedside-current-location"><span class="bedside-weather-place" id="bedside-wx-place">—</span><span class="bedside-weather-desc" id="bedside-wx-desc">天氣載入中</span></span></span><span class="bedside-weather-temp"><span id="bedside-wx-temp">—</span><small>°C</small></span></span>
 <span class="bedside-forecast" id="bedside-forecast"></span>
@@ -499,9 +569,9 @@ button.stock-card{cursor:pointer}
 <label class="bedside-enabled"><input id="bedside-enabled" type="checkbox">每天依設定時段自動切換</label>
 <div class="bedside-time-row"><span class="bedside-time-label">開始時間</span><div class="bedside-time-fields"><select id="bedside-start-hour" aria-label="開始時間 小時"></select><span>:</span><select id="bedside-start-minute" aria-label="開始時間 分鐘"></select></div></div>
 <div class="bedside-time-row"><span class="bedside-time-label">結束時間</span><div class="bedside-time-fields"><select id="bedside-end-hour" aria-label="結束時間 小時"></select><span>:</span><select id="bedside-end-minute" aria-label="結束時間 分鐘"></select></div></div>
-<div class="bedside-appearance-row"><label class="bedside-time-label" for="bedside-appearance">翻頁鐘外觀</label><select id="bedside-appearance"><option value="soft">柔光銀灰・夜間</option><option value="silver">亮銀・復古</option></select></div>
+<div class="bedside-appearance-row"><label class="bedside-time-label" for="bedside-appearance">時鐘外觀</label><select id="bedside-appearance"><option value="soft">柔光銀灰・夜間翻頁</option><option value="silver">亮銀・復古翻頁</option><option value="nixie">輝光管・暖橘</option><option value="zen">日式禪風・木質</option><option value="rail">瑞士車站風・指針</option></select></div>
 <label class="bedside-enabled bedside-weather-option"><input id="bedside-show-weather" type="checkbox">顯示日期、天氣與五日預報</label>
-<div class="bedside-note">使用台北時間，支援跨午夜。翻頁鐘每分鐘更新；輕觸回首頁，本次時段不再自動進入。外觀僅調整網頁顏色，不改變螢幕背光。</div>
+<div class="bedside-note">使用台北時間，支援跨午夜。翻頁鐘每分鐘更新，輝光管和指針鐘每秒更新；輕觸回首頁，本次時段不再自動進入。外觀僅調整網頁顏色，不改變螢幕背光。</div>
 <div id="bedside-message" role="status"></div>
 <div class="stock-dialog-actions"><button type="button" id="bedside-cancel" class="stock-control">取消</button><button type="button" id="bedside-now" class="stock-control">儲存並立即開啟</button><button type="submit" class="stock-control save-stock">儲存</button></div>
 </form></div>
@@ -955,37 +1025,80 @@ el('us-cancel').onclick=closeUsEditor;
 el('us-remove').onclick=function(){if(usEdited<0)return;usSlots[usEdited]='';safeSet('magic-us-slots-v1',JSON.stringify(usSlots));closeUsEditor();renderUsGrid();};
 el('us-form').onsubmit=function(event){event.preventDefault();if(usEdited<0)return;var c=el('us-input').value;if(!knownUS(c)){set('us-edit-message','請選擇有效代號。');return;}if(usSlots.indexOf(c)!==-1&&usSlots[usEdited]!==c){set('us-edit-message','這個代號已在清單中。');return;}usSlots[usEdited]=c;safeSet('magic-us-slots-v1',JSON.stringify(usSlots));closeUsEditor();renderUsGrid();};
 el('us-back').onclick=el('stocks-back').onclick;el('us-refresh').onclick=loadUs;
-/* A manual check compares both public delivery paths, with a direct GitHub
-   contents read as a rate-limited fallback when the CDN responses are stale.
-   ETtoday does not permit this origin to read its live page via XHR, so the
-   backend publisher timestamp remains distinct from the app's check time. */
+/* Primary feed is ETtoday's official realtime RSS through a public RSS-to-JSON
+   relay. It supports CORS and needs no token. The static snapshot is a fallback
+   only; a later download timestamp cannot replace genuinely newer headlines. */
+var NEWS_SOURCE='https://www.ettoday.net/news/news-list.htm',
+ NEWS_RSS='https://www.ettoday.net/rssfeed/realtime.xml',
+ NEWS_RELAY='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(NEWS_RSS);
 function newsStamp(data){var t=data?Date.parse(data.updated_at):NaN;return isFinite(t)?t:0;}
 function newsClock(stamp){var t=new Date(stamp+8*3600000);return pad(t.getUTCHours())+':'+pad(t.getUTCMinutes());}
+function newsLatest(data){
+ if(!data||!data.items.length)return '';
+ var latest='';data.items.forEach(function(n){if(n.time>latest)latest=n.time;});return latest;
+}
 function newsIsDelayed(data){var t=newsStamp(data);return !t||Date.now()-t>NEWS_SOURCE_DELAY;}
+function newsBetter(a,b){
+ if(!a)return false;if(!b)return true;
+ var at=newsLatest(a),bt=newsLatest(b);
+ if(at!==bt)return at>bt;
+ // For the same newest headline time, prefer the feed just checked.
+ return newsStamp(a)>=newsStamp(b);
+}
+function newsComplete(a,b){
+ // The free RSS service returns ten items. Reuse up to two older headlines
+ // only when the lists overlap, to avoid mixing unrelated stale snapshots.
+ if(!a||a.delivery!=='rss'||!b||a.items.length>=12)return a;
+ var items=a.items.slice(),seen={},overlap=false,tail=items[items.length-1].time;
+ items.forEach(function(n){seen[n.url]=true;});
+ b.items.forEach(function(n){if(seen[n.url])overlap=true;});
+ if(!overlap)return a;
+ b.items.forEach(function(n){if(items.length<12&&!seen[n.url]&&n.time<=tail){seen[n.url]=true;items.push(n);}});
+ return {source:a.source,delivery:a.delivery,updated_at:a.updated_at,items:items};
+}
+function newsRssData(raw){
+ if(!raw||raw.status!=='ok'||!Array.isArray(raw.items))return null;
+ var items=[],seen={};
+ raw.items.forEach(function(n){
+  if(!n||typeof n.title!=='string'||typeof n.link!=='string'||typeof n.pubDate!=='string')return;
+  var m=/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})(?:Z)?$/.exec(n.pubDate),
+      url=n.link.split(/[?#]/)[0],title=n.title.replace(/\s+/g,' ').trim();
+  if(!m||!title||seen[url]||!/^https:\/\/[a-z0-9-]+\.ettoday\.net\/(?:news\/(?:\d{8}\/)?\d+(?:\.htm)?|article\/\d+\.htm)\/?$/i.test(url))return;
+  // RSS relay timestamps use UTC; construct explicitly for Safari 12.
+  var stamp=Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]),d=new Date(stamp+8*3600000);
+  if(!isFinite(stamp)||stamp>Date.now()+5*60000)return;
+  seen[url]=true;items.push({title:title,url:url,time:iso(d).replace(/-/g,'/')+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())});
+ });
+ items.sort(function(a,b){return a.time>b.time?-1:a.time<b.time?1:0;});
+ if(items.length<3)return null;
+ return {source:NEWS_SOURCE,delivery:'rss',updated_at:new Date().toISOString(),items:items.slice(0,12)};
+}
 function newsSnapshot(manual,done){
- var base='https://raw.githubusercontent.com/yyennetflix/magic-clock/main/latest-news.json',urls=[base,'./latest-news.json'],remaining=2,best=null,checked=false,nonce=Date.now(),apiTried=false;
- function accept(data){if(validNews(data)&&newsStamp(data)&&newsStamp(data)>=(best?newsStamp(best):0)){best=data;checked=true;}}
- function fetchOne(url,api,finish){
+ var base='https://raw.githubusercontent.com/yyennetflix/magic-clock/main/latest-news.json',
+  urls=[NEWS_RELAY,base,'./latest-news.json'],remaining=3,best=null,checked=false,liveChecked=false,nonce=Date.now(),apiTried=false;
+ function accept(data){if(validNews(data)&&newsStamp(data)){checked=true;if(newsBetter(data,best))best=newsComplete(data,best);else best=newsComplete(best,data);}}
+ function fetchOne(url,kind,finish){
   var req=new XMLHttpRequest(),finished=false;
-  function end(data){if(finished)return;finished=true;if(data)accept(data);finish();}
+  function end(data){if(finished)return;finished=true;
+   if(kind==='rss'){data=newsRssData(data);liveChecked=!!data;}
+   if(data)accept(data);finish();
+  }
   try{
-   req.open('GET',url+(url.indexOf('?')<0?'?':'&')+'t='+nonce,true);req.timeout=8000;
-   if(api&&req.setRequestHeader)req.setRequestHeader('Accept','application/vnd.github.raw+json');
+   req.open('GET',url+(url.indexOf('?')<0?'?':'&')+'t='+nonce,true);req.timeout=8500;
+   if(kind==='api'&&req.setRequestHeader)req.setRequestHeader('Accept','application/vnd.github.raw+json');
    req.onload=function(){if(req.status!==200){end(null);return;}try{end(JSON.parse(req.responseText));}catch(e){end(null);}};
    req.onerror=req.ontimeout=req.onabort=function(){end(null);};req.send();
   }catch(e){end(null);}
  }
  function finish(){
   if(--remaining>0)return;
-  // An authenticated token must never be embedded; this is a public,
-  // unauthenticated read, and only a stale explicit refresh needs it.
-  if(manual&&!apiTried&&(!best||newsIsDelayed(best))){
+  if(manual&&!liveChecked&&!apiTried&&(!best||newsIsDelayed(best))){
    apiTried=true;remaining=1;
-   fetchOne('https://api.github.com/repos/yyennetflix/magic-clock/contents/latest-news.json?ref=main',true,finish);return;
+   fetchOne('https://api.github.com/repos/yyennetflix/magic-clock/contents/latest-news.json?ref=main','api',finish);return;
   }
-  done(best,checked);
+  done(best,checked,liveChecked);
  }
- for(var i=0;i<urls.length;i++)fetchOne(urls[i],false,finish);
+ for(var i=0;i<urls.length;i++)fetchOne(urls[i],i===0?'rss':'snapshot',finish);
 }
 function renderNews(){
  var items=newsData?newsData.items:[],pages=Math.max(1,Math.ceil(items.length/6)),s='';newsPage=Math.min(newsPage,pages-1);
@@ -996,21 +1109,22 @@ function renderNews(){
  el('news-list').innerHTML=s;set('news-page',(newsPage+1)+' / '+pages);el('news-prev').disabled=newsPage===0;el('news-next').disabled=newsPage>=pages-1;
  el('news-refresh').disabled=newsBusy;set('news-refresh',newsBusy?'更新中…':'更新新聞');
  var status=newsBusy?'正在檢查最新新聞…':newsError?'連線失敗'+(newsData?'・快取':''):newsOutcome||'等待更新';
- if(!newsBusy&&newsData)status+='・資料 '+snapshotTime(newsData);
+ if(!newsBusy&&newsData)status+='・最新 '+newsLatest(newsData).slice(5);
  if(!newsBusy&&newsCheckedAt)status+='・檢查 '+newsClock(newsCheckedAt);
  set('news-status',status);
 }
 function loadNews(manual){
  if(newsBusy)return;manual=manual===true;newsBusy=true;newsAttempt=Date.now();renderNews();
- newsSnapshot(manual,function(data,checked){
+ newsSnapshot(manual,function(data,checked,liveChecked){
   var previous=newsData,changed=false;
   newsBusy=false;newsError=!checked;newsCheckedAt=Date.now();
-  if(data&&newsStamp(data)>=newsStamp(previous)){
+  if(newsBetter(data,previous)){
+   data=newsComplete(data,previous);
    changed=!previous||JSON.stringify(data.items)!==JSON.stringify(previous.items);
    newsData=data;safeSet('magic-latest-news-v1',JSON.stringify(data));
   }
   if(changed||manual)newsPage=0;
-  newsOutcome=!checked?'':changed?'已更新新聞':data&&newsStamp(data)<newsStamp(previous)?'保留較新快取':newsIsDelayed(newsData)?'排程待更新（原站可看最新）':'已檢查・目前無新文章';
+  newsOutcome=!checked?'':changed?(liveChecked?'已更新新聞':'已更新備援新聞'):liveChecked?(data&&newsLatest(data)<newsLatest(previous)?'RSS 較舊・保留快取':'RSS 已檢查・暫無新文章'):newsIsDelayed(newsData)?'RSS 暫時離線・保留快取':'備援已檢查・暫無新文章';
   renderNews();
  });
 }
@@ -1310,13 +1424,14 @@ el('todo-back').onclick=el('stocks-back').onclick;
 var BEDSIDE_KEY='magic-bedside-v1',BEDSIDE_DISMISS='magic-bedside-dismiss-v1',
  bedsidePrefs={enabled:true,start:1320,end:420,details:true,appearance:'soft'},bedsideDismissed=safeGet(BEDSIDE_DISMISS)||'',
  bedsideActive=false,bedsideEditing=false,bedsideManualUntil=0;
+function bedsideAppearance(value){return ['silver','nixie','zen','rail'].indexOf(value)>=0?value:'soft';}
 function validBedsidePrefs(p){
  return p&&typeof p.enabled==='boolean'&&typeof p.start==='number'&&p.start%1===0&&p.start>=0&&p.start<1440&&typeof p.end==='number'&&p.end%1===0&&p.end>=0&&p.end<1440&&p.start!==p.end;
 }
 try{var storedBedside=JSON.parse(safeGet(BEDSIDE_KEY));if(validBedsidePrefs(storedBedside)){
- bedsidePrefs={enabled:storedBedside.enabled,start:storedBedside.start,end:storedBedside.end,details:storedBedside.details!==false,appearance:storedBedside.appearance==='silver'?'silver':'soft'};
+ bedsidePrefs={enabled:storedBedside.enabled,start:storedBedside.start,end:storedBedside.end,details:storedBedside.details!==false,appearance:bedsideAppearance(storedBedside.appearance)};
 }}catch(e){}
-var bedsideFlipValues={hour:'',minute:''},bedsideFlipTimers={hour:null,minute:null},bedsideClockStamp=null,bedsideWeatherKey='';
+var bedsideFlipValues={hour:'',minute:''},bedsideFlipTimers={hour:null,minute:null},bedsideClockStamp=null,bedsideWeatherKey='',nixieLast='',analogLast='';
 function bedsideSetFlip(which,value,animate){
  var old=bedsideFlipValues[which],card=el('bedside-'+which+'-card');
  if(old===value&&!animate)return;
@@ -1338,10 +1453,31 @@ function bedsideResetMotion(){
   var v=bedsideFlipValues[which]||'00';set('bedside-'+which+'-top',v);set('bedside-'+which+'-bottom',v);
   el('bedside-'+which+'-card').className='bedside-flip-card';
  });
- bedsideClockStamp=null;
+ bedsideClockStamp=null;nixieLast='';analogLast='';
 }
 function renderBedsideClock(d){
  var hh=pad(d.getUTCHours()),mm=pad(d.getUTCMinutes()),stamp=Math.floor(d.getTime()/60000),text=hh+':'+mm;
+ if(bedsidePrefs.appearance==='zen'||bedsidePrefs.appearance==='rail'){
+  var second=d.getUTCSeconds(),analogText=hh+':'+mm+':'+pad(second);
+  if(analogLast!==analogText){
+   var turns=[(d.getUTCHours()%12)*30+d.getUTCMinutes()/2+second/120,d.getUTCMinutes()*6+second/10,second*6];
+   ['hour','minute','second'].forEach(function(hand,i){var v='rotate('+turns[i]+'deg)',e=el('analog-'+hand);e.style.webkitTransform=v;e.style.transform=v;});
+   analogLast=analogText;set('bedside-time',analogText);
+   if(bedsideClockStamp!==stamp)el('bedside-exit').setAttribute('aria-label','現在時間 '+text+'，輕觸回到完整時鐘');
+   bedsideClockStamp=stamp;
+  }
+  return;
+ }
+ if(bedsidePrefs.appearance==='nixie'){
+  var ss=pad(d.getUTCSeconds()),digits=hh+mm+ss;
+  if(digits!==nixieLast){
+   for(var i=0;i<6;i++)if(digits.charAt(i)!==nixieLast.charAt(i))set('nixie-digit-'+i,digits.charAt(i));
+   nixieLast=digits;set('bedside-time',text+':'+ss);
+   if(bedsideClockStamp!==stamp)el('bedside-exit').setAttribute('aria-label','現在時間 '+text+'，輕觸回到完整時鐘');
+   bedsideClockStamp=stamp;
+  }
+  return;
+ }
  if(bedsideClockStamp===stamp)return;
  var animate=bedsideClockStamp!==null&&stamp===bedsideClockStamp+1&&!document.hidden;
  bedsideSetFlip('hour',hh,animate&&bedsideFlipValues.hour!==hh);
@@ -1352,7 +1488,7 @@ function renderBedsideClock(d){
 function renderBedsideDetails(d){
  var data=weather&&valid(weather.data)?weather.data:null,c=data?data.current:{},daily=data?data.daily:null,
   kind=weatherKind(data?c.weather_code:null),local=iso(weatherNow(data)),stale=!!(data&&(weatherError||Date.now()-weather.saved>30*60000)),
-  skin=bedsidePrefs.appearance==='silver'?'bedside-silver':'bedside-soft',
+  skin='bedside-'+bedsideAppearance(bedsidePrefs.appearance),
   sky=kind==='rain'||kind==='storm'||kind==='snow'?'wx-rain':kind==='cloud'||kind==='fog'?'wx-cloud':'wx-clear',
   cls=skin+' '+sky+(bedsidePrefs.details?'':' clock-only');
  if(el('bedside-view').className!==cls)el('bedside-view').className=cls;
@@ -1426,7 +1562,7 @@ function selectedBedsideMinutes(which){
  return +h*60+(+m);
 }
 function saveBedside(now){
- var next={enabled:!!el('bedside-enabled').checked,start:selectedBedsideMinutes('start'),end:selectedBedsideMinutes('end'),details:!!el('bedside-show-weather').checked,appearance:el('bedside-appearance').value==='silver'?'silver':'soft'};
+ var next={enabled:!!el('bedside-enabled').checked,start:selectedBedsideMinutes('start'),end:selectedBedsideMinutes('end'),details:!!el('bedside-show-weather').checked,appearance:bedsideAppearance(el('bedside-appearance').value)};
  if(!validBedsidePrefs(next)){set('bedside-message','請選擇不同的開始與結束時間。');return;}
  try{localStorage.setItem(BEDSIDE_KEY,JSON.stringify(next));}catch(e){set('bedside-message','此瀏覽器暫時無法儲存設定，請確認本機儲存空間。');return;}
  if(next.start!==bedsidePrefs.start||next.end!==bedsidePrefs.end||next.enabled!==bedsidePrefs.enabled){
@@ -1476,7 +1612,7 @@ function dashboardQuotes(us){
 function dashboardNews(){
  var items=newsData?newsData.items:[],out='';
  for(var i=0;i<Math.min(3,items.length);i++){var n=items[i];out+='<a class="board-news-row" href="'+stockEsc(n.url)+'" target="_blank" rel="noopener"><span class="board-news-title">'+stockEsc(n.title)+'</span><span class="board-news-time">ETtoday · '+stockEsc(n.time.slice(5))+'</span></a>';}
- return {html:out||'<div class="board-empty">'+(newsBusy?'載入即時新聞中…':'暫時無法取得新聞')+'</div>',status:'ETtoday '+(newsData?'更新 '+snapshotTime(newsData):'')+(newsBusy?' · 更新中…':newsError?' · 快取':newsIsDelayed(newsData)?' · 排程待更新':'')};
+ return {html:out||'<div class="board-empty">'+(newsBusy?'載入即時新聞中…':'暫時無法取得新聞')+'</div>',status:'ETtoday '+(newsData?'最新 '+newsLatest(newsData).slice(5):'')+(newsBusy?' · 更新中…':newsError?' · 快取':newsIsDelayed(newsData)?' · 待更新':'')};
 }
 /* Public text-only music metadata. No microphone, audio upload, search
    button or protected recordings are involved in this lookup.
