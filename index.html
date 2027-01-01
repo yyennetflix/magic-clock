@@ -405,6 +405,9 @@ button.stock-card{cursor:pointer}
  .nixie-colon-base{position:absolute;left:2px;right:2px;bottom:0;height:58px;border-radius:50% 50% 42% 42% / 6% 6% 5% 5%;background-color:#202123;background-image:linear-gradient(90deg,#101113,#343639 32%,#3c3e40 48%,#202123 79%,#0e0f10);border-top:2px solid #333538;border-bottom:1px solid #101112;box-shadow:0 4px 5px rgba(0,0,0,.8)}
 .nixie-dot{display:block;position:absolute;left:calc(50% - 3px);width:6px;height:12px;border-radius:50%;background:#fff1c4;border:1px solid #ffac60;box-shadow:0 0 2px #fff0d0,0 0 5px #ff9d38,0 0 12px rgba(242,82,0,.85)}
 .nixie-dot:first-child{top:50px}.nixie-dot:nth-child(2){top:122px}
+/* Bright-orange option only intensifies the discharge inside the glass. */
+.bedside-nixie-bright .nixie-glow{background:radial-gradient(ellipse at 50% 53%,rgba(255,104,7,.33) 0%,rgba(231,63,0,.17) 38%,transparent 75%)}
+.bedside-nixie-bright .nixie-dot{background:#fff5cc;border-color:#ffb84d;box-shadow:0 0 3px #fff5d0,0 0 8px #ff9e24,0 0 16px rgba(255,101,0,.95)}
 .bedside-nixie .bedside-date{color:#a99a87;letter-spacing:2px}
 .bedside-nixie .bedside-weather-place,.bedside-nixie .bedside-weather-temp,.bedside-nixie .bedside-forecast-range{color:#b5a18d}
 .bedside-nixie .bedside-weather-desc,.bedside-nixie .bedside-forecast-label{color:#8c8277}
@@ -531,7 +534,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.24</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.25</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
@@ -575,7 +578,7 @@ button.stock-card{cursor:pointer}
 <label class="bedside-enabled"><input id="bedside-enabled" type="checkbox">每天依設定時段自動切換</label>
 <div class="bedside-time-row"><span class="bedside-time-label">開始時間</span><div class="bedside-time-fields"><select id="bedside-start-hour" aria-label="開始時間 小時"></select><span>:</span><select id="bedside-start-minute" aria-label="開始時間 分鐘"></select></div></div>
 <div class="bedside-time-row"><span class="bedside-time-label">結束時間</span><div class="bedside-time-fields"><select id="bedside-end-hour" aria-label="結束時間 小時"></select><span>:</span><select id="bedside-end-minute" aria-label="結束時間 分鐘"></select></div></div>
-<div class="bedside-appearance-row"><label class="bedside-time-label" for="bedside-appearance">時鐘外觀</label><select id="bedside-appearance"><option value="soft">柔光銀灰・夜間翻頁</option><option value="silver">亮銀・復古翻頁</option><option value="nixie">輝光管・暖橘</option><option value="zen">日式禪風・木質</option><option value="rail">瑞士車站風・指針</option></select></div>
+<div class="bedside-appearance-row"><label class="bedside-time-label" for="bedside-appearance">時鐘外觀</label><select id="bedside-appearance"><option value="soft">柔光銀灰・夜間翻頁</option><option value="silver">亮銀・復古翻頁</option><option value="nixie">輝光管・暖橘</option><option value="nixie-bright">輝光管・亮橘</option><option value="zen">日式禪風・木質</option><option value="rail">瑞士車站風・指針</option></select></div>
 <label class="bedside-enabled bedside-weather-option"><input id="bedside-show-weather" type="checkbox">顯示日期、天氣與五日預報</label>
 <div class="bedside-note">使用台北時間，支援跨午夜。翻頁鐘每分鐘更新，輝光管和指針鐘每秒更新；輕觸回首頁，本次時段不再自動進入。外觀僅調整網頁顏色，不改變螢幕背光。</div>
 <div id="bedside-message" role="status"></div>
@@ -1430,7 +1433,7 @@ el('todo-back').onclick=el('stocks-back').onclick;
 var BEDSIDE_KEY='magic-bedside-v1',BEDSIDE_DISMISS='magic-bedside-dismiss-v1',
  bedsidePrefs={enabled:true,start:1320,end:420,details:true,appearance:'soft'},bedsideDismissed=safeGet(BEDSIDE_DISMISS)||'',
  bedsideActive=false,bedsideEditing=false,bedsideManualUntil=0;
-function bedsideAppearance(value){return ['silver','nixie','zen','rail'].indexOf(value)>=0?value:'soft';}
+function bedsideAppearance(value){return ['silver','nixie','nixie-bright','zen','rail'].indexOf(value)>=0?value:'soft';}
 function validBedsidePrefs(p){
  return p&&typeof p.enabled==='boolean'&&typeof p.start==='number'&&p.start%1===0&&p.start>=0&&p.start<1440&&typeof p.end==='number'&&p.end%1===0&&p.end>=0&&p.end<1440&&p.start!==p.end;
 }
@@ -1489,25 +1492,27 @@ function nixiePath(c,n){
   c.moveTo(81,66);c.bezierCurveTo(78,94,47,108,27,90);c.bezierCurveTo(6,70,14,24,39,15);c.bezierCurveTo(69,4,86,26,84,66);c.bezierCurveTo(83,126,65,169,32,168);c.quadraticCurveTo(20,168,15,161);break;
  }
 }
-function nixieSprite(n){
- if(nixieWireCache[n])return nixieWireCache[n];
+function nixieSprite(n,bright){
+ var key=(bright?'bright-':'warm-')+n;
+ if(nixieWireCache[key])return nixieWireCache[key];
  var sprite=document.createElement('canvas');sprite.width=180;sprite.height=320;
  var c=sprite.getContext('2d');if(!c)return null;
  c.scale(1.8,320/180);c.lineCap='round';c.lineJoin='round';
  // In gas-discharge tubes the path itself is fine, bright and slightly warm;
  // the orange envelope is a diffuse halo, not a second fat numeral.
- nixiePath(c,n);c.lineWidth=7;c.strokeStyle='rgba(190,47,1,.18)';c.shadowColor='rgba(245,61,0,.74)';c.shadowBlur=17;c.stroke();
- c.lineWidth=3.5;c.strokeStyle='rgba(241,91,13,.65)';c.shadowColor='#ff5c0d';c.shadowBlur=7;c.stroke();
+ nixiePath(c,n);c.lineWidth=bright?9:7;c.strokeStyle=bright?'rgba(255,82,3,.32)':'rgba(190,47,1,.18)';c.shadowColor=bright?'rgba(255,91,0,.95)':'rgba(245,61,0,.74)';c.shadowBlur=bright?23:17;c.stroke();
+ c.lineWidth=bright?4.7:3.5;c.strokeStyle=bright?'rgba(255,109,12,.90)':'rgba(241,91,13,.65)';c.shadowColor=bright?'#ff790d':'#ff5c0d';c.shadowBlur=bright?10:7;c.stroke();
  var hot=c.createLinearGradient(0,10,0,168);
- hot.addColorStop(0,'#ffb260');hot.addColorStop(.22,'#ffe4a9');hot.addColorStop(.54,'#ffd798');hot.addColorStop(.79,'#fff1c7');hot.addColorStop(1,'#ffb86f');
- c.shadowColor='#ff9e3d';c.shadowBlur=4;c.lineWidth=2.05;c.strokeStyle=hot;c.stroke();
- c.shadowBlur=0;c.lineWidth=.8;c.strokeStyle='rgba(255,244,214,.88)';c.stroke();
- nixieWireCache[n]=sprite;return sprite;
+ if(bright){hot.addColorStop(0,'#ffd081');hot.addColorStop(.22,'#fff0b7');hot.addColorStop(.54,'#ffdf96');hot.addColorStop(.79,'#fff6d1');hot.addColorStop(1,'#ffc96e');}
+ else{hot.addColorStop(0,'#ffb260');hot.addColorStop(.22,'#ffe4a9');hot.addColorStop(.54,'#ffd798');hot.addColorStop(.79,'#fff1c7');hot.addColorStop(1,'#ffb86f');}
+ c.shadowColor=bright?'#ffb847':'#ff9e3d';c.shadowBlur=bright?6:4;c.lineWidth=bright?2.8:2.05;c.strokeStyle=hot;c.stroke();
+ c.shadowBlur=0;c.lineWidth=bright?1.1:.8;c.strokeStyle=bright?'#fff7d9':'rgba(255,244,214,.88)';c.stroke();
+ nixieWireCache[key]=sprite;return sprite;
 }
-function nixieDraw(i,n){
+function nixieDraw(i,n,bright){
  var canvas=el('nixie-digit-'+i);
  if(!canvas)return;
- var c=canvas.getContext&&canvas.getContext('2d'),sprite=c?nixieSprite(n):null;
+ var c=canvas.getContext&&canvas.getContext('2d'),sprite=c?nixieSprite(n,bright):null;
  if(c&&sprite){c.clearRect(0,0,canvas.width,canvas.height);c.drawImage(sprite,0,0);}
  canvas.textContent=n;
 }
@@ -1524,10 +1529,10 @@ function renderBedsideClock(d){
   }
   return;
  }
- if(bedsidePrefs.appearance==='nixie'){
-  var ss=pad(d.getUTCSeconds()),digits=hh+mm+ss;
+ if(bedsidePrefs.appearance==='nixie'||bedsidePrefs.appearance==='nixie-bright'){
+  var ss=pad(d.getUTCSeconds()),digits=hh+mm+ss,bright=bedsidePrefs.appearance==='nixie-bright';
   if(digits!==nixieLast){
-   for(var i=0;i<6;i++)if(digits.charAt(i)!==nixieLast.charAt(i))nixieDraw(i,digits.charAt(i));
+   for(var i=0;i<6;i++)if(digits.charAt(i)!==nixieLast.charAt(i))nixieDraw(i,digits.charAt(i),bright);
    nixieLast=digits;set('bedside-time',text+':'+ss);
    if(bedsideClockStamp!==stamp)el('bedside-exit').setAttribute('aria-label','現在時間 '+text+'，輕觸回到完整時鐘');
    bedsideClockStamp=stamp;
@@ -1544,7 +1549,7 @@ function renderBedsideClock(d){
 function renderBedsideDetails(d){
  var data=weather&&valid(weather.data)?weather.data:null,c=data?data.current:{},daily=data?data.daily:null,
   kind=weatherKind(data?c.weather_code:null),local=iso(weatherNow(data)),stale=!!(data&&(weatherError||Date.now()-weather.saved>30*60000)),
-  skin='bedside-'+bedsideAppearance(bedsidePrefs.appearance),
+  skin=bedsidePrefs.appearance==='nixie-bright'?'bedside-nixie bedside-nixie-bright':'bedside-'+bedsideAppearance(bedsidePrefs.appearance),
   sky=kind==='rain'||kind==='storm'||kind==='snow'?'wx-rain':kind==='cloud'||kind==='fog'?'wx-cloud':'wx-clear',
   cls=skin+' '+sky+(bedsidePrefs.details?'':' clock-only');
  if(el('bedside-view').className!==cls)el('bedside-view').className=cls;
