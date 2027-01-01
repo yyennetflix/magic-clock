@@ -1,16 +1,16 @@
-name: Refresh ETtoday focus headlines
+name: Refresh ETtoday latest headlines
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     paths:
-      - '.github/workflows/update-focus-news.yml'
-      - 'scripts/update_focus_news.py'
+      - '.github/workflows/update-latest-news.yml'
+      - 'scripts/update_latest_news.py'
 permissions:
   contents: write
 concurrency:
-  group: focus-news-data
+  group: latest-news-data
   cancel-in-progress: false
 jobs:
   update:
@@ -18,14 +18,14 @@ jobs:
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch the publisher's focus headline links
-        run: python3 scripts/update_focus_news.py
+      - name: Fetch the publisher's latest headline links
+        run: python3 scripts/update_latest_news.py
       - name: Publish changed data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add focus-news.json
+          git add latest-news.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Refresh ETtoday focus headline links"
+          git commit -m "Refresh ETtoday latest headline links"
           git pull --rebase origin main
           git push origin HEAD:main

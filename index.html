@@ -234,7 +234,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut music" id="radio-shortcut" href="#radio" aria-label="開啟網路廣播"><span class="shortcut-icon" id="radio-shortcut-icon" aria-hidden="true">♫</span><span class="shortcut-label">廣播</span></a>
 <a class="shortcut tw" href="#stocks" aria-label="開啟今日台股觀察清單"><span class="shortcut-icon" aria-hidden="true">↗</span><span class="shortcut-label">今日台股</span></a>
 <a class="shortcut us" href="#us-stocks" aria-label="開啟今日美股觀察清單"><span class="shortcut-icon" aria-hidden="true">↗</span><span class="shortcut-label">今日美股</span></a>
-<a class="shortcut news" href="#focus-news" aria-label="開啟焦點新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">焦點新聞</span></a>
+<a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
 <div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
@@ -270,11 +270,11 @@ button.stock-card{cursor:pointer}
 <div class="stock-grid" id="us-grid"></div>
 <div class="stock-footer"><span>點選格子新增／編輯美股與 ETF</span><a href="https://finance.yahoo.com/" target="_blank" rel="noopener">資料來源：Yahoo Finance・收盤行情（非即時）</a></div>
 </section>
-<section id="news-view" aria-label="焦點新聞" aria-hidden="true">
-<div class="stock-header"><div class="stock-title">焦點新聞</div><div class="stock-actions"><button id="news-refresh" class="stock-control">更新新聞</button><button id="news-back" class="stock-control">‹ 回到時鐘</button></div></div>
-<div class="stock-meta"><span>ETtoday 東森新聞雲</span><span id="news-status">正在載入焦點新聞</span></div>
+<section id="news-view" aria-label="即時新聞" aria-hidden="true">
+<div class="stock-header"><div class="stock-title">即時新聞</div><div class="stock-actions"><button id="news-refresh" class="stock-control">更新新聞</button><button id="news-back" class="stock-control">‹ 回到時鐘</button></div></div>
+<div class="stock-meta"><span>ETtoday 東森新聞雲</span><span id="news-status">正在載入即時新聞</span></div>
 <div class="news-list" id="news-list"></div>
-<div class="news-footer"><a href="https://www.ettoday.net/news/focus/%E7%84%A6%E9%BB%9E%E6%96%B0%E8%81%9E/" target="_blank" rel="noopener">前往 ETtoday 焦點新聞原頁 ↗</a><div class="stock-actions"><span id="news-page">1 / 1</span><button id="news-prev" class="stock-control">‹ 上一頁</button><button id="news-next" class="stock-control">下一頁 ›</button></div></div>
+<div class="news-footer"><a href="https://www.ettoday.net/news/news-list.htm" target="_blank" rel="noopener">前往 ETtoday 即時新聞原頁 ↗</a><div class="stock-actions"><span id="news-page">1 / 1</span><button id="news-prev" class="stock-control">‹ 上一頁</button><button id="news-next" class="stock-control">下一頁 ›</button></div></div>
 </section>
 <section id="todo-view" aria-label="待辦事項" aria-hidden="true">
 <div class="stock-header"><div class="stock-title">待辦事項</div><div class="stock-actions"><button id="todo-back" type="button" class="stock-control">‹ 回到時鐘</button></div></div>
@@ -479,7 +479,7 @@ function refreshStockData(){
  pump();
 }
 function syncStockView(){
- var open=location.hash==='#stocks';usOpen=location.hash==='#us-stocks';newsOpen=location.hash==='#focus-news';radioOpen=location.hash==='#radio';todoOpen=location.hash==='#todo';
+ var open=location.hash==='#stocks';usOpen=location.hash==='#us-stocks';newsOpen=location.hash==='#latest-news'||location.hash==='#focus-news';radioOpen=location.hash==='#radio';todoOpen=location.hash==='#todo';
  stockOpen=open;el('clock-view').style.display=open||usOpen||newsOpen||radioOpen||todoOpen?'none':'block';
  [['stocks-view',open],['us-stocks-view',usOpen],['news-view',newsOpen],['radio-view',radioOpen],['todo-view',todoOpen]].forEach(function(v){el(v[0]).style.display=v[1]?'block':'none';el(v[0]).setAttribute('aria-hidden',v[1]?'false':'true');});
  if(usOpen){renderUsGrid();if(!usAttempt||Date.now()-usAttempt>=5*60000)loadUs();}else closeUsEditor();
@@ -506,10 +506,10 @@ var newsData=null,newsOpen=false,newsBusy=false,newsError=false,newsAttempt=0,ne
 function knownUS(c){return typeof c==='string'&&Object.prototype.hasOwnProperty.call(usNames,c);}
 function validUS(d){if(!d||!d.symbols||typeof d.updated_at!=='string')return false;return Object.keys(d.symbols).some(function(k){return knownUS(k)&&validUSRecord(d.symbols[k]);});}
 function validUSRecord(rec){return rec&&Array.isArray(rec.rows)&&rec.rows.length>=2&&rec.rows.length<=20&&rec.rows.every(function(r){return r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&typeof r.price==='number'&&isFinite(r.price)&&r.price>0&&typeof r.change==='number'&&isFinite(r.change);});}
-function validNews(d){return d&&typeof d.updated_at==='string'&&Array.isArray(d.items)&&d.items.length>0&&d.items.every(function(n){return n&&typeof n.title==='string'&&typeof n.time==='string'&&typeof n.url==='string'&&/^https:\/\/[a-z0-9-]+\.ettoday\.net\/news\//i.test(n.url);});}
+function validNews(d){return d&&d.source==='https://www.ettoday.net/news/news-list.htm'&&typeof d.updated_at==='string'&&Array.isArray(d.items)&&d.items.length>0&&d.items.length<=12&&d.items.every(function(n){return n&&typeof n.title==='string'&&n.title.length>0&&typeof n.time==='string'&&/^\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}$/.test(n.time)&&typeof n.url==='string'&&/^https:\/\/[a-z0-9-]+\.ettoday\.net\/(?:news\/(?:\d{8}\/)?\d+(?:\.htm)?|article\/\d+\.htm)\/?$/i.test(n.url);});}
 try{var u=JSON.parse(safeGet('magic-us-slots-v1'));if(Array.isArray(u)&&u.length===12)usSlots=u.map(function(x){return knownUS(x)?x:'';});}catch(e){}
 try{var cachedUS=JSON.parse(safeGet('magic-us-market-v1'));if(validUS(cachedUS))usData=cachedUS;}catch(e){}
-try{var cachedNews=JSON.parse(safeGet('magic-focus-news-v1'));if(validNews(cachedNews))newsData=cachedNews;}catch(e){}
+try{var cachedNews=JSON.parse(safeGet('magic-latest-news-v1'));if(validNews(cachedNews))newsData=cachedNews;}catch(e){}
 function snapshot(file,validate,done){
  var prefix='https://raw.githubusercontent.com/yyennetflix/magic-clock/main/',urls=[prefix+file,'./'+file],i=0;
  function next(){
@@ -548,13 +548,13 @@ el('us-back').onclick=el('stocks-back').onclick;el('us-refresh').onclick=loadUs;
 function renderNews(){
  var items=newsData?newsData.items:[],pages=Math.max(1,Math.ceil(items.length/6)),s='';newsPage=Math.min(newsPage,pages-1);
  for(var i=newsPage*6;i<Math.min(newsPage*6+6,items.length);i++){
- var n=items[i];s+='<a class="news-row" href="'+stockEsc(n.url)+'" target="_blank" rel="noopener"><span class="news-number">'+(i+1)+'</span><div class="news-content"><div class="news-headline">'+stockEsc(n.title)+'</div><div class="news-byline"><span class="news-source">ETtoday</span>'+stockEsc(n.time?'擷取時 '+n.time:'')+'</div></div></a>';
+ var n=items[i];s+='<a class="news-row" href="'+stockEsc(n.url)+'" target="_blank" rel="noopener"><span class="news-number">'+(i+1)+'</span><div class="news-content"><div class="news-headline">'+stockEsc(n.title)+'</div><div class="news-byline"><span class="news-source">ETtoday</span>'+stockEsc(n.time?'發布 '+n.time:'')+'</div></div></a>';
  }
- if(!s)s='<div class="news-empty">'+(newsBusy?'載入焦點新聞中…':'暫時無法取得新聞，請點更新或前往原網站。')+'</div>';
+ if(!s)s='<div class="news-empty">'+(newsBusy?'載入即時新聞中…':'暫時無法取得新聞，請點更新或前往原網站。')+'</div>';
  el('news-list').innerHTML=s;set('news-page',(newsPage+1)+' / '+pages);el('news-prev').disabled=newsPage===0;el('news-next').disabled=newsPage>=pages-1;
- set('news-status',newsBusy?'更新中…':(newsError||snapshotOld(newsData,3)?'快取・':'')+(newsData?'台北時間更新 '+snapshotTime(newsData):'暫無資料'));
+ set('news-status',newsBusy?'更新中…':(newsError||snapshotOld(newsData,0.5)?'快取・':'')+(newsData?'台北時間更新 '+snapshotTime(newsData):'暫無資料'));
 }
-function loadNews(){if(newsBusy)return;newsBusy=true;newsAttempt=Date.now();renderNews();snapshot('focus-news.json',validNews,function(data,fallback){newsBusy=false;newsError=!data||fallback;if(data&&snapshotFresh(data,newsData)){newsData=data;safeSet('magic-focus-news-v1',JSON.stringify(data));}renderNews();});}
+function loadNews(){if(newsBusy)return;newsBusy=true;newsAttempt=Date.now();renderNews();snapshot('latest-news.json',validNews,function(data,fallback){newsBusy=false;newsError=!data||fallback;if(data&&snapshotFresh(data,newsData)){newsData=data;safeSet('magic-latest-news-v1',JSON.stringify(data));}renderNews();});}
 el('news-prev').onclick=function(){if(newsPage>0){newsPage--;renderNews();}};
 el('news-next').onclick=function(){if(newsData&&(newsPage+1)*6<newsData.items.length){newsPage++;renderNews();}};
 el('news-back').onclick=el('stocks-back').onclick;el('news-refresh').onclick=loadNews;
@@ -576,7 +576,7 @@ var radioCatalog=[
  {id:'pbs-hc',name:'警廣新竹臺',label:'警廣 · 地方資訊',url:'https://stream.pbs.gov.tw:443/live/SCS/playlist.m3u8'},
  {id:'rti-multi',name:'央廣多語直播',label:'RTI · 台客粵及歐美外語',url:'https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti6/playlist.m3u8'}
 ];
-var radioSlots=['icrt','yes933','asia927','ufo921','bccpop',null,null,null,null,null,null,null],radioOpen=false,radioEditing=false,radioEdited=-1,radioActive=-1,radioPlaying=false,radioStatus='',radioRequest=0,radioTimer=null,radioAudio=el('radio-audio');
+var radioSlots=['icrt','yes933','asia927','ufo921','bccpop',null,null,null,null,null,null,null],radioOpen=false,radioEditing=false,radioEdited=-1,radioActive=-1,radioPlaying=false,radioStatus='',radioRequest=0,radioTimer=null,radioRetryTimer=null,radioRetryCount=0,radioPhase='idle',radioPlayingAt=0,radioAudio=el('radio-audio');
 function findRadio(id){for(var i=0;i<radioCatalog.length;i++)if(radioCatalog[i].id===id)return radioCatalog[i];return null;}
 function validRadioURL(url){return typeof url==='string'&&url.length<=512&&/^https:\/\/[a-z0-9.-]+(?::[0-9]{1,5})?(?:[/?][^\s<>"]*)?$/i.test(url)&&url.indexOf('\\')===-1;}
 function validCustomRadio(item){return item&&typeof item==='object'&&typeof item.name==='string'&&item.name.trim()&&item.name.length<=32&&validRadioURL(item.url);}
@@ -605,34 +605,87 @@ function renderRadio(){
  set('radio-help',radioEditing?'編輯模式：點選電台修改或移除':'我的電台');
  set('radio-edit',radioEditing?'完成編輯':'編輯頻道');el('radio-edit').className='stock-control'+(radioEditing?' radio-editing':'');el('radio-edit').setAttribute('aria-pressed',radioEditing?'true':'false');
 }
+/* A manual tap establishes playback intent. Retry only that station, cancel
+   old timers/promises on stop or switch, and wait for iOS permission if needed. */
+function clearRadioTimers(){
+ clearTimeout(radioTimer);radioTimer=null;clearTimeout(radioRetryTimer);radioRetryTimer=null;
+}
+function releaseRadioAudio(){try{radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();}catch(e){}}
 function stopRadio(){
- radioRequest++;clearTimeout(radioTimer);radioTimer=null;radioActive=-1;radioPlaying=false;radioStatus='';
- try{radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();}catch(e){}
- renderRadio();
+ radioRequest++;clearRadioTimers();radioActive=-1;radioPlaying=false;radioPlayingAt=0;radioRetryCount=0;radioPhase='idle';radioStatus='';
+ releaseRadioAudio();renderRadio();
+}
+function radioBlock(seq){
+ if(radioRequest!==seq||radioActive<0)return;
+ radioRequest++;clearRadioTimers();radioPlaying=false;radioPlayingAt=0;radioPhase='blocked';
+ radioStatus='系統限制自動播放 · 請點電台繼續';releaseRadioAudio();renderRadio();
 }
 function radioFailure(seq){
- if(radioRequest!==seq||radioActive<0)return;
- clearTimeout(radioTimer);radioTimer=null;radioRequest++;radioPlaying=false;radioStatus='無法播放 · 請點電台重試';
- try{radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();}catch(e){}renderRadio();
+ if(radioRequest!==seq||radioActive<0||radioPhase==='retry'||radioPhase==='blocked'||radioPhase==='paused')return;
+ if(radioPlayingAt&&Date.now()-radioPlayingAt>=30000)radioRetryCount=0;
+ clearRadioTimers();var waitSeq=++radioRequest;radioPlaying=false;radioPlayingAt=0;radioPhase='retry';
+ releaseRadioAudio();
+ if(navigator.onLine===false){radioStatus='網路離線 · 恢復連線後重試';renderRadio();return;}
+ var delays=[3,8,15,30,60],seconds=delays[Math.min(radioRetryCount,delays.length-1)];
+ radioRetryCount++;radioStatus='直播中斷 · '+seconds+' 秒後自動重連';
+ radioRetryTimer=setTimeout(function(){
+  if(waitSeq===radioRequest&&radioActive>=0&&radioPhase==='retry'){radioRetryTimer=null;connectRadio(radioActive,true);}
+ },seconds*1000);
+ renderRadio();
+}
+function radioWatch(seq){
+ if(radioTimer!==null)return;
+ radioTimer=setTimeout(function(){
+  if(radioRequest!==seq)return;radioTimer=null;if(!radioPlaying)radioFailure(seq);
+ },22000);
+}
+function connectRadio(i,automatic){
+ var rec=getRadio(radioSlots[i]);if(!rec){stopRadio();return;}
+ clearRadioTimers();var seq=++radioRequest;radioPlaying=false;radioPlayingAt=0;radioActive=i;
+ radioPhase='connecting';radioStatus=automatic?'正在自動重連…':'連線中…';
+ releaseRadioAudio();
+ if(navigator.onLine===false){radioFailure(seq);return;}
+ try{
+  radioAudio.src=rec.url;radioAudio.load();renderRadio();radioWatch(seq);
+  // On a manual tap play() runs synchronously, which iOS 12 requires.
+  // Automatic retry reuses the same audio element without autoplay on launch.
+  var promise=radioAudio.play();
+  if(promise&&typeof promise.catch==='function')promise.catch(function(error){
+   if(seq!==radioRequest)return;
+   if(error&&error.name==='NotAllowedError')radioBlock(seq);else radioFailure(seq);
+  });
+ }catch(e){if(e&&e.name==='NotAllowedError')radioBlock(seq);else radioFailure(seq);}
 }
 function playRadio(i){
- var rec=getRadio(radioSlots[i]);if(!rec)return;
+ if(!getRadio(radioSlots[i]))return;
  if(radioActive===i&&radioPlaying){stopRadio();return;}
- radioRequest++;var seq=radioRequest;clearTimeout(radioTimer);radioPlaying=false;radioActive=i;radioStatus='連線中…';
- try{
-  radioAudio.pause();radioAudio.src=rec.url;radioAudio.load();renderRadio();
-  // Synchronous with the tap, required by iOS 12 autoplay restrictions.
-  var promise=radioAudio.play();
-  if(promise&&typeof promise.catch==='function')promise.catch(function(){radioFailure(seq);});
-  radioTimer=setTimeout(function(){if(radioRequest===seq&&!radioPlaying)radioFailure(seq);},22000);
- }catch(e){radioFailure(seq);}
+ radioRetryCount=0;connectRadio(i,false);
 }
-radioAudio.onplaying=function(){if(radioActive<0||!radioAudio.getAttribute('src'))return;clearTimeout(radioTimer);radioTimer=null;radioPlaying=true;radioStatus='直播播放中';renderRadio();};
-radioAudio.onwaiting=function(){if(radioActive<0||!radioAudio.getAttribute('src'))return;radioPlaying=false;radioStatus='緩衝中…';if(!radioTimer){var seq=radioRequest;radioTimer=setTimeout(function(){if(radioRequest===seq&&!radioPlaying)radioFailure(seq);},22000);}renderRadio();};
-radioAudio.onstalled=radioAudio.onwaiting;
-radioAudio.onpause=function(){if(radioActive<0||radioStatus.indexOf('無法')===0||radioStatus==='連線中…')return;if(radioAudio.paused){radioPlaying=false;radioStatus='已暫停 · 點擊繼續';renderRadio();}};
+function radioConnected(){
+ if(radioActive<0||!radioAudio.getAttribute('src')||radioPhase==='retry'||radioPhase==='blocked'||radioPhase==='idle')return;
+ clearRadioTimers();if(!radioPlayingAt)radioPlayingAt=Date.now();radioPlaying=true;radioPhase='playing';radioStatus='直播播放中';renderRadio();
+}
+radioAudio.onplaying=radioConnected;
+radioAudio.onwaiting=function(){
+ if(radioActive<0||!radioAudio.getAttribute('src')||radioPhase==='retry'||radioPhase==='blocked'||radioPhase==='paused')return;
+ radioPlaying=false;radioPhase='buffering';radioStatus='緩衝中…';radioWatch(radioRequest);renderRadio();
+};
+radioAudio.onstalled=function(){if(typeof radioAudio.readyState!=='number'||radioAudio.readyState<3)radioAudio.onwaiting();};
+radioAudio.ontimeupdate=function(){if(radioPhase==='buffering'&&!radioAudio.paused&&radioAudio.readyState>=3)radioConnected();};
+radioAudio.onpause=function(){
+ if((radioPhase!=='playing'&&radioPhase!=='buffering')||!radioAudio.paused)return;
+ if(radioAudio.ended||radioAudio.error){radioFailure(radioRequest);return;}
+ // A device/Control Center pause is not an interruption to override.
+ clearRadioTimers();radioPlaying=false;radioPlayingAt=0;radioPhase='paused';radioStatus='已暫停 · 點擊繼續';renderRadio();
+};
 radioAudio.onerror=function(){if(radioActive>=0&&radioAudio.getAttribute('src'))radioFailure(radioRequest);};
-radioAudio.onended=function(){if(radioActive>=0){clearTimeout(radioTimer);radioPlaying=false;radioStatus='直播已中斷 · 點擊重試';renderRadio();}};
+radioAudio.onended=function(){if(radioActive>=0&&radioAudio.getAttribute('src'))radioFailure(radioRequest);};
+window.addEventListener('offline',function(){
+ if(radioActive>=0&&radioPhase==='retry'){
+  clearRadioTimers();radioRequest++;radioStatus='網路離線 · 恢復連線後重試';renderRadio();
+ }else if(radioActive>=0&&radioPhase!=='paused'&&radioPhase!=='blocked')radioFailure(radioRequest);
+});
+window.addEventListener('online',function(){if(radioActive>=0&&radioPhase==='retry')connectRadio(radioActive,true);});
 function closeRadioEditor(){el('radio-editor').style.display='none';radioEdited=-1;}
 function editRadio(i){if(i<0||i>=12)return;radioEdited=i;var old=radioSlots[i],options='<option value="">請選擇電台</option>';radioCatalog.forEach(function(st){options+='<option value="'+stockEsc(st.id)+'">'+stockEsc(st.name+' · '+st.label)+'</option>';});options+='<option value="custom">自訂電台網址</option>';el('radio-select').innerHTML=options;el('radio-select').value=typeof old==='string'?old:old?'custom':'';el('radio-name').value=validCustomRadio(old)?old.name:'';el('radio-url').value=validCustomRadio(old)?old.url:'';el('radio-custom').style.display=validCustomRadio(old)?'block':'none';el('radio-remove').style.display=old?'inline-block':'none';set('radio-edit-message','');el('radio-editor').style.display='flex';}
 el('radio-select').onchange=function(){el('radio-custom').style.display=el('radio-select').value==='custom'?'block':'none';};
