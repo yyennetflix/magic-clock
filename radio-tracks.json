@@ -1,10 +1,14 @@
 {
   "stations": {
     "icrt": {
-      "title": "ACROSS 110TH STREET",
-      "artist": "BOBBY WOMACK",
-      "checked_at": 1798795069
+      "title": "NICE AND EASY",
+      "artist": "AMERICAN AUTHORS [+] MARK MCGRATH",
+      "checked_at": 1798825038
     },
-    "asia927": null
+    "asia927": {
+      "title": "為你寫下這首情歌",
+      "artist": "五月天",
+      "checked_at": 1798825042
+    }
   }
 }
