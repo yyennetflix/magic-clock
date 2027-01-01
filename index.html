@@ -48,10 +48,11 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 .orange{color:#ff773e}
 .date-zh{font-size:31px;font-weight:650;line-height:35px;letter-spacing:-.5px;white-space:nowrap}
 .date-en{font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:22px}
-.overview-weather{width:100%;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #777975;margin-top:9px;padding-top:5px;min-height:64px;text-decoration:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.overview-weather:active{background:#252827}
-.overview-weather:after{content:'›';color:#ffac76;font-size:28px;font-family:Arial,sans-serif;line-height:32px;margin-left:7px;flex-shrink:0}
-#stage.night .overview-weather:after{color:#a96f49}
+.overview-weather{position:relative;width:100%;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #777975;margin-top:9px;padding:5px 58px 0 0;min-height:64px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.weather-detail-tap{position:absolute;top:0;left:0;bottom:0;right:0;width:100%;height:100%;z-index:3;display:block;-webkit-appearance:none;appearance:none;background:transparent;border:0;border-radius:0;margin:0;padding:0;color:#ffac76;font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.weather-detail-tap:active{background:rgba(255,255,255,.055)}
+.weather-detail-tap span{position:absolute;right:1px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);font-weight:650;font-size:17px;line-height:28px;white-space:nowrap}
+#stage.night .weather-detail-tap{color:#a96f49}
 .weather-main{display:flex;align-items:center;min-width:0;flex:1}
 .weather-main .weather-icon{width:79px;height:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:9px}
 .weather-main .weather-icon svg{width:100%;height:100%}
@@ -352,10 +353,10 @@ button.stock-card{cursor:pointer}
 <section class="panel overview-panel" aria-label="現在時間與天氣">
 <div class="clock-row"><span class="clock" id="clock">00:00</span><span class="seconds orange" id="seconds">:00</span></div>
 <div class="date-zh" id="date-zh">—</div><div class="date-en" id="date-en">—</div>
-<a class="overview-weather" id="weather-detail-link" href="#weather" aria-label="開啟詳細天氣">
+<div class="overview-weather" id="weather-tap-area" aria-label="目前天氣">
 <div class="weather-main"><div class="weather-icon" id="current-icon"></div><div class="weather-divider"></div><div><div class="temp"><span id="current-temp">—</span><small>°C</small></div><div class="desc" id="current-desc">載入中</div></div></div>
-<div class="wx-details"><div>濕度 <span id="humidity">—</span>%</div><div>降雨機率 <span id="rain">—</span>%</div></div>
-</a></section>
+<div class="wx-details"><div>濕度 <span id="humidity">—</span>%</div><div>降雨機率 <span id="rain">—</span>%</div></div><button type="button" id="weather-detail-link" class="weather-detail-tap" aria-label="開啟詳細天氣"><span aria-hidden="true">詳細 ›</span></button>
+</div></section>
 <section class="panel dashboard-panel" aria-label="自動輪播資訊看板">
 <div class="board-head"><span class="board-heading">資訊看板</span><button type="button" id="board-pause" class="board-pause" aria-pressed="false" aria-label="暫停自動輪播">Ⅱ 暫停輪播</button></div>
 <nav class="board-tabs" aria-label="切換資訊看板"><button type="button" class="board-tab active" id="board-tab-0" aria-pressed="true">台股</button><button type="button" class="board-tab" id="board-tab-1" aria-pressed="false">美股</button><button type="button" class="board-tab" id="board-tab-2" aria-pressed="false">即時新聞</button><button type="button" class="board-tab" id="board-tab-3" aria-pressed="false">電台歌曲</button></nav>
@@ -373,7 +374,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.16</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
@@ -672,7 +673,31 @@ function searchWeatherPlaces(q){
  }
  try{xhr.open('GET',url,true);xhr.timeout=10000;xhr.onload=function(){done(xhr.status===200);};xhr.onerror=xhr.ontimeout=xhr.onabort=function(){done(false);};xhr.send();}catch(e){done(false);}
 }
-el('weather-location').onclick=openLocationEditor;el('weather-detail-location').onclick=openLocationEditor;el('weather-detail-refresh').onclick=loadWeather;el('weather-back').onclick=function(){location.hash='';syncStockView();};
+el('weather-location').onclick=openLocationEditor;el('weather-detail-location').onclick=openLocationEditor;el('weather-detail-refresh').onclick=loadWeather;
+function openWeatherDetail(event){
+ if(event){if(event.preventDefault)event.preventDefault();if(event.stopPropagation)event.stopPropagation();}
+ if(weatherOpen)return;
+ // Switch the existing in-page view immediately, regardless of whether
+ // an older standalone Safari delivers hashchange for a same-page tap.
+ try{if(location.hash!=='#weather')location.hash='#weather';}catch(e){}
+ syncStockView('#weather');
+}
+el('weather-detail-link').onclick=openWeatherDetail;
+el('weather-tap-area').onclick=openWeatherDetail;
+var weatherTouch=null;
+el('weather-tap-area').ontouchstart=function(event){
+ var t=event.touches;
+ weatherTouch=t&&t.length===1?{x:t[0].clientX,y:t[0].clientY,at:Date.now()}:null;
+};
+el('weather-tap-area').ontouchmove=function(event){
+ var t=event.touches;if(!weatherTouch||!t||t.length!==1||Math.abs(t[0].clientX-weatherTouch.x)>18||Math.abs(t[0].clientY-weatherTouch.y)>18)weatherTouch=null;
+};
+el('weather-tap-area').ontouchcancel=function(){weatherTouch=null;};
+el('weather-tap-area').ontouchend=function(event){
+ var first=weatherTouch,t=event.changedTouches;weatherTouch=null;
+ if(first&&t&&t.length===1&&(!event.touches||event.touches.length===0)&&Date.now()-first.at<1200&&Math.abs(t[0].clientX-first.x)<=18&&Math.abs(t[0].clientY-first.y)<=18)openWeatherDetail(event);
+};
+el('weather-back').onclick=function(){try{location.hash='';}catch(e){}syncStockView('');};
 el('location-cancel').onclick=closeLocationEditor;
 el('location-presets').onclick=function(){locationSearchSeq++;el('location-input').value='';showLocationChoices(locationPresets,'常用地點');};
 el('location-form').onsubmit=function(e){e.preventDefault();searchWeatherPlaces(el('location-input').value);try{el('location-input').blur();}catch(e){}};
@@ -755,8 +780,8 @@ function refreshStockData(){
  }
  pump();
 }
-function syncStockView(){
- var open=location.hash==='#stocks';weatherOpen=location.hash==='#weather';usOpen=location.hash==='#us-stocks';newsOpen=location.hash==='#latest-news'||location.hash==='#focus-news';radioOpen=location.hash==='#radio';todoOpen=location.hash==='#todo';
+function syncStockView(route){
+ var page=typeof route==='string'?route:location.hash,open=page==='#stocks';weatherOpen=page==='#weather';usOpen=page==='#us-stocks';newsOpen=page==='#latest-news'||page==='#focus-news';radioOpen=page==='#radio';todoOpen=page==='#todo';
  stockOpen=open;el('clock-view').style.display=open||usOpen||newsOpen||radioOpen||todoOpen||weatherOpen?'none':'block';
  [['stocks-view',open],['us-stocks-view',usOpen],['news-view',newsOpen],['radio-view',radioOpen],['todo-view',todoOpen],['weather-view',weatherOpen]].forEach(function(v){el(v[0]).style.display=v[1]?'block':'none';el(v[0]).setAttribute('aria-hidden',v[1]?'false':'true');});
  if(usOpen){renderUsGrid();if(!usAttempt||Date.now()-usAttempt>=5*60000)loadUs();}else closeUsEditor();
@@ -1246,7 +1271,16 @@ restorePlaceWeather();
 window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,250);});window.addEventListener('online',loadWeather);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){fit();tick();if(!weather||Date.now()-weather.saved>15*60000)loadWeather();}});
 fit();tick();setInterval(tick,500);loadWeather();
-if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('./sw.js').catch(function(){});}
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ (function(){
+  var registration=null,lastUpdate=0;
+  function checkUpdate(){if(registration&&Date.now()-lastUpdate>=60000){lastUpdate=Date.now();try{registration.update().catch(function(){});}catch(e){}}}
+  function ready(reg){registration=reg;checkUpdate();}
+  try{navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(ready,function(){navigator.serviceWorker.register('./sw.js').then(ready,function(){});});}catch(e){try{navigator.serviceWorker.register('./sw.js').then(ready,function(){});}catch(err){}}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate();});
+  window.addEventListener('pageshow',checkUpdate);
+ })();
+}
 })();
 </script>
 </body>
