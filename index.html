@@ -465,7 +465,8 @@ button.stock-card{cursor:pointer}
 .bedside-rail .bedside-date,.bedside-rail .bedside-weather-temp,.bedside-rail .bedside-weather-place{color:#c6ced1}
 #bedside-view.bedside-zen.clock-only{background:radial-gradient(ellipse at 50% 45%,#372c20,#17120e 70%)}
 #bedside-view.bedside-rail.clock-only{background:radial-gradient(ellipse at 50% 45%,#202c33,#070a0d 70%)}
-#bedside-view.clock-only .analog-clock{-webkit-transform:scale(1.55);transform:scale(1.55)}
+/* Use the freed vertical space in pure analog clock mode, while preserving the dial circle. */
+#bedside-view.clock-only .analog-clock{-webkit-transform:scale(2);transform:scale(2)}
 .bedside-zen .bedside-weather,.bedside-rail .bedside-weather{margin-top:22px}
 .bedside-weather{display:flex;flex-direction:column;width:828px;margin-top:29px}
 .bedside-current{display:flex;align-items:center;justify-content:space-between;text-align:left;border-top:1px solid rgba(185,190,185,.23);padding:11px 5px 9px}
@@ -561,7 +562,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.27</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.28</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
