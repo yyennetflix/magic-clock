@@ -91,15 +91,27 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 .board-status{font-size:12px;color:#a6aaa5;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .board-more{font-size:15px;font-weight:650;text-decoration:none;color:#ffac76;margin-left:9px}
 .board-empty{font-size:19px;text-align:center;color:#b3b3ad;margin:auto;line-height:1.65;padding:12px}
-.board-radio{padding:8px 5px;display:flex;align-items:center;min-height:0}
-.board-radio-disc{width:78px;height:78px;flex-shrink:0;border:1px solid #a87455;background:#35271f;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 45px/1 Arial,Helvetica,sans-serif;color:#ffac76;margin-right:15px}
+/* Radio-only compact media card leaves room for the sleep controls. */
+.board-radio{padding:2px 4px;display:flex;align-items:center;min-height:0;flex-shrink:1}
+.board-radio-disc{width:60px;height:60px;flex-shrink:0;border:1px solid #a87455;background:#35271f;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 36px/1 Arial,Helvetica,sans-serif;color:#ffac76;margin-right:12px}
 .board-radio-text{min-width:0;flex:1;overflow:hidden}
-.board-radio-station{font-size:17px;font-weight:700;color:#ffac76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.board-radio-title{font-size:30px;line-height:34px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;margin:4px 0}
-.board-radio-artist{font-size:18px;line-height:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
-.board-radio-state{font-size:14px;line-height:20px;color:#aaa89f;margin-top:3px}
-.board-radio-actions{display:flex;flex-wrap:wrap;justify-content:center;margin-top:3px}
-.board-radio-link{font-size:15px;font-family:inherit;font-weight:600;text-decoration:none;border:1px solid #666b6b;background:#24272a;color:inherit;border-radius:6px;padding:5px 9px;margin:2px 3px;white-space:nowrap}
+.board-radio-station{font-size:15px;line-height:19px;font-weight:700;color:#ffac76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-radio-title{font-size:23px;line-height:24px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;margin:2px 0}
+.board-radio-artist{font-size:16px;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-radio-state{font-size:12px;line-height:16px;color:#aaa89f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-sleep{display:none;flex-shrink:0;border-top:1px solid #414648;padding:5px 0 4px;margin-top:2px}
+.board-sleep-head{display:flex;align-items:center;justify-content:space-between;line-height:21px;margin-bottom:4px;white-space:nowrap}
+.board-sleep-label{font-size:15px;font-weight:650;color:#e3cbb4}
+.board-sleep-status{font:600 15px/21px -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#ffbb89;font-variant-numeric:tabular-nums}
+.board-sleep-choices{display:flex;align-items:center;margin:0 -2px}
+.board-sleep-button{flex:1;min-width:0;height:34px;margin:0 2px;padding:0 4px;border:1px solid #626669;border-radius:6px;background:#24272a;color:inherit;font-family:inherit;font-size:16px;font-weight:650;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+.board-sleep-button.selected{background:#493020;color:#ffd2a9;border-color:#e2945b}
+.board-sleep-button:disabled{opacity:.4;cursor:default}
+.board-sleep-cancel{flex:.85;font-size:15px;color:#e7a894;border-color:#895646}
+#stage.night .board-sleep{border-color:#383a3a}
+#stage.night .board-sleep-label,#stage.night .board-sleep-status{color:#b68561}
+#stage.night .board-sleep-button{background:#1b1d1e;border-color:#494b49}
+#stage.night .board-sleep-button.selected{background:#37251b;border-color:#93613f;color:#bf906b}
 #stage.night .board-tab.active{color:#bd875e;background:#33241c;border-color:#85583e}
 #stage.night .board-radio-disc{opacity:.55}
 #stage.night .board-radio-station,#stage.night .board-more{color:#b97c52}
@@ -363,6 +375,15 @@ button.stock-card{cursor:pointer}
 <div class="board-head"><span class="board-heading">資訊看板</span><button type="button" id="board-pause" class="board-pause" aria-pressed="false" aria-label="暫停自動輪播">Ⅱ 暫停輪播</button></div>
 <nav class="board-tabs" aria-label="切換資訊看板"><button type="button" class="board-tab active" id="board-tab-0" aria-pressed="true">台股</button><button type="button" class="board-tab" id="board-tab-1" aria-pressed="false">美股</button><button type="button" class="board-tab" id="board-tab-2" aria-pressed="false">即時新聞</button><button type="button" class="board-tab" id="board-tab-3" aria-pressed="false">電台歌曲</button></nav>
 <div class="board-data" id="board-data"><div class="board-empty">載入行情中…</div></div>
+<div class="board-sleep" id="radio-sleep-panel" role="group" aria-label="廣播睡眠定時器" aria-hidden="true">
+<div class="board-sleep-head"><span class="board-sleep-label">☾ 廣播睡眠定時器</span><span class="board-sleep-status" id="radio-sleep-status">播放後可設定</span></div>
+<div class="board-sleep-choices">
+<button class="board-sleep-button" type="button" id="radio-sleep-15" aria-label="15 分鐘後停止廣播" aria-pressed="false" disabled>15 分</button>
+<button class="board-sleep-button" type="button" id="radio-sleep-30" aria-label="30 分鐘後停止廣播" aria-pressed="false" disabled>30 分</button>
+<button class="board-sleep-button" type="button" id="radio-sleep-60" aria-label="60 分鐘後停止廣播" aria-pressed="false" disabled>60 分</button>
+<button class="board-sleep-button" type="button" id="radio-sleep-90" aria-label="90 分鐘後停止廣播" aria-pressed="false" disabled>90 分</button>
+<button class="board-sleep-button board-sleep-cancel" type="button" id="radio-sleep-cancel" aria-label="取消廣播睡眠定時器" disabled>取消</button>
+</div></div>
 <div class="board-foot"><span class="board-status" id="board-status">最近交易日收盤</span><a class="board-more" href="#stocks" id="board-more">完整清單 ›</a></div>
 </section>
 </div>
@@ -376,7 +397,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.19</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.20</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
@@ -535,6 +556,7 @@ function dailyQuote(d){
  return dailyQuotes[((day-base)%dailyQuotes.length+dailyQuotes.length)%dailyQuotes.length];
 }
 function tick(){
+ checkRadioSleep();
  var d=taipei(),id=iso(d);
  set('clock',pad(d.getUTCHours())+':'+pad(d.getUTCMinutes()));set('seconds',':'+pad(d.getUTCSeconds()));
  if(lastDate!==id){lastDate=id;set('date-zh',(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日・星期'+week[d.getUTCDay()]);set('date-en',enWeek[d.getUTCDay()]+', '+enMonth[d.getUTCMonth()]+' '+d.getUTCDate()+', '+d.getUTCFullYear());set('lunar',lunar(d));set('daily-quote',dailyQuote(d));calendar(d);if(weather)renderWeather();else placeholders();}
@@ -933,6 +955,59 @@ var radioCatalog=[
  {id:'rti-multi',name:'央廣多語直播',label:'RTI · 台客粵及歐美外語',url:'https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti6/playlist.m3u8'}
 ];
 var radioSlots=['icrt','yes933','asia927','ufo921','bccpop','best989','pbs-tp',null,null,null,null,null],radioOpen=false,radioEditing=false,radioEdited=-1,radioActive=-1,radioPlaying=false,radioStatus='',radioRequest=0,radioTimer=null,radioRetryTimer=null,radioRetryCount=0,radioPhase='idle',radioPlayingAt=0,radioAudio=el('radio-audio');
+/* A separate wall-clock deadline applies to the current listening session,
+   not to retries or individual audio elements. It runs on every view. */
+var radioSleepDeadline=0,radioSleepMinutes=0,radioSleepHandle=null,radioSleepToken=0,radioSleepExpired=false;
+var RADIO_SLEEP_CHOICES=[15,30,60,90];
+function clearRadioSleep(){
+ radioSleepToken++;clearTimeout(radioSleepHandle);radioSleepHandle=null;
+ radioSleepDeadline=0;radioSleepMinutes=0;
+}
+function renderRadioSleep(){
+ var panel=el('radio-sleep-panel'),shown=boardPage===3;
+ var display=shown?'block':'none',aria=shown?'false':'true';
+ if(panel.style.display!==display)panel.style.display=display;
+ if(panel.getAttribute('aria-hidden')!==aria)panel.setAttribute('aria-hidden',aria);
+ if(!shown)return;
+ var remaining=Math.max(0,Math.ceil((radioSleepDeadline-Date.now())/1000)),active=radioSleepDeadline>0;
+ var message=active?'剩餘 '+pad(Math.floor(remaining/60))+':'+pad(remaining%60):radioSleepExpired?'已定時停止':radioActive>=0?'未設定':'播放後可設定';
+ if(el('radio-sleep-status').textContent!==message)set('radio-sleep-status',message);
+ RADIO_SLEEP_CHOICES.forEach(function(m){
+  var b=el('radio-sleep-'+m),selected=active&&radioSleepMinutes===m;
+  var disabled=radioActive<0,cls='board-sleep-button'+(selected?' selected':''),pressed=selected?'true':'false';
+  if(b.disabled!==disabled)b.disabled=disabled;if(b.className!==cls)b.className=cls;
+  if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);
+ });
+ var cancel=el('radio-sleep-cancel');if(cancel.disabled===active)cancel.disabled=!active;
+}
+function checkRadioSleep(){
+ if(!radioSleepDeadline||Date.now()<radioSleepDeadline)return false;
+ stopRadio('sleep');return true;
+}
+function scheduleRadioSleep(){
+ if(!radioSleepDeadline)return;
+ var token=radioSleepToken;
+ radioSleepHandle=setTimeout(function(){
+  if(token!==radioSleepToken)return;
+  radioSleepHandle=null;
+  if(!checkRadioSleep()&&radioSleepDeadline)scheduleRadioSleep();
+ },Math.max(0,radioSleepDeadline-Date.now()));
+}
+function setRadioSleep(minutes){
+ if(checkRadioSleep()||radioActive<0||RADIO_SLEEP_CHOICES.indexOf(minutes)===-1)return;
+ clearRadioSleep();radioSleepExpired=false;radioSleepMinutes=minutes;
+ radioSleepDeadline=Date.now()+minutes*60000;scheduleRadioSleep();renderRadioSleep();
+ // Give the user time to confirm the countdown before the next carousel slide.
+ boardNext=Date.now()+BOARD_PERIOD;
+}
+function cancelRadioSleep(){
+ if(checkRadioSleep())return;
+ clearRadioSleep();radioSleepExpired=false;renderRadioSleep();boardNext=Date.now()+BOARD_PERIOD;
+}
+RADIO_SLEEP_CHOICES.forEach(function(m){el('radio-sleep-'+m).onclick=function(){setRadioSleep(m);};});
+el('radio-sleep-cancel').onclick=cancelRadioSleep;
+window.addEventListener('pageshow',checkRadioSleep);
+
 function findRadio(id){for(var i=0;i<radioCatalog.length;i++)if(radioCatalog[i].id===id)return radioCatalog[i];return null;}
 function validRadioURL(url){return typeof url==='string'&&url.length<=512&&/^https:\/\/[a-z0-9.-]+(?::[0-9]{1,5})?(?:[/?][^\s<>"]*)?$/i.test(url)&&url.indexOf('\\')===-1;}
 function validCustomRadio(item){return item&&typeof item==='object'&&typeof item.name==='string'&&item.name.trim()&&item.name.length<=32&&validRadioURL(item.url);}
@@ -971,6 +1046,7 @@ function renderRadio(){
  set('radio-shortcut-icon',radioPlaying?'♪':'♫');
  set('radio-help',radioEditing?'編輯模式：點選電台修改或移除':'我的電台');
  set('radio-edit',radioEditing?'完成編輯':'編輯頻道');el('radio-edit').className='stock-control'+(radioEditing?' radio-editing':'');el('radio-edit').setAttribute('aria-pressed',radioEditing?'true':'false');
+ renderRadioSleep();
 }
 /* A manual tap establishes playback intent. Retry only that station, cancel
    old timers/promises on stop or switch, and wait for iOS permission if needed. */
@@ -978,7 +1054,8 @@ function clearRadioTimers(){
  clearTimeout(radioTimer);radioTimer=null;clearTimeout(radioRetryTimer);radioRetryTimer=null;
 }
 function releaseRadioAudio(){try{radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();}catch(e){}}
-function stopRadio(){
+function stopRadio(reason){
+ clearRadioSleep();radioSleepExpired=reason==='sleep';
  radioRequest++;clearRadioTimers();boardResetRadio('');radioActive=-1;radioPlaying=false;radioPlayingAt=0;radioRetryCount=0;radioPhase='idle';radioStatus='';
  releaseRadioAudio();renderRadio();
 }
@@ -988,6 +1065,7 @@ function radioBlock(seq){
  radioStatus='系統限制自動播放 · 請點電台繼續';releaseRadioAudio();renderRadio();
 }
 function radioFailure(seq){
+ if(checkRadioSleep())return;
  if(radioRequest!==seq||radioActive<0||radioPhase==='retry'||radioPhase==='blocked'||radioPhase==='paused')return;
  if(radioPlayingAt&&Date.now()-radioPlayingAt>=30000)radioRetryCount=0;
  clearRadioTimers();var waitSeq=++radioRequest;radioPlaying=false;radioPlayingAt=0;radioPhase='retry';
@@ -1007,6 +1085,8 @@ function radioWatch(seq){
  },22000);
 }
 function connectRadio(i,automatic){
+ if(checkRadioSleep()&&automatic)return;
+ if(!automatic)radioSleepExpired=false;
  var rec=getRadio(radioSlots[i]);if(!rec){stopRadio();return;}
  clearRadioTimers();var seq=++radioRequest;radioPlaying=false;radioPlayingAt=0;boardResetRadio('');radioActive=i;
  radioPhase='connecting';radioStatus=automatic?'正在自動重連…':'連線中…';
@@ -1029,16 +1109,18 @@ function playRadio(i){
  radioRetryCount=0;connectRadio(i,false);
 }
 function radioConnected(){
+ if(checkRadioSleep())return;
  if(radioActive<0||!radioAudio.getAttribute('src')||radioPhase==='retry'||radioPhase==='blocked'||radioPhase==='idle')return;
  clearRadioTimers();if(!radioPlayingAt)radioPlayingAt=Date.now();radioPlaying=true;radioPhase='playing';radioStatus='直播播放中';renderRadio();
 }
 radioAudio.onplaying=radioConnected;
 radioAudio.onwaiting=function(){
+ if(checkRadioSleep())return;
  if(radioActive<0||!radioAudio.getAttribute('src')||radioPhase==='retry'||radioPhase==='blocked'||radioPhase==='paused')return;
  radioPlaying=false;radioPhase='buffering';radioStatus='緩衝中…';radioWatch(radioRequest);renderRadio();
 };
 radioAudio.onstalled=function(){if(typeof radioAudio.readyState!=='number'||radioAudio.readyState<3)radioAudio.onwaiting();};
-radioAudio.ontimeupdate=function(){if(radioPhase==='buffering'&&!radioAudio.paused&&radioAudio.readyState>=3)radioConnected();};
+radioAudio.ontimeupdate=function(){if(checkRadioSleep())return;if(radioPhase==='buffering'&&!radioAudio.paused&&radioAudio.readyState>=3)radioConnected();};
 radioAudio.onpause=function(){
  if((radioPhase!=='playing'&&radioPhase!=='buffering')||!radioAudio.paused)return;
  if(radioAudio.ended||radioAudio.error){radioFailure(radioRequest);return;}
@@ -1230,7 +1312,7 @@ function dashboardPage(n){
  boardPage=(n+4)%4;boardNext=Date.now()+BOARD_PERIOD;
  for(var i=0;i<4;i++){var b=el('board-tab-'+i);b.className='board-tab'+(i===boardPage?' active':'');b.setAttribute('aria-pressed',i===boardPage?'true':'false');}
  el('board-more').setAttribute('href',boardRoutes[boardPage]);set('board-more',boardLinks[boardPage]);
- boardLastRender=0;dashboardTick(true);
+ boardLastRender=0;renderRadioSleep();dashboardTick(true);
 }
 for(var bi=0;bi<4;bi++){(function(i){el('board-tab-'+i).onclick=function(){dashboardPage(i);};})(bi);}
 el('board-pause').onclick=function(){
@@ -1361,7 +1443,7 @@ function boardFetchTrack(rec){
 }
 function dashboardRadio(){
  var rec=boardRadioCurrent();
- if(!rec)return {html:'<div class="board-radio"><div class="board-radio-disc">♫</div><div class="board-radio-text"><div class="board-radio-title">尚未播放電台</div><div class="board-radio-artist">選擇喜歡的頻道開始收聽</div></div></div><div class="board-radio-actions"><a class="board-radio-link" href="#radio">選擇電台</a></div>',status:'播放時自動取得歌曲資訊'};
+ if(!rec)return {html:'<div class="board-radio"><div class="board-radio-disc">♫</div><div class="board-radio-text"><div class="board-radio-title">'+(radioSleepExpired?'睡眠定時結束':'尚未播放電台')+'</div><div class="board-radio-artist">'+(radioSleepExpired?'廣播已自動停止':'選擇喜歡的頻道開始收聽')+'</div></div></div>',status:radioSleepExpired?'已停止播放及自動重連':'播放時自動取得歌曲資訊'};
  var song=boardSong(),supported=boardSources(rec.id).length>0,primary=song?song.title:radioPlaying?(supported?(boardRadioBusy?'正在取得曲名…':'等待歌曲資訊'):'直播播放中'):(radioStatus||'連線中…'),
  secondary=song?'主唱：'+song.artist:radioPlaying?(supported?'電台尚未公布近期曲名，將自動繼續查詢':'此電台未提供可讀取的曲目資料'):'恢復播放後自動更新歌曲資訊';
  return {html:'<div class="board-radio"><div class="board-radio-disc">♫</div><div class="board-radio-text"><div class="board-radio-station">'+stockEsc(rec.name)+' · '+stockEsc(rec.label)+'</div><div class="board-radio-title">'+stockEsc(primary)+'</div><div class="board-radio-artist">'+stockEsc(secondary)+'</div><div class="board-radio-state">'+stockEsc(song?boardSongStatus(song):radioStatus||'')+'</div></div></div>',status:song?'來源：'+song.source:supported?'自動查詢電台公開曲目':'電台未提供歌曲資訊'};
@@ -1375,6 +1457,7 @@ function dashboardTick(force){
  if(radioPlaying&&!document.hidden)boardFetchTrack(active);
  if(radioOpen)renderRadioSong();
  if(!visible){boardVisible=false;return;}
+ if(boardPage===3)renderRadioSleep();
  if(!boardVisible){boardVisible=true;boardNext=now+BOARD_PERIOD;force=true;}
  if(!boardPaused&&now>=boardNext){dashboardPage(boardPage+1);return;}
  if(!force&&now-boardLastRender<1000)return;
@@ -1396,7 +1479,7 @@ el('mode').onclick=function(){mode=mode==='auto'?'day':mode==='day'?'night':'aut
 el('refresh').onclick=loadWeather;
 restorePlaceWeather();
 window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,250);});window.addEventListener('online',loadWeather);
-document.addEventListener('visibilitychange',function(){if(!document.hidden){fit();tick();if(!weather||Date.now()-weather.saved>15*60000)loadWeather();}});
+document.addEventListener('visibilitychange',function(){checkRadioSleep();if(!document.hidden){fit();tick();if(!weather||Date.now()-weather.saved>15*60000)loadWeather();}});
 fit();tick();setInterval(tick,500);loadWeather();
 if('serviceWorker' in navigator&&location.protocol==='https:'){
  (function(){
