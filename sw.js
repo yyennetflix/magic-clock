@@ -1,5 +1,5 @@
 /* Optional offline shell, served from the same HTTPS directory. */
-var CACHE='magic-clock-shell-v24';
+var CACHE='magic-clock-shell-v25';
 self.addEventListener('install',function(event){event.waitUntil(caches.open(CACHE).then(function(cache){return cache.addAll(['./','./index.html']);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(event){event.waitUntil(caches.keys().then(function(keys){return Promise.all(keys.filter(function(key){return key.indexOf('magic-clock-shell-')===0&&key!==CACHE;}).map(function(key){return caches.delete(key);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener('fetch',function(event){

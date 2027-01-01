@@ -268,8 +268,10 @@ button.stock-card{cursor:pointer}
 #radio-clock-stop{display:none;font:inherit;font-size:16px;line-height:29px;border:0;color:#e6a273;background:none;cursor:pointer;padding:0 13px 0 0}
 .radio-player{height:79px;margin:5px 0 7px;border:1px solid #666b69;border-radius:10px;background:#202425;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
 .radio-player-text{flex:1;min-width:0}
-.radio-current{font-size:24px;font-weight:700;line-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.radio-state{font-size:15px;color:#b1b5b0;line-height:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio-track{font-size:17px;font-weight:600;color:#ffac76;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage.night .radio-track{color:#b97c52}
+.radio-current{font-size:21px;font-weight:700;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio-state{font-size:13px;color:#b1b5b0;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .radio-stop{background:#613333;border-color:#9b5555;font-size:20px;min-height:43px}
 .radio-stop:disabled{opacity:.4}
 .radio-grid{height:520px}
@@ -374,7 +376,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.17</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.18</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
@@ -414,7 +416,7 @@ button.stock-card{cursor:pointer}
 </section>
 <section id="radio-view" aria-label="網路廣播" aria-hidden="true">
 <div class="stock-header"><div class="stock-title">網路廣播</div><div class="stock-actions"><button id="radio-edit" class="stock-control" aria-pressed="false">編輯頻道</button><button id="radio-back" class="stock-control">‹ 回到時鐘</button></div></div>
-<div class="radio-player"><div class="radio-player-text"><div class="radio-current" id="radio-current">請選擇電台</div><div class="radio-state" id="radio-state" role="status">點一下電台即可播放，不需登入</div></div><button id="radio-stop" class="stock-control radio-stop" disabled>■ 停止</button></div>
+<div class="radio-player"><div class="radio-player-text"><div class="radio-current" id="radio-current">請選擇電台</div><div class="radio-track" id="radio-track" style="display:none"></div><div class="radio-state" id="radio-state" role="status">點一下電台即可播放，不需登入</div></div><button id="radio-stop" class="stock-control radio-stop" disabled>■ 停止</button></div>
 <div class="stock-meta"><span id="radio-help">我的電台</span><span>12 格自選頻道</span></div>
 <div class="stock-grid radio-grid" id="radio-grid"></div>
 <div class="radio-footer"><span>點空格新增；回到時鐘仍可繼續播放</span><a href="https://radios.tw/icrt/#" target="_blank" rel="noopener">ICRT</a><a href="https://radiosingapore.org/yes-933/" target="_blank" rel="noopener">YES 933</a><a href="https://www.asiafm.com.tw/asia-video927-2/" target="_blank" rel="noopener">亞洲電台</a><a href="https://radios.tw/ufo/#" target="_blank" rel="noopener">飛碟</a><a href="https://radios.tw/i-like-bcc-pop-network/#" target="_blank" rel="noopener">中廣</a><a href="https://www.rti.org.tw/" target="_blank" rel="noopener">央廣</a><a href="https://somafm.com/listen/" target="_blank" rel="noopener">SomaFM</a></div>
@@ -951,7 +953,7 @@ function renderRadio(){
  }
  el('radio-grid').innerHTML=s;
  set('radio-current',active?active.name:'請選擇電台');
- set('radio-state',active?radioStatus:'點一下電台即可播放，不需登入');
+ renderRadioSong();
  el('radio-stop').disabled=radioActive<0;
  el('radio-clock-stop').style.display=radioActive>=0?'inline-block':'none';
  set('radio-shortcut-icon',radioPlaying?'♪':'♫');
@@ -1240,62 +1242,114 @@ function dashboardNews(){
  for(var i=0;i<Math.min(3,items.length);i++){var n=items[i];out+='<a class="board-news-row" href="'+stockEsc(n.url)+'" target="_blank" rel="noopener"><span class="board-news-title">'+stockEsc(n.title)+'</span><span class="board-news-time">ETtoday · '+stockEsc(n.time.slice(5))+'</span></a>';}
  return {html:out||'<div class="board-empty">'+(newsBusy?'載入即時新聞中…':'暫時無法取得新聞')+'</div>',status:'ETtoday '+(newsData?'更新 '+snapshotTime(newsData):'')+(newsBusy?' · 更新中…':newsError?' · 快取':newsIsDelayed(newsData)?' · 排程待更新':'')};
 }
-/* Read public song metadata only, never record or send audio for identification.
-   Triton supplies track start/duration; SomaFM supplies a playlist timestamp. */
-function boardMetadataUrl(id){
- if(id==='yes933')return 'https://np.tritondigital.com/public/nowplaying?mountName=YES933_PREM&numberToFetch=1&eventType=track';
- if(['groovesalad','sonicuniverse','seventies','folkfwd'].indexOf(id)!==-1)return 'https://somafm.com/songs/'+id+'.json';
- return '';
+/* Public text-only music metadata. No microphone, audio upload, search
+   button or protected recordings are involved in this lookup.
+   Direct CORS sources are preferred; official-site snapshots are fallback. */
+var RADIO_SNAPSHOT='https://raw.githubusercontent.com/yyennetflix/magic-clock/radio-data/radio-tracks.json';
+function boardSources(id){
+ var sources=[],instant={yes933:'66/yes-933',asia927:'142/asia-fm-92-7',ufo921:'142/ufo',bccpop:'142/i-like-bcc-pop-network'};
+ if(id==='yes933')sources.push({kind:'triton',url:'https://np.tritondigital.com/public/nowplaying?mountName=YES933_PREM&numberToFetch=1&eventType=track',source:'Triton Digital'});
+ if(instant[id])sources.push({kind:'instant',url:'https://api.instant.audio/data/playlist/'+instant[id],source:'Instant.Audio 曲目紀錄'});
+ if(id==='icrt'||id==='asia927')sources.push({kind:'official',url:RADIO_SNAPSHOT,source:id==='icrt'?'ICRT 官網':'亞洲電台官網'});
+ if(['groovesalad','sonicuniverse','seventies','folkfwd'].indexOf(id)!==-1)sources.push({kind:'soma',url:'https://somafm.com/songs/'+id+'.json',source:'SomaFM 播放紀錄'});
+ return sources;
 }
 function boardRadioCurrent(){var rec=radioActive<0?null:getRadio(radioSlots[radioActive]);return rec||null;}
 function boardResetRadio(id){boardRadioId=id;boardRadioSeq++;boardRadioTry=0;boardRadioSong=null;boardRadioBusy=false;boardRadioFailed=false;}
-function boardTrack(id,req){
- var title='',artist='',album='',start=NaN,end=NaN,source='';
- if(id==='yes933'){
+function boardTrack(id,src,req){
+ var title='',artist='',start=NaN,fresh=NaN,end=NaN,now=Date.now(),song=null;
+ if(src.kind==='triton'){
   var xml=req.responseXML;if(!xml&&typeof DOMParser!=='undefined')xml=new DOMParser().parseFromString(req.responseText,'application/xml');
   var entries=xml&&xml.getElementsByTagName('nowplaying-info');if(!entries||!entries.length)return null;
   var entry=entries[0],props=entry.getElementsByTagName('property'),p={};
   for(var i=0;i<props.length;i++)p[props[i].getAttribute('name')]=props[i].textContent;
-  title=p.track_title||p.cue_title;artist=p.track_artist_name;album=p.track_album_name||'';
+  title=p.track_title||p.cue_title;artist=p.track_artist_name;
   start=Number(p.cue_time_start)||Number(entry.getAttribute('timestamp'))*1000;
-  var duration=Number(p.cue_time_duration);if(duration>0&&duration<=60*60000)end=start+duration+15000;
-  else end=start+3*60000;
-  source='Triton Digital';
+  var duration=Number(p.cue_time_duration);fresh=start+(duration>0&&duration<=60*60000?duration+15000:3*60000);end=fresh;
  }else{
-  var data=JSON.parse(req.responseText),song=data&&data.id===id&&data.songs&&data.songs[0];if(!song)return null;
-  title=song.title;artist=song.artist;album=song.album||'';start=Number(song.date)*1000;end=start+10*60000;source='SomaFM 播放紀錄';
+  var data=JSON.parse(req.responseText);
+  if(src.kind==='instant'){
+   if(!data||data.success!==true||!Array.isArray(data.result))return null;
+   for(var j=0;j<data.result.length;j++){
+    var item=data.result[j];
+    if(item&&Number(item.track_played)>0&&(!song||Number(item.track_played)>Number(song.track_played)))song=item;
+   }
+   if(!song)return null;title=song.track_title;artist=song.track_artist;start=Number(song.track_played)*1000;fresh=start+5*60000;end=start+30*60000;
+  }else if(src.kind==='official'){
+   song=data&&data.stations&&data.stations[id];if(!song)return null;
+   title=song.title;artist=song.artist;start=Number(song.checked_at)*1000;fresh=start+7*60000;end=start+30*60000;
+  }else{
+   song=data&&data.id===id&&data.songs&&data.songs[0];if(!song)return null;
+   title=song.title;artist=song.artist;start=Number(song.date)*1000;fresh=start+5*60000;end=start+30*60000;
+  }
  }
- var now=Date.now();
  if(typeof title!=='string'||!title.trim()||typeof artist!=='string'||!artist.trim()||!isFinite(start)||start>now+60000||!isFinite(end)||end<=now)return null;
- return {title:title.trim().slice(0,160),artist:artist.trim().slice(0,120),album:typeof album==='string'?album.slice(0,120):'',start:start,end:end,source:source};
+ if(/^(unknown|未知|n\/a|none|undefined|null|various artists|unknown artist|unknown title|music)$/i.test(title.trim())||/^(unknown|未知|n\/a|none|undefined|null|unknown artist)$/i.test(artist.trim()))return null;
+ return {title:title.trim().slice(0,160),artist:artist.trim().slice(0,120),start:start,fresh:fresh,end:end,source:src.source,kind:src.kind};
+}
+function boardSongTime(ms){var d=new Date(ms+8*3600000);return ('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2);}
+function boardSongStatus(song){
+ if(!song)return '';
+ if(song.fresh<=Date.now())return '上次曲目 '+boardSongTime(song.start)+' · 非即時';
+ if(song.kind==='triton')return '電台即時曲目';
+ if(song.kind==='official')return '官網最近公布 · '+boardSongTime(song.start)+' 查詢';
+ return '最近'+(song.kind==='instant'?'辨識':'播放')+' · '+boardSongTime(song.start);
+}
+function boardSong(){
+ if(boardRadioSong&&boardRadioSong.end<=Date.now())boardRadioSong=null;
+ return radioPlaying?boardRadioSong:null;
+}
+function renderRadioSong(){
+ var rec=boardRadioCurrent(),song=boardSong(),track=el('radio-track'),supported=rec&&boardSources(rec.id).length>0;
+ track.style.display=rec&&radioPlaying?'block':'none';
+ set('radio-track',song?'歌名：'+song.title+' ｜ 主唱：'+song.artist:(rec&&radioPlaying?(supported?(boardRadioBusy?'正在自動取得歌曲資訊…':'等待電台公布歌曲資訊'):'此電台未提供曲名'):'')); 
+ set('radio-state',rec?(song?radioStatus+' · '+boardSongStatus(song)+' · '+song.source:radioStatus):'點一下電台即可播放，不需登入');
 }
 function boardFetchTrack(rec){
- if(!rec||!rec.id||!boardMetadataUrl(rec.id)||!radioPlaying||boardRadioBusy||Date.now()-boardRadioTry<30000&&boardRadioTry)return;
- var id=rec.id,seq=boardRadioSeq,url=boardMetadataUrl(id),req=new XMLHttpRequest(),finished=false;boardRadioTry=Date.now();boardRadioBusy=true;
- function done(ok){if(finished)return;finished=true;if(seq!==boardRadioSeq||id!==boardRadioId)return;boardRadioBusy=false;var song=null;if(ok){try{song=boardTrack(id,req);}catch(e){}}
- boardRadioSong=song;boardRadioFailed=!song;boardLastRender=0;}
- try{req.open('GET',url+(url.indexOf('?')<0?'?':'&')+'t='+Math.floor(Date.now()/30000),true);req.timeout=9000;req.onload=function(){done(req.status===200);};req.onerror=req.ontimeout=req.onabort=function(){done(false);};req.send();}catch(e){done(false);}
+ if(!rec||!rec.id||!radioPlaying||document.hidden||boardRadioBusy)return;
+ var sources=boardSources(rec.id);if(!sources.length)return;
+ var interval=rec.id==='yes933'||sources[0].kind==='soma'?30000:60000;
+ if(boardRadioTry&&Date.now()-boardRadioTry<interval)return;
+ var id=rec.id,seq=boardRadioSeq,best=null;boardRadioTry=Date.now();boardRadioBusy=true;
+ function current(){return seq===boardRadioSeq&&id===boardRadioId&&radioPlaying;}
+ function finish(){
+  if(!current())return;
+  boardRadioBusy=false;
+  // Preserve a newer known observation on a temporary source failure,
+  // but never present expired records as current.
+  var old=boardSong(),now=Date.now();
+  if(old&&(!best||old.fresh>now&&best.fresh<=now||old.fresh<=now&&best.fresh<=now&&old.start>best.start))best=old;
+  boardRadioSong=best;boardRadioFailed=!best;boardLastRender=0;renderRadioSong();
+ }
+ function next(n){
+  if(!current())return;
+  if(n>=sources.length){finish();return;}
+  var src=sources[n],req=new XMLHttpRequest(),finished=false;
+  function done(ok){
+   if(finished)return;finished=true;if(!current())return;
+   var song=null;if(ok){try{song=boardTrack(id,src,req);}catch(e){}}
+   if(song&&(!best||song.start>best.start||song.fresh>Date.now()&&best.fresh<=Date.now()))best=song;
+   if(song&&song.fresh>Date.now()){finish();return;}next(n+1);
+  }
+  try{req.open('GET',src.url+(src.url.indexOf('?')<0?'?':'&')+'t='+Math.floor(Date.now()/interval),true);req.timeout=8000;req.onload=function(){done(req.status===200);};req.onerror=req.ontimeout=req.onabort=function(){done(false);};req.send();}catch(e){done(false);}
+ }
+ next(0);
 }
 function dashboardRadio(){
- var rec=boardRadioCurrent(),id=rec?(rec.id||'custom:'+rec.url):'';
- if(id!==boardRadioId)boardResetRadio(id);
- if(!rec)return {html:'<div class="board-radio"><div class="board-radio-disc">♫</div><div class="board-radio-text"><div class="board-radio-title">尚未播放電台</div><div class="board-radio-artist">選擇喜歡的頻道開始收聽</div></div></div><div class="board-radio-actions"><a class="board-radio-link" href="#radio">選擇電台</a></div>',status:'播放時顯示可取得的歌曲資料'};
- if(!radioPlaying&&boardRadioSong)boardRadioSong=null;
- if(boardRadioSong&&boardRadioSong.end<=Date.now())boardRadioSong=null;
- boardFetchTrack(rec);
- var song=radioPlaying?boardRadioSong:null,supported=!!boardMetadataUrl(rec.id),primary=song?song.title:radioPlaying?(supported?(boardRadioBusy?'正在取得曲名…':'暫時沒有曲名'):'直播播放中'):(radioStatus||'連線中…'),
- secondary=song?song.artist+(song.album?' · '+song.album:''):radioPlaying?(supported?'電台可能正在播節目或尚未公布曲名':'此電台未提供可直接讀取的曲名'):'歌曲資料將在恢復播放後更新',
- shazam=song?'https://www.google.com/search?q='+encodeURIComponent('site:shazam.com/song '+song.artist+' '+song.title):'https://www.shazam.com/',
- link=song?'搜尋 Shazam 歌曲 ↗':'開啟 Shazam ↗',
- stationLink=rec.id==='icrt'?'<a class="board-radio-link" href="https://www.icrt.com.tw/music_log.php?mlevel1=12&amp;mlevel2=33" target="_blank" rel="noopener">ICRT 官方曲目 ↗</a>':'';
- return {html:'<div class="board-radio"><div class="board-radio-disc">♫</div><div class="board-radio-text"><div class="board-radio-station">'+stockEsc(rec.name)+' · '+stockEsc(rec.label)+'</div><div class="board-radio-title">'+stockEsc(primary)+'</div><div class="board-radio-artist">'+stockEsc(secondary)+'</div><div class="board-radio-state">'+stockEsc(song?'電台公開曲目 · '+(rec.id==='yes933'?'目前節目資訊':'最近播放紀錄'):radioStatus||'')+'</div></div></div><div class="board-radio-actions"><a class="board-radio-link" href="'+stockEsc(shazam)+'" target="_blank" rel="noopener">'+link+'</a>'+stationLink+'</div>',status:song?'來源：'+song.source:supported?'曲名取自電台公開資料':'Shazam 需用支援裝置手動辨識'};
+ var rec=boardRadioCurrent();
+ if(!rec)return {html:'<div class="board-radio"><div class="board-radio-disc">♫</div><div class="board-radio-text"><div class="board-radio-title">尚未播放電台</div><div class="board-radio-artist">選擇喜歡的頻道開始收聽</div></div></div><div class="board-radio-actions"><a class="board-radio-link" href="#radio">選擇電台</a></div>',status:'播放時自動取得歌曲資訊'};
+ var song=boardSong(),supported=boardSources(rec.id).length>0,primary=song?song.title:radioPlaying?(supported?(boardRadioBusy?'正在取得曲名…':'等待歌曲資訊'):'直播播放中'):(radioStatus||'連線中…'),
+ secondary=song?'主唱：'+song.artist:radioPlaying?(supported?'電台尚未公布近期曲名，將自動繼續查詢':'此電台未提供可讀取的曲目資料'):'恢復播放後自動更新歌曲資訊';
+ return {html:'<div class="board-radio"><div class="board-radio-disc">♫</div><div class="board-radio-text"><div class="board-radio-station">'+stockEsc(rec.name)+' · '+stockEsc(rec.label)+'</div><div class="board-radio-title">'+stockEsc(primary)+'</div><div class="board-radio-artist">'+stockEsc(secondary)+'</div><div class="board-radio-state">'+stockEsc(song?boardSongStatus(song):radioStatus||'')+'</div></div></div>',status:song?'來源：'+song.source:supported?'自動查詢電台公開曲目':'電台未提供歌曲資訊'};
 }
 function dashboardTick(force){
  var now=Date.now(),visible=dashboardIsVisible();
  // Discard radio metadata whenever the active station changes, even while in another page.
  var active=boardRadioCurrent(),id=active?(active.id||'custom:'+active.url):'';
  if(id!==boardRadioId)boardResetRadio(id);
- if(!radioPlaying&&boardRadioSong)boardRadioSong=null;
+ if(!radioPlaying&&(boardRadioSong||boardRadioBusy||boardRadioTry))boardResetRadio(id);
+ if(radioPlaying&&!document.hidden)boardFetchTrack(active);
+ if(radioOpen)renderRadioSong();
  if(!visible){boardVisible=false;return;}
  if(!boardVisible){boardVisible=true;boardNext=now+BOARD_PERIOD;force=true;}
  if(!boardPaused&&now>=boardNext){dashboardPage(boardPage+1);return;}
