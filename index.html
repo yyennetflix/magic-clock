@@ -46,28 +46,29 @@ header{height:44px;border-bottom:1px solid #777975;display:flex;align-items:flex
 .wx-details{display:flex;align-items:center;justify-content:space-around;border-top:1px solid #777975;padding-top:15px;font-size:26px;white-space:nowrap;line-height:1.18}
 .wx-details>div{width:50%;text-align:center}
 .wx-details>div+div{border-left:1px solid #777975}
-.calendar-panel{height:310px;padding:10px 13px 11px}
-.month{font-size:34px;font-weight:650;text-align:center;line-height:1.3;letter-spacing:-1.5px;margin:0 0 6px}
+.calendar-panel{height:207px;padding:6px 13px 6px}
+.month{font-size:27px;font-weight:650;text-align:center;line-height:31px;letter-spacing:-1px;margin:0 0 4px}
 .calendar{width:100%;border-collapse:collapse;table-layout:fixed;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans CJK TC",Arial,sans-serif}
-.calendar th,.calendar td{text-align:center;height:37px;font-size:25px;font-weight:550;line-height:1}
-.calendar th{height:30px;font-size:22px;padding-bottom:2px}
-.calendar td span{display:inline-block;width:38px;height:35px;line-height:35px}
-.calendar.six td{height:30px}.calendar.six td span{height:29px;line-height:29px;width:31px}
+.calendar th,.calendar td{text-align:center;height:26px;font-size:20px;font-weight:550;line-height:1;padding:0}
+.calendar th{height:22px;font-size:18px;padding-bottom:1px}
+.calendar td span{display:inline-block;width:28px;height:25px;line-height:25px}
+.calendar.six td{height:21px}.calendar.six td span{height:21px;line-height:21px;width:25px}
+.calendar.four td{height:32px}.calendar.four td span{height:28px;line-height:28px;width:31px}
 .weekend{color:#ff8281}
 .today span{border-radius:50%;background:#ff773e;color:#fff5e4}
-/* Compact five-day strip and raised hardware-style shortcut keys. */
-.forecast-panel{height:126px;margin-top:12px;padding:7px 5px;display:flex;align-items:stretch}
-.forecast-item{width:20%;text-align:center;border-right:1px solid #777975;display:flex;align-items:center;flex-direction:column;justify-content:space-between;min-width:0;padding:2px 0}
+/* Expanded five-day forecast and raised hardware-style shortcut keys. */
+.forecast-panel{height:229px;margin-top:12px;padding:11px 5px;display:flex;align-items:stretch}
+.forecast-item{width:20%;text-align:center;border-right:1px solid #777975;display:flex;align-items:center;flex-direction:column;justify-content:space-between;min-width:0;padding:3px 0}
 .forecast-item:last-child{border-right:0}
-.forecast-heading{white-space:nowrap;line-height:19px}
-.forecast-day{font-size:15px;font-weight:600}
-.forecast-date{font-family:Arial,Helvetica,sans-serif;font-size:13px;margin-left:4px}
-.forecast-item .weather-icon{height:35px;width:54px;margin:1px 0}
+.forecast-heading{white-space:nowrap;display:flex;flex-direction:column;align-items:center;line-height:23px}
+.forecast-day{font-size:22px;font-weight:650}
+.forecast-date{font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:21px;margin:0}
+.forecast-item .weather-icon{height:70px;width:78px;margin:3px 0}
 .forecast-item .weather-icon svg{width:100%;height:100%}
-.forecast-range{white-space:nowrap;line-height:23px}
-.forecast-hi,.forecast-lo{font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:bold}
-.forecast-slash{font-size:13px;color:#777975;margin:0 2px}
-.forecast-rain{font-size:13px;line-height:17px;color:#9bacb5}
+.forecast-range{white-space:nowrap;line-height:28px}
+.forecast-hi,.forecast-lo{font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:bold}
+.forecast-slash{font-size:15px;color:#777975;margin:0 1px}
+.forecast-rain{font-size:18px;line-height:22px;color:#9bacb5}
 .shortcut-panel{height:116px;margin-top:10px;padding:5px 2px 11px;display:flex;align-items:center}
 .shortcut{position:relative;flex:1 1 0;min-width:0;height:93px;margin:0 4px 5px;color:#fff6e6;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,.23);border-radius:10px;background:#303336;display:flex;flex-direction:column;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:0 5px 0 #080909,inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.24);transition:transform .08s ease,box-shadow .08s ease}
 .shortcut:first-child{margin-left:0}.shortcut:last-child{margin-right:0}
@@ -289,7 +290,7 @@ function lunar(d){
 function calendar(d){
  var y=d.getUTCFullYear(),m=d.getUTCMonth(),day=d.getUTCDate(),start=new Date(Date.UTC(y,m,1)).getUTCDay(),count=new Date(Date.UTC(y,m+1,0)).getUTCDate(),rows=Math.ceil((start+count)/7),s='';
  set('month',y+'年'+(m+1)+'月');
- el('calendar').className='calendar'+(rows===6?' six':'');
+ el('calendar').className='calendar'+(rows===6?' six':rows===4?' four':'');
  for(var r=0;r<rows;r++){s+='<tr>';for(var i=0;i<7;i++){var n=r*7+i-start+1;var cls=(i===0||i===6?'weekend ':'')+(n===day?'today':'');s+='<td class="'+cls+'"><span>'+(n>=1&&n<=count?n:'')+'</span></td>';}s+='</tr>';}
  el('days').innerHTML=s;
 }
