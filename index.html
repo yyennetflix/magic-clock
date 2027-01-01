@@ -210,12 +210,32 @@ button.stock-card{cursor:pointer}
 #stage.night .todo-count,#stage.night .todo-footer,#stage.night .todo-empty{color:#828a86}
 #stage.night .todo-row.done .todo-text{color:#646b67}
 #stage.night .todo-add,#stage.night .todo-filters .stock-control[aria-pressed="true"]{background:#3f3155;color:#c8b9d9}
+/* Quiet, scheduled bedside view: an opaque screen and minute-only digits. */
+#bedside-settings{color:inherit;background:none;border:0;border-right:1px solid #777975;padding:0 12px 0 5px;margin-right:10px;font:inherit;font-size:18px;line-height:31px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+#stage.night #bedside-settings{border-color:#383a3a}
+#bedside-view{display:none;position:absolute;top:0;left:0;width:1024px;height:768px;z-index:20;background:#050505}
+#bedside-exit{display:flex;width:100%;height:100%;align-items:center;justify-content:center;margin:0;padding:0;border:0;background:transparent;color:#99502e;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#bedside-time{display:block;font-family:Arial,Helvetica,sans-serif;font-size:300px;font-weight:700;line-height:1;letter-spacing:-11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#bedside-editor{display:none;position:absolute;left:0;top:0;width:1024px;height:768px;z-index:22;background:rgba(0,0,0,.75);align-items:center;justify-content:center}
+.bedside-dialog{width:620px;padding:28px}
+.bedside-dialog h2{margin-bottom:20px}
+.bedside-dialog .bedside-enabled{display:flex;align-items:center;font-size:22px;line-height:30px;margin:0 0 20px}
+.bedside-enabled input{width:28px;height:28px;flex:0 0 28px;margin:0 12px 0 0;padding:0}
+.bedside-time-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.bedside-time-label{font-size:21px;font-weight:600}
+.bedside-time-fields{display:flex;align-items:center}
+.bedside-time-fields select{width:112px;min-height:54px;font-size:23px;text-align:center}
+.bedside-time-fields span{padding:0 10px;font-size:24px}
+.bedside-note{font-size:17px;color:#b7b6ad;line-height:1.55;margin-top:16px}
+#bedside-message{min-height:26px;font-size:16px;color:#ff9693;margin-top:8px;line-height:26px}
+.bedside-dialog .stock-dialog-actions{margin-top:8px}
+.bedside-dialog .stock-dialog-actions .stock-control{min-height:45px;white-space:nowrap}
 </style>
 </head>
 <body>
 <div id="stage">
 <div id="clock-view">
-<header><div id="lunar">農曆 —</div><div class="header-right"><button id="radio-clock-stop" aria-label="停止網路廣播">■ 停止廣播</button><button id="mode" title="切換自動／日間／夜間模式" aria-label="切換日夜模式">☀ 自動</button><span id="sun-times">日出 —　日落 —</span><span class="location">林口・新北市</span></div></header>
+<header><div id="lunar">農曆 —</div><div class="header-right"><button id="radio-clock-stop" aria-label="停止網路廣播">■ 停止廣播</button><button id="bedside-settings" type="button" aria-label="設定極簡床頭鐘模式" aria-haspopup="dialog">☾ 床頭鐘</button><button id="mode" title="切換自動／日間／夜間模式" aria-label="切換日夜模式">☀ 自動</button><span id="sun-times">日出 —　日落 —</span><span class="location">林口・新北市</span></div></header>
 <main class="columns">
 <div class="left">
 <section class="panel clock-panel" aria-label="現在時間">
@@ -242,6 +262,19 @@ button.stock-card{cursor:pointer}
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
 </div>
+<section id="bedside-view" aria-hidden="true" aria-label="極簡床頭鐘">
+<button id="bedside-exit" type="button" aria-label="離開床頭鐘，回到完整時鐘"><span id="bedside-time">00:00</span></button>
+</section>
+<div id="bedside-editor" role="dialog" aria-modal="true" aria-label="極簡床頭鐘設定" aria-hidden="true">
+<form class="stock-dialog bedside-dialog" id="bedside-form">
+<h2>極簡床頭鐘</h2>
+<label class="bedside-enabled"><input id="bedside-enabled" type="checkbox">每天依設定時段自動切換</label>
+<div class="bedside-time-row"><span class="bedside-time-label">開始時間</span><div class="bedside-time-fields"><select id="bedside-start-hour" aria-label="開始時間 小時"></select><span>:</span><select id="bedside-start-minute" aria-label="開始時間 分鐘"></select></div></div>
+<div class="bedside-time-row"><span class="bedside-time-label">結束時間</span><div class="bedside-time-fields"><select id="bedside-end-hour" aria-label="結束時間 小時"></select><span>:</span><select id="bedside-end-minute" aria-label="結束時間 分鐘"></select></div></div>
+<div class="bedside-note">使用台北時間，支援跨午夜時段。床頭鐘只顯示低亮度時刻，輕觸即可回到首頁，這次時段不再自動進入。僅在首頁自動切換。</div>
+<div id="bedside-message" role="status"></div>
+<div class="stock-dialog-actions"><button type="button" id="bedside-cancel" class="stock-control">取消</button><button type="button" id="bedside-now" class="stock-control">儲存並立即開啟</button><button type="submit" class="stock-control save-stock">儲存</button></div>
+</form></div>
 <audio id="radio-audio" preload="none" playsinline webkit-playsinline x-webkit-airplay="allow"></audio>
 <section id="radio-view" aria-label="網路廣播" aria-hidden="true">
 <div class="stock-header"><div class="stock-title">網路廣播</div><div class="stock-actions"><button id="radio-edit" class="stock-control" aria-pressed="false">編輯頻道</button><button id="radio-back" class="stock-control">‹ 回到時鐘</button></div></div>
@@ -344,7 +377,7 @@ function tick(){
  var d=taipei(),id=iso(d);
  set('clock',pad(d.getUTCHours())+':'+pad(d.getUTCMinutes()));set('seconds',':'+pad(d.getUTCSeconds()));
  if(lastDate!==id){lastDate=id;set('date-zh',(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日・星期'+week[d.getUTCDay()]);set('date-en',enWeek[d.getUTCDay()]+', '+enMonth[d.getUTCMonth()]+' '+d.getUTCDate()+', '+d.getUTCFullYear());set('lunar',lunar(d));set('daily-quote',dailyQuote(d));calendar(d);if(weather)renderWeather();else placeholders();}
- applyMode(d);
+ applyMode(d);updateBedside(d);
 }
 function weatherKind(code){if(code===0)return 'sun';if(code===1||code===2)return 'partly';if(code===3)return 'cloud';if(code===45||code===48)return 'fog';if(code>=95)return 'storm';if((code>=71&&code<=77)||code===85||code===86)return 'snow';if((code>=51&&code<=67)||code===80||code===81||code===82)return 'rain';return 'unknown';}
 function weatherName(code){var k=weatherKind(code);return {sun:'晴朗',partly:'晴時多雲',cloud:'陰天',fog:'霧',rain:'有雨',snow:'下雪',storm:'雷雨',unknown:'待更新'}[k];}
@@ -488,6 +521,7 @@ function syncStockView(){
  if(todoOpen){renderTodos();}else if(todoEditing){cancelTodoEdit();}
  if(open){renderStockGrid();if(!stockLastAttempt||Date.now()-stockLastAttempt>=5*60000)refreshStockData();}
  else closeStockEditor();
+ updateBedside(taipei());
 }
 function closeStockEditor(){el('stock-editor').style.display='none';stockEdited=-1;}
 function editStockSlot(i){if(i<1||i>11)return;stockEdited=i;el('stock-input').value=stockSlots[i];el('stock-remove').style.display=stockSlots[i]?'inline-block':'none';set('stock-edit-message','');el('stock-editor').style.display='flex';try{el('stock-input').focus();}catch(e){}}
@@ -774,6 +808,83 @@ el('todo-list').onclick=function(event){
  }
 };
 el('todo-back').onclick=el('stocks-back').onclick;
+/* Minute windows are evaluated in the existing fixed Taipei time, using
+   half-open [start,end) intervals and a start-date key across midnight. */
+var BEDSIDE_KEY='magic-bedside-v1',BEDSIDE_DISMISS='magic-bedside-dismiss-v1',
+ bedsidePrefs={enabled:true,start:1320,end:420},bedsideDismissed=safeGet(BEDSIDE_DISMISS)||'',
+ bedsideActive=false,bedsideEditing=false,bedsideManualUntil=0;
+function validBedsidePrefs(p){
+ return p&&typeof p.enabled==='boolean'&&typeof p.start==='number'&&p.start%1===0&&p.start>=0&&p.start<1440&&typeof p.end==='number'&&p.end%1===0&&p.end>=0&&p.end<1440&&p.start!==p.end;
+}
+try{var storedBedside=JSON.parse(safeGet(BEDSIDE_KEY));if(validBedsidePrefs(storedBedside))bedsidePrefs=storedBedside;}catch(e){}
+function bedsideWindow(d){
+ if(!bedsidePrefs.enabled)return '';
+ var m=d.getUTCHours()*60+d.getUTCMinutes(),start=bedsidePrefs.start,end=bedsidePrefs.end;
+ if(start<end){if(m<start||m>=end)return '';}
+ else if(m<start&&m>=end)return '';
+ var firstDay=start>end&&m<end?new Date(d.getTime()-DAY):d;
+ return iso(firstDay)+'/'+start+'/'+end;
+}
+function nextBedsideEnd(d){
+ if(!bedsidePrefs.enabled)return Infinity;
+ var end=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())+bedsidePrefs.end*60000;
+ return end>d.getTime()?end:end+DAY;
+}
+function updateBedside(d){
+ var home=el('clock-view').style.display!=='none';
+ if(bedsideManualUntil&&d.getTime()>=bedsideManualUntil)bedsideManualUntil=0;
+ if(!home){bedsideManualUntil=0;if(bedsideEditing)closeBedsideEditor();}
+ var w=bedsideWindow(d),show=home&&!bedsideEditing&&(bedsideManualUntil>0||!!(w&&w!==bedsideDismissed));
+ if(show!==bedsideActive){
+  bedsideActive=show;el('bedside-view').style.display=show?'block':'none';
+  el('bedside-view').setAttribute('aria-hidden',show?'false':'true');el('clock-view').style.visibility=show?'hidden':'';
+ }
+ var clockHidden=show||!home?'true':'false';if(el('clock-view').getAttribute('aria-hidden')!==clockHidden)el('clock-view').setAttribute('aria-hidden',clockHidden);
+ if(show){var text=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());if(el('bedside-time').textContent!==text)set('bedside-time',text);}
+}
+function bedsideDismiss(){
+ var d=taipei(),w=bedsideWindow(d);bedsideManualUntil=0;
+ if(w){bedsideDismissed=w;safeSet(BEDSIDE_DISMISS,w);}
+ updateBedside(d);
+}
+function bedsideOptions(n){
+ var s='';for(var i=0;i<n;i++)s+='<option value="'+i+'">'+pad(i)+'</option>';return s;
+}
+function bedsideFill(which,minutes){
+ el('bedside-'+which+'-hour').value=String(Math.floor(minutes/60));
+ el('bedside-'+which+'-minute').value=String(minutes%60);
+}
+function openBedsideEditor(){
+ bedsideEditing=true;
+ el('bedside-enabled').checked=bedsidePrefs.enabled;
+ bedsideFill('start',bedsidePrefs.start);bedsideFill('end',bedsidePrefs.end);
+ set('bedside-message','');el('bedside-editor').style.display='flex';el('bedside-editor').setAttribute('aria-hidden','false');
+}
+function closeBedsideEditor(){
+ bedsideEditing=false;el('bedside-editor').style.display='none';el('bedside-editor').setAttribute('aria-hidden','true');
+}
+function selectedBedsideMinutes(which){
+ var h=el('bedside-'+which+'-hour').value,m=el('bedside-'+which+'-minute').value;
+ if(!/^\d{1,2}$/.test(h)||!/^\d{1,2}$/.test(m)||+h>=24||+m>=60)return -1;
+ return +h*60+(+m);
+}
+function saveBedside(now){
+ var next={enabled:!!el('bedside-enabled').checked,start:selectedBedsideMinutes('start'),end:selectedBedsideMinutes('end')};
+ if(!validBedsidePrefs(next)){set('bedside-message','請選擇不同的開始與結束時間。');return;}
+ try{localStorage.setItem(BEDSIDE_KEY,JSON.stringify(next));}catch(e){set('bedside-message','此瀏覽器暫時無法儲存設定，請確認本機儲存空間。');return;}
+ if(next.start!==bedsidePrefs.start||next.end!==bedsidePrefs.end||next.enabled!==bedsidePrefs.enabled){
+  bedsideDismissed='';safeSet(BEDSIDE_DISMISS,'');
+ }
+ bedsidePrefs=next;bedsideManualUntil=0;closeBedsideEditor();
+ var d=taipei();if(now)bedsideManualUntil=nextBedsideEnd(d);
+ updateBedside(d);
+}
+['start','end'].forEach(function(which){el('bedside-'+which+'-hour').innerHTML=bedsideOptions(24);el('bedside-'+which+'-minute').innerHTML=bedsideOptions(60);});
+el('bedside-settings').onclick=openBedsideEditor;
+el('bedside-cancel').onclick=function(){closeBedsideEditor();updateBedside(taipei());};
+el('bedside-form').onsubmit=function(event){event.preventDefault();saveBedside(false);};
+el('bedside-now').onclick=function(){saveBedside(true);};
+el('bedside-exit').onclick=bedsideDismiss;
 window.addEventListener('hashchange',syncStockView);window.addEventListener('online',function(){if(stockOpen)refreshStockData();if(usOpen)loadUs();if(newsOpen)loadNews();});
 setInterval(function(){if(stockOpen&&Date.now()-stockLastAttempt>=15*60000)refreshStockData();if(usOpen&&Date.now()-usAttempt>=15*60000)loadUs();if(newsOpen&&Date.now()-newsAttempt>=15*60000)loadNews();},60000);
 syncStockView();
