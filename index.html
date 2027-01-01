@@ -218,7 +218,7 @@ button.stock-card{cursor:pointer}
 <div class="radio-player"><div class="radio-player-text"><div class="radio-current" id="radio-current">請選擇電台</div><div class="radio-state" id="radio-state" role="status">點一下電台即可播放，不需登入</div></div><button id="radio-stop" class="stock-control radio-stop" disabled>■ 停止</button></div>
 <div class="stock-meta"><span id="radio-help">我的電台</span><span>12 格自選頻道</span></div>
 <div class="stock-grid radio-grid" id="radio-grid"></div>
-<div class="radio-footer"><span>點空格新增；回到時鐘仍可繼續播放</span><a href="https://www.pbs.npa.gov.tw/ch/index" target="_blank" rel="noopener">警廣</a><a href="https://radios.tw/icrt/#" target="_blank" rel="noopener">ICRT</a><a href="https://radiosingapore.org/yes-933/" target="_blank" rel="noopener">YES 933</a><a href="https://www.asiafm.com.tw/asia-video927-2/" target="_blank" rel="noopener">亞洲電台</a><a href="https://radios.tw/ufo/#" target="_blank" rel="noopener">飛碟</a><a href="https://www.rti.org.tw/" target="_blank" rel="noopener">央廣</a><a href="https://somafm.com/listen/" target="_blank" rel="noopener">SomaFM</a></div>
+<div class="radio-footer"><span>點空格新增；回到時鐘仍可繼續播放</span><a href="https://radios.tw/police-broadcasting-service-ta/#" target="_blank" rel="noopener">警廣臺北</a><a href="https://radios.tw/icrt/#" target="_blank" rel="noopener">ICRT</a><a href="https://radiosingapore.org/yes-933/" target="_blank" rel="noopener">YES 933</a><a href="https://www.asiafm.com.tw/asia-video927-2/" target="_blank" rel="noopener">亞洲電台</a><a href="https://radios.tw/ufo/#" target="_blank" rel="noopener">飛碟</a><a href="https://radios.tw/i-like-bcc-pop-network/#" target="_blank" rel="noopener">中廣</a><a href="https://www.rti.org.tw/" target="_blank" rel="noopener">央廣</a><a href="https://somafm.com/listen/" target="_blank" rel="noopener">SomaFM</a></div>
 </section>
 <div id="radio-editor" role="dialog" aria-modal="true" aria-label="設定廣播頻道">
 <form class="stock-dialog radio-dialog" id="radio-form">
@@ -524,18 +524,19 @@ var radioCatalog=[
  {id:'icrt',name:'ICRT',label:'FM 100.7 · 英語與音樂',url:'https://stream.rcs.revma.com/nkdfurztxp3vv'},
  {id:'yes933',name:'YES 933',label:'FM 93.3 · 新加坡華語流行',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/YES933_PREM.aac?dist=radiosingapore'},
  {id:'pbs',name:'警廣全國網',label:'FM 104.9 · 交通與新聞',url:'https://stream.pbs.gov.tw:443/live/mp3:PBS/playlist.m3u8'},
- {id:'pbs-tp',name:'警廣臺北臺',label:'FM 94.3 · 地方資訊',url:'https://stream.pbs.gov.tw:443/live/TPS/playlist.m3u8'},
+ {id:'pbs-tp',name:'警廣臺北臺',label:'FM 94.3 · 交通與地方資訊',url:'https://stream.pbs.gov.tw/live/TPS/playlist.m3u8'},
  {id:'asia927',name:'亞洲廣播電台',label:'FM 92.7 · 亞洲電台',url:'https://stream.rcs.revma.com/xpgtqc74hv8uv'},
  {id:'rti',name:'央廣華語',label:'RTI · 時事與談話',url:'https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti3/playlist.m3u8'},
  {id:'ufo921',name:'飛碟聯播網',label:'FM 92.1 · 飛碟電台',url:'https://n25-eu.rcs.revma.com/em90w4aeewzuv'},
  {id:'groovesalad',name:'Groove Salad',label:'SomaFM · 輕鬆音樂',url:'https://ice6.somafm.com/groovesalad-128-mp3'},
+ {id:'bccpop',name:'中廣流行網',label:'FM 103.3 · i like Radio',url:'https://stream.rcs.revma.com/s1zttsg3qtzuv'},
  {id:'sonicuniverse',name:'Sonic Universe',label:'SomaFM · 爵士音樂',url:'https://ice6.somafm.com/sonicuniverse-128-mp3'},
  {id:'seventies',name:'Left Coast 70s',label:'SomaFM · 70 年代搖滾',url:'https://ice6.somafm.com/seventies-128-mp3'},
  {id:'folkfwd',name:'Folk Forward',label:'SomaFM · 民謠',url:'https://ice6.somafm.com/folkfwd-128-mp3'},
  {id:'pbs-hc',name:'警廣新竹臺',label:'警廣 · 地方資訊',url:'https://stream.pbs.gov.tw:443/live/SCS/playlist.m3u8'},
  {id:'rti-multi',name:'央廣多語直播',label:'RTI · 台客粵及歐美外語',url:'https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti6/playlist.m3u8'}
 ];
-var radioSlots=['icrt','yes933','asia927','ufo921','sonicuniverse','seventies',null,null,null,null,null,null],radioOpen=false,radioEditing=false,radioEdited=-1,radioActive=-1,radioPlaying=false,radioStatus='',radioRequest=0,radioTimer=null,radioAudio=el('radio-audio');
+var radioSlots=['icrt','yes933','asia927','ufo921','bccpop','pbs-tp',null,null,null,null,null,null],radioOpen=false,radioEditing=false,radioEdited=-1,radioActive=-1,radioPlaying=false,radioStatus='',radioRequest=0,radioTimer=null,radioAudio=el('radio-audio');
 function findRadio(id){for(var i=0;i<radioCatalog.length;i++)if(radioCatalog[i].id===id)return radioCatalog[i];return null;}
 function validRadioURL(url){return typeof url==='string'&&url.length<=512&&/^https:\/\/[a-z0-9.-]+(?::[0-9]{1,5})?(?:[/?][^\s<>"]*)?$/i.test(url)&&url.indexOf('\\')===-1;}
 function validCustomRadio(item){return item&&typeof item==='object'&&typeof item.name==='string'&&item.name.trim()&&item.name.length<=32&&validRadioURL(item.url);}
@@ -546,6 +547,8 @@ if(safeGet('magic-radio-layout-v2')!=='1'){radioSlots[2]='asia927';saveRadio();s
 if(safeGet('magic-radio-layout-v3')!=='1'){radioSlots[1]='yes933';saveRadio();safeSet('magic-radio-layout-v3','1');}
 if(safeGet('magic-radio-layout-v4')!=='1'){radioSlots[0]='icrt';saveRadio();safeSet('magic-radio-layout-v4','1');}
 if(safeGet('magic-radio-layout-v5')!=='1'){radioSlots[3]='ufo921';saveRadio();safeSet('magic-radio-layout-v5','1');}
+if(safeGet('magic-radio-layout-v6')!=='1'){radioSlots[4]='bccpop';saveRadio();safeSet('magic-radio-layout-v6','1');}
+if(safeGet('magic-radio-layout-v7')!=='1'){radioSlots[5]='pbs-tp';saveRadio();safeSet('magic-radio-layout-v7','1');}
 function renderRadio(){
  var active=radioActive>=0?getRadio(radioSlots[radioActive]):null,s='';
  for(var i=0;i<12;i++){var rec=getRadio(radioSlots[i]),on=i===radioActive;
