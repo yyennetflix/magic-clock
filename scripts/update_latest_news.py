@@ -52,7 +52,7 @@ def extract(page):
 
 
 def main():
-    req = urllib.request.Request(SOURCE, headers={"User-Agent": "Mozilla/5.0 (compatible; MagicClock/1.4; personal news reader)"})
+    req = urllib.request.Request(SOURCE, headers={"User-Agent": "Mozilla/5.0 (compatible; MagicClock/1.4; personal news reader)", "Cache-Control": "no-cache", "Pragma": "no-cache"})
     with urllib.request.urlopen(req, timeout=20) as response:
         page = response.read().decode("utf-8")
     items = extract(page)
@@ -61,8 +61,15 @@ def main():
     except (OSError, ValueError):
         previous = {}
     data = {"source": SOURCE, "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "items": items}
-    # Do not publish empty/failed snapshots or commit no-op updates.
-    if previous.get("source") != SOURCE or previous.get("items") != items:
+    # Publish a successful check even if all headlines are unchanged, so the
+    # UI can distinguish "no new article" from a delayed backend schedule.
+    # Suppress repeated runs within eight minutes if the article list is unchanged.
+    try:
+        checked_at = dt.datetime.fromisoformat(previous.get("updated_at", ""))
+        old_check = (dt.datetime.now(dt.timezone.utc) - checked_at).total_seconds() >= 8 * 60
+    except (TypeError, ValueError):
+        old_check = True
+    if previous.get("source") != SOURCE or previous.get("items") != items or old_check:
         temp = TARGET.with_suffix(".tmp")
         temp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         temp.replace(TARGET)

@@ -374,7 +374,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.16</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.17</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
@@ -440,8 +440,8 @@ button.stock-card{cursor:pointer}
 <div class="stock-footer"><span>點選格子新增／編輯美股與 ETF</span><a href="https://finance.yahoo.com/" target="_blank" rel="noopener">資料來源：Yahoo Finance・收盤行情（非即時）</a></div>
 </section>
 <section id="news-view" aria-label="即時新聞" aria-hidden="true">
-<div class="stock-header"><div class="stock-title">即時新聞</div><div class="stock-actions"><button id="news-refresh" class="stock-control">更新新聞</button><button id="news-back" class="stock-control">‹ 回到時鐘</button></div></div>
-<div class="stock-meta"><span>ETtoday 東森新聞雲</span><span id="news-status">正在載入即時新聞</span></div>
+<div class="stock-header"><div class="stock-title">即時新聞</div><div class="stock-actions"><button type="button" id="news-refresh" class="stock-control">更新新聞</button><button id="news-back" class="stock-control">‹ 回到時鐘</button></div></div>
+<div class="stock-meta"><span>ETtoday 東森新聞雲</span><span id="news-status" role="status">正在載入即時新聞</span></div>
 <div class="news-list" id="news-list"></div>
 <div class="news-footer"><a href="https://www.ettoday.net/news/news-list.htm" target="_blank" rel="noopener">前往 ETtoday 即時新聞原頁 ↗</a><div class="stock-actions"><span id="news-page">1 / 1</span><button id="news-prev" class="stock-control">‹ 上一頁</button><button id="news-next" class="stock-control">下一頁 ›</button></div></div>
 </section>
@@ -785,7 +785,7 @@ function syncStockView(route){
  stockOpen=open;el('clock-view').style.display=open||usOpen||newsOpen||radioOpen||todoOpen||weatherOpen?'none':'block';
  [['stocks-view',open],['us-stocks-view',usOpen],['news-view',newsOpen],['radio-view',radioOpen],['todo-view',todoOpen],['weather-view',weatherOpen]].forEach(function(v){el(v[0]).style.display=v[1]?'block':'none';el(v[0]).setAttribute('aria-hidden',v[1]?'false':'true');});
  if(usOpen){renderUsGrid();if(!usAttempt||Date.now()-usAttempt>=5*60000)loadUs();}else closeUsEditor();
- if(newsOpen){renderNews();if(!newsAttempt||Date.now()-newsAttempt>=5*60000)loadNews();}
+ if(newsOpen){renderNews();if(!newsAttempt||Date.now()-newsAttempt>=NEWS_CHECK_MS)loadNews();}
  if(radioOpen){renderRadio();}else{radioEditing=false;closeRadioEditor();}
  if(todoOpen){renderTodos();}else if(todoEditing){cancelTodoEdit();}
  if(weatherOpen){renderWeatherDetails();if(!request&&(!weather||!detailReady(weather.data)||Date.now()-weather.saved>=15*60000))loadWeather();}
@@ -806,7 +806,7 @@ el('stocks-refresh').onclick=refreshStockData;
    same-origin initial snapshot is a fallback. Never invent missing prices. */
 var usNames={'^DJI':'道瓊工業指數','^IXIC':'那斯達克綜合','^GSPC':'標普 500','^SOX':'費城半導體','AAPL':'蘋果','MSFT':'微軟','NVDA':'輝達','AMZN':'亞馬遜','GOOGL':'Alphabet','META':'Meta','TSLA':'特斯拉','AVGO':'博通','AMD':'超微','TSM':'台積電 ADR','MU':'美光','PLTR':'Palantir','SPY':'SPDR 標普500','QQQ':'Invesco QQQ','VOO':'Vanguard S&P 500','VTI':'Vanguard 全美股市','SOXX':'iShares 半導體','SMH':'VanEck 半導體','IWM':'羅素 2000 ETF','DIA':'道瓊 ETF'};
 var usDefaults=['^DJI','^IXIC','^GSPC','^SOX','','','','','','','',''],usSlots=usDefaults.slice(),usData=null,usOpen=false,usBusy=false,usError=false,usAttempt=0,usEdited=-1;
-var newsData=null,newsOpen=false,newsBusy=false,newsError=false,newsAttempt=0,newsPage=0;
+var NEWS_CHECK_MS=5*60000,NEWS_SOURCE_DELAY=15*60000,newsData=null,newsOpen=false,newsBusy=false,newsError=false,newsAttempt=0,newsPage=0,newsCheckedAt=0,newsOutcome="";
 function knownUS(c){return typeof c==='string'&&Object.prototype.hasOwnProperty.call(usNames,c);}
 function validUS(d){if(!d||!d.symbols||typeof d.updated_at!=='string')return false;return Object.keys(d.symbols).some(function(k){return knownUS(k)&&validUSRecord(d.symbols[k]);});}
 function validUSRecord(rec){return rec&&Array.isArray(rec.rows)&&rec.rows.length>=2&&rec.rows.length<=20&&rec.rows.every(function(r){return r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&typeof r.price==='number'&&isFinite(r.price)&&r.price>0&&typeof r.change==='number'&&isFinite(r.change);});}
@@ -849,6 +849,38 @@ el('us-cancel').onclick=closeUsEditor;
 el('us-remove').onclick=function(){if(usEdited<0)return;usSlots[usEdited]='';safeSet('magic-us-slots-v1',JSON.stringify(usSlots));closeUsEditor();renderUsGrid();};
 el('us-form').onsubmit=function(event){event.preventDefault();if(usEdited<0)return;var c=el('us-input').value;if(!knownUS(c)){set('us-edit-message','請選擇有效代號。');return;}if(usSlots.indexOf(c)!==-1&&usSlots[usEdited]!==c){set('us-edit-message','這個代號已在清單中。');return;}usSlots[usEdited]=c;safeSet('magic-us-slots-v1',JSON.stringify(usSlots));closeUsEditor();renderUsGrid();};
 el('us-back').onclick=el('stocks-back').onclick;el('us-refresh').onclick=loadUs;
+/* A manual check compares both public delivery paths, with a direct GitHub
+   contents read as a rate-limited fallback when the CDN responses are stale.
+   ETtoday does not permit this origin to read its live page via XHR, so the
+   backend publisher timestamp remains distinct from the app's check time. */
+function newsStamp(data){var t=data?Date.parse(data.updated_at):NaN;return isFinite(t)?t:0;}
+function newsClock(stamp){var t=new Date(stamp+8*3600000);return pad(t.getUTCHours())+':'+pad(t.getUTCMinutes());}
+function newsIsDelayed(data){var t=newsStamp(data);return !t||Date.now()-t>NEWS_SOURCE_DELAY;}
+function newsSnapshot(manual,done){
+ var base='https://raw.githubusercontent.com/yyennetflix/magic-clock/main/latest-news.json',urls=[base,'./latest-news.json'],remaining=2,best=null,checked=false,nonce=Date.now(),apiTried=false;
+ function accept(data){if(validNews(data)&&newsStamp(data)&&newsStamp(data)>=(best?newsStamp(best):0)){best=data;checked=true;}}
+ function fetchOne(url,api,finish){
+  var req=new XMLHttpRequest(),finished=false;
+  function end(data){if(finished)return;finished=true;if(data)accept(data);finish();}
+  try{
+   req.open('GET',url+(url.indexOf('?')<0?'?':'&')+'t='+nonce,true);req.timeout=8000;
+   if(api&&req.setRequestHeader)req.setRequestHeader('Accept','application/vnd.github.raw+json');
+   req.onload=function(){if(req.status!==200){end(null);return;}try{end(JSON.parse(req.responseText));}catch(e){end(null);}};
+   req.onerror=req.ontimeout=req.onabort=function(){end(null);};req.send();
+  }catch(e){end(null);}
+ }
+ function finish(){
+  if(--remaining>0)return;
+  // An authenticated token must never be embedded; this is a public,
+  // unauthenticated read, and only a stale explicit refresh needs it.
+  if(manual&&!apiTried&&(!best||newsIsDelayed(best))){
+   apiTried=true;remaining=1;
+   fetchOne('https://api.github.com/repos/yyennetflix/magic-clock/contents/latest-news.json?ref=main',true,finish);return;
+  }
+  done(best,checked);
+ }
+ for(var i=0;i<urls.length;i++)fetchOne(urls[i],false,finish);
+}
 function renderNews(){
  var items=newsData?newsData.items:[],pages=Math.max(1,Math.ceil(items.length/6)),s='';newsPage=Math.min(newsPage,pages-1);
  for(var i=newsPage*6;i<Math.min(newsPage*6+6,items.length);i++){
@@ -856,12 +888,29 @@ function renderNews(){
  }
  if(!s)s='<div class="news-empty">'+(newsBusy?'載入即時新聞中…':'暫時無法取得新聞，請點更新或前往原網站。')+'</div>';
  el('news-list').innerHTML=s;set('news-page',(newsPage+1)+' / '+pages);el('news-prev').disabled=newsPage===0;el('news-next').disabled=newsPage>=pages-1;
- set('news-status',newsBusy?'更新中…':(newsError||snapshotOld(newsData,0.5)?'快取・':'')+(newsData?'台北時間更新 '+snapshotTime(newsData):'暫無資料'));
+ el('news-refresh').disabled=newsBusy;set('news-refresh',newsBusy?'更新中…':'更新新聞');
+ var status=newsBusy?'正在檢查最新新聞…':newsError?'連線失敗'+(newsData?'・快取':''):newsOutcome||'等待更新';
+ if(!newsBusy&&newsData)status+='・資料 '+snapshotTime(newsData);
+ if(!newsBusy&&newsCheckedAt)status+='・檢查 '+newsClock(newsCheckedAt);
+ set('news-status',status);
 }
-function loadNews(){if(newsBusy)return;newsBusy=true;newsAttempt=Date.now();renderNews();snapshot('latest-news.json',validNews,function(data,fallback){newsBusy=false;newsError=!data||fallback;if(data&&snapshotFresh(data,newsData)){newsData=data;safeSet('magic-latest-news-v1',JSON.stringify(data));}renderNews();});}
+function loadNews(manual){
+ if(newsBusy)return;manual=manual===true;newsBusy=true;newsAttempt=Date.now();renderNews();
+ newsSnapshot(manual,function(data,checked){
+  var previous=newsData,changed=false;
+  newsBusy=false;newsError=!checked;newsCheckedAt=Date.now();
+  if(data&&newsStamp(data)>=newsStamp(previous)){
+   changed=!previous||JSON.stringify(data.items)!==JSON.stringify(previous.items);
+   newsData=data;safeSet('magic-latest-news-v1',JSON.stringify(data));
+  }
+  if(changed||manual)newsPage=0;
+  newsOutcome=!checked?'':changed?'已更新新聞':data&&newsStamp(data)<newsStamp(previous)?'保留較新快取':newsIsDelayed(newsData)?'排程待更新（原站可看最新）':'已檢查・目前無新文章';
+  renderNews();
+ });
+}
 el('news-prev').onclick=function(){if(newsPage>0){newsPage--;renderNews();}};
 el('news-next').onclick=function(){if(newsData&&(newsPage+1)*6<newsData.items.length){newsPage++;renderNews();}};
-el('news-back').onclick=el('stocks-back').onclick;el('news-refresh').onclick=loadNews;
+el('news-back').onclick=el('stocks-back').onclick;el('news-refresh').onclick=function(){loadNews(true);};
 /* Official public station live endpoints: the user's browser connects only
    upon selecting a station. No recording, proxy, media storage, or autoplay. */
 var radioCatalog=[
@@ -1189,7 +1238,7 @@ function dashboardQuotes(us){
 function dashboardNews(){
  var items=newsData?newsData.items:[],out='';
  for(var i=0;i<Math.min(3,items.length);i++){var n=items[i];out+='<a class="board-news-row" href="'+stockEsc(n.url)+'" target="_blank" rel="noopener"><span class="board-news-title">'+stockEsc(n.title)+'</span><span class="board-news-time">ETtoday · '+stockEsc(n.time.slice(5))+'</span></a>';}
- return {html:out||'<div class="board-empty">'+(newsBusy?'載入即時新聞中…':'暫時無法取得新聞')+'</div>',status:'ETtoday '+(newsData?'更新 '+snapshotTime(newsData):'')+(newsBusy?' · 更新中…':newsError||snapshotOld(newsData,.5)?' · 快取／待更新':'')};
+ return {html:out||'<div class="board-empty">'+(newsBusy?'載入即時新聞中…':'暫時無法取得新聞')+'</div>',status:'ETtoday '+(newsData?'更新 '+snapshotTime(newsData):'')+(newsBusy?' · 更新中…':newsError?' · 快取':newsIsDelayed(newsData)?' · 排程待更新':'')};
 }
 /* Read public song metadata only, never record or send audio for identification.
    Triton supplies track start/duration; SomaFM supplies a playlist timestamp. */
@@ -1255,13 +1304,13 @@ function dashboardTick(force){
  var r;
  if(boardPage===0){if(!stockBusy&&(!stockLastAttempt||now-stockLastAttempt>=BOARD_REFRESH))refreshStockData();r=dashboardQuotes(false);}
  else if(boardPage===1){if(!usBusy&&(!usAttempt||now-usAttempt>=BOARD_REFRESH))loadUs();r=dashboardQuotes(true);}
- else if(boardPage===2){if(!newsBusy&&(!newsAttempt||now-newsAttempt>=BOARD_REFRESH))loadNews();r=dashboardNews();}
+ else if(boardPage===2){if(!newsBusy&&(!newsAttempt||now-newsAttempt>=NEWS_CHECK_MS))loadNews();r=dashboardNews();}
  else r=dashboardRadio();
  if(r.html!==boardMarkup){boardMarkup=r.html;el('board-data').innerHTML=r.html;}
  if(r.status!==boardStatus){boardStatus=r.status;set('board-status',r.status);}
 }
 window.addEventListener('hashchange',syncStockView);window.addEventListener('online',function(){if(stockOpen)refreshStockData();if(usOpen)loadUs();if(newsOpen)loadNews();});
-setInterval(function(){if(stockOpen&&Date.now()-stockLastAttempt>=15*60000)refreshStockData();if(usOpen&&Date.now()-usAttempt>=15*60000)loadUs();if(newsOpen&&Date.now()-newsAttempt>=15*60000)loadNews();},60000);
+setInterval(function(){if(stockOpen&&Date.now()-stockLastAttempt>=15*60000)refreshStockData();if(usOpen&&Date.now()-usAttempt>=15*60000)loadUs();if(newsOpen&&Date.now()-newsAttempt>=NEWS_CHECK_MS)loadNews();},60000);
 syncStockView();
 
 var saved=safeGet('magic-clock-mode');if(saved==='day'||saved==='night'||saved==='auto')mode=saved;
