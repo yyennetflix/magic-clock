@@ -336,23 +336,83 @@ button.stock-card{cursor:pointer}
 #stage.night .todo-count,#stage.night .todo-footer,#stage.night .todo-empty{color:#828a86}
 #stage.night .todo-row.done .todo-text{color:#646b67}
 #stage.night .todo-add,#stage.night .todo-filters .stock-control[aria-pressed="true"]{background:#3f3155;color:#c8b9d9}
-/* Quiet, scheduled bedside view: an opaque screen and minute-only digits. */
+/* Original mechanical bedside clock: two split-flap cards, quiet atmospheric
+   gradients, no remote assets or continuous animations. */
 #bedside-settings{color:inherit;background:none;border:0;border-right:1px solid #777975;padding:0 12px 0 5px;margin-right:10px;font:inherit;font-size:18px;line-height:31px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
 #stage.night #bedside-settings{border-color:#383a3a}
-#bedside-view{display:none;position:absolute;top:0;left:0;width:1024px;height:768px;z-index:20;background:#050505}
-#bedside-exit{display:flex;width:100%;height:100%;align-items:center;justify-content:center;margin:0;padding:0;border:0;background:transparent;color:#99502e;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#bedside-time{display:block;font-family:Arial,Helvetica,sans-serif;font-size:300px;font-weight:700;line-height:1;letter-spacing:-11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#bedside-view{display:none;position:absolute;top:0;left:0;width:1024px;height:768px;z-index:20;overflow:hidden;background:#090b10;background:radial-gradient(ellipse at 50% 12%,#252a30 0,#111820 45%,#080b10 88%)}
+#bedside-view.wx-clear{background:radial-gradient(ellipse at 52% 7%,#252b39 0,#111923 46%,#080b10 90%)}
+#bedside-view.wx-rain{background:radial-gradient(ellipse at 50% 0,#2a3037 0,#111821 47%,#080b10 90%)}
+#bedside-view.wx-cloud{background:radial-gradient(ellipse at 12% 0%,rgba(107,111,111,.20),transparent 45%),radial-gradient(ellipse at 92% 20%,rgba(109,117,124,.13),transparent 42%),radial-gradient(ellipse at 49% 8%,#24282c 0,#15191e 50%,#080b0e 89%)}
+#bedside-view:after{content:"";position:absolute;inset:0;top:0;right:0;bottom:0;left:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.09),transparent 37%,rgba(0,0,0,.27));z-index:0}
+#bedside-view.wx-rain:after{background:repeating-linear-gradient(103deg,transparent 0,transparent 56px,rgba(150,181,201,.048) 57px,transparent 58px,transparent 84px),linear-gradient(180deg,rgba(0,0,0,.1),transparent 45%,rgba(0,0,0,.3))}
+#bedside-exit{position:relative;z-index:1;display:flex;width:100%;height:100%;align-items:center;justify-content:center;margin:0;padding:0;border:0;background:transparent;color:#aeaba2;font-family:inherit;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bedside-content{display:flex;flex-direction:column;align-items:center;justify-content:center;width:880px}
+.bedside-accessible{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.bedside-date{font-size:24px;line-height:32px;font-weight:550;letter-spacing:2px;color:#b4b1a9;margin-bottom:25px;text-align:center}
+.bedside-clock{width:100%;display:flex;align-items:center;justify-content:center;height:324px;margin:0}
+.bedside-flip-card{position:relative;display:block;width:378px;height:316px;flex:0 0 378px;border-radius:19px;background:#6e716d;-webkit-perspective:1100px;perspective:1100px;box-shadow:0 7px 0 #2b3031,0 10px 0 #111619,0 18px 40px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.2);transform:translateZ(0);-webkit-transform:translateZ(0)}
+.bedside-face{position:absolute;display:block;left:0;right:0;height:158px;overflow:hidden;text-align:center;font-family:Arial,Helvetica,sans-serif;color:#111517;font-weight:700;font-size:270px;letter-spacing:-12px;font-variant-numeric:tabular-nums;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.bedside-face span{position:absolute;display:block;left:-5px;right:5px;height:316px;line-height:316px;white-space:nowrap;font-family:inherit}
+.bedside-top{top:0;border-radius:18px 18px 2px 2px;border:1px solid rgba(227,229,215,.38);border-bottom:0;background:linear-gradient(180deg,#aaa99f 0%,#969991 7%,#999b93 62%,#858982 100%)}
+.bedside-top span{top:-1px}
+.bedside-bottom{bottom:0;border-radius:2px 2px 18px 18px;border:1px solid rgba(220,222,209,.26);border-top:0;background:linear-gradient(180deg,#8a8d84 0%,#969990 7%,#81857d 81%,#777a72 100%)}
+.bedside-bottom span{top:-158px}
+.bedside-hinge{position:absolute;left:0;right:0;top:157px;height:2px;background:#272d2b;box-shadow:0 1px 0 rgba(235,233,210,.23);z-index:5;pointer-events:none}
+.bedside-notch{position:absolute;width:8px;height:20px;top:148px;border-radius:3px;background:linear-gradient(180deg,#3a3c38,#171b1d 55%,#46504b);box-shadow:0 1px 2px rgba(0,0,0,.5);z-index:6}
+.bedside-notch.hinge-left{left:0}.bedside-notch.hinge-right{right:0}
+.bedside-moving{display:none;z-index:3}
+.bedside-moving.bedside-top{-webkit-transform-origin:50% 100%;transform-origin:50% 100%}
+.bedside-moving.bedside-bottom{-webkit-transform-origin:50% 0;transform-origin:50% 0;z-index:4}
+.bedside-flip-card.flipping .bedside-moving.bedside-top{display:block;-webkit-animation:bedsideFoldTop 540ms ease-in-out both;animation:bedsideFoldTop 540ms ease-in-out both}
+.bedside-flip-card.flipping .bedside-moving.bedside-bottom{display:block;-webkit-animation:bedsideFoldBottom 540ms ease-in-out both;animation:bedsideFoldBottom 540ms ease-in-out both}
+@-webkit-keyframes bedsideFoldTop{0%{-webkit-transform:rotateX(0);opacity:1}49%{-webkit-transform:rotateX(-90deg);opacity:1}50%,100%{-webkit-transform:rotateX(-90deg);opacity:0}}
+@keyframes bedsideFoldTop{0%{transform:rotateX(0);opacity:1}49%{transform:rotateX(-90deg);opacity:1}50%,100%{transform:rotateX(-90deg);opacity:0}}
+@-webkit-keyframes bedsideFoldBottom{0%,49%{-webkit-transform:rotateX(90deg);opacity:0}50%{-webkit-transform:rotateX(90deg);opacity:1}100%{-webkit-transform:rotateX(0);opacity:1}}
+@keyframes bedsideFoldBottom{0%,49%{transform:rotateX(90deg);opacity:0}50%{transform:rotateX(90deg);opacity:1}100%{transform:rotateX(0);opacity:1}}
+.bedside-separator{display:flex;width:72px;flex:0 0 72px;flex-direction:column;align-items:center;justify-content:center}
+.bedside-separator span{width:13px;height:13px;margin:22px 0;border-radius:50%;background:#a5a89f;box-shadow:0 1px 6px rgba(0,0,0,.6)}
+.bedside-silver .bedside-flip-card{background:#b7b8b4}
+.bedside-silver .bedside-top{background:linear-gradient(180deg,#f4f3ec,#ddded5 12%,#e0e1d8 62%,#c6c9c1 100%);border-color:#f8f7ef}
+.bedside-silver .bedside-bottom{background:linear-gradient(180deg,#bec2b9,#e0e1d8 12%,#d2d5cd 80%,#b8bdb3 100%);border-color:#e0e3db}
+.bedside-silver .bedside-date,.bedside-silver .bedside-weather-place{color:#e1dfd5}
+.bedside-silver .bedside-separator span{background:#d9dbd2}
+.bedside-weather{display:flex;flex-direction:column;width:828px;margin-top:29px}
+.bedside-current{display:flex;align-items:center;justify-content:space-between;text-align:left;border-top:1px solid rgba(185,190,185,.23);padding:11px 5px 9px}
+.bedside-current-left{display:flex;align-items:center;text-align:left;min-width:0;flex:1}
+.bedside-current-icon{display:block;width:98px;height:75px;margin-right:17px;flex:0 0 98px;opacity:.84}
+.bedside-current-icon svg,.bedside-forecast-icon svg{height:100%;width:100%;display:block}
+.bedside-current-location{display:flex;flex-direction:column;min-width:0;text-align:left}
+.bedside-weather-place{font-size:26px;line-height:34px;font-weight:650;max-width:370px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b9bab1}
+.bedside-weather-desc{font-size:19px;line-height:25px;color:#a3a9a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bedside-weather-temp{font:600 62px/69px Arial,Helvetica,sans-serif;letter-spacing:-1.8px;color:#bcbfb6;white-space:nowrap;padding-left:8px}
+.bedside-weather-temp small{font-size:25px;letter-spacing:0;padding-left:5px;vertical-align:top;line-height:45px}
+.bedside-silver .bedside-weather-temp{color:#e1dfd5}
+.bedside-forecast{display:flex;align-items:stretch;width:100%;border-top:1px solid rgba(185,190,185,.16);padding-top:7px}
+.bedside-forecast-day{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-width:0;padding:2px 0;border-right:1px solid rgba(185,190,185,.12)}
+.bedside-forecast-day:last-child{border:0}
+.bedside-forecast-label{font-size:16px;line-height:22px;color:#aeb2ac;font-weight:550}
+.bedside-forecast-icon{display:block;width:52px;height:42px;opacity:.78}
+.bedside-forecast-range{font:600 18px/24px Arial,Helvetica,sans-serif;color:#c0c1b7;white-space:nowrap}
+.bedside-forecast-range small{font-size:16px;color:#919b98}
+#bedside-view.clock-only{background:#080b0d}
+#bedside-view.clock-only:after{background:none}
+#bedside-view.clock-only .bedside-date,#bedside-view.clock-only .bedside-weather{display:none}
+@media (prefers-reduced-motion:reduce){.bedside-flip-card.flipping .bedside-moving.bedside-top,.bedside-flip-card.flipping .bedside-moving.bedside-bottom{-webkit-animation-duration:1ms;animation-duration:1ms}}
 #bedside-editor{display:none;position:absolute;left:0;top:0;width:1024px;height:768px;z-index:22;background:rgba(0,0,0,.75);align-items:center;justify-content:center}
-.bedside-dialog{width:620px;padding:28px}
-.bedside-dialog h2{margin-bottom:20px}
-.bedside-dialog .bedside-enabled{display:flex;align-items:center;font-size:22px;line-height:30px;margin:0 0 20px}
+.bedside-dialog{width:660px;padding:24px}
+.bedside-dialog h2{margin-bottom:14px}
+.bedside-dialog .bedside-enabled{display:flex;align-items:center;font-size:22px;line-height:30px;margin:0 0 12px}
 .bedside-enabled input{width:28px;height:28px;flex:0 0 28px;margin:0 12px 0 0;padding:0}
 .bedside-time-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
 .bedside-time-label{font-size:21px;font-weight:600}
 .bedside-time-fields{display:flex;align-items:center}
 .bedside-time-fields select{width:112px;min-height:54px;font-size:23px;text-align:center}
 .bedside-time-fields span{padding:0 10px;font-size:24px}
-.bedside-note{font-size:17px;color:#b7b6ad;line-height:1.55;margin-top:16px}
+.bedside-appearance-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.bedside-appearance-row select{width:240px;min-height:45px;font-size:20px;font-family:inherit}
+.bedside-dialog .bedside-weather-option{font-size:20px;margin:12px 0 0}
+.bedside-note{font-size:16px;color:#b7b6ad;line-height:1.5;margin-top:13px}
 #bedside-message{min-height:26px;font-size:16px;color:#ff9693;margin-top:8px;line-height:26px}
 .bedside-dialog .stock-dialog-actions{margin-top:8px}
 .bedside-dialog .stock-dialog-actions .stock-control{min-height:45px;white-space:nowrap}
@@ -397,7 +457,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.20</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.21</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
@@ -411,7 +471,27 @@ button.stock-card{cursor:pointer}
 <div class="stock-dialog-actions"><button type="button" id="location-presets" class="stock-control">常用地點</button><button type="button" id="location-cancel" class="stock-control">關閉</button></div>
 </div></div>
 <section id="bedside-view" aria-hidden="true" aria-label="極簡床頭鐘">
-<button id="bedside-exit" type="button" aria-label="離開床頭鐘，回到完整時鐘"><span id="bedside-time">00:00</span></button>
+<button id="bedside-exit" type="button" aria-label="離開床頭鐘，回到完整時鐘"><span class="bedside-accessible" id="bedside-time" aria-hidden="true">00:00</span>
+<span class="bedside-content" aria-hidden="true">
+<span class="bedside-date" id="bedside-date">—</span>
+<span class="bedside-clock"><span class="bedside-flip-card" id="bedside-hour-card">
+<span class="bedside-face bedside-top"><span id="bedside-hour-top">00</span></span>
+<span class="bedside-face bedside-bottom"><span id="bedside-hour-bottom">00</span></span>
+<span class="bedside-face bedside-top bedside-moving"><span id="bedside-hour-old">00</span></span>
+<span class="bedside-face bedside-bottom bedside-moving"><span id="bedside-hour-new">00</span></span>
+<span class="bedside-hinge"></span><span class="bedside-notch hinge-left"></span><span class="bedside-notch hinge-right"></span>
+</span><span class="bedside-separator"><span></span><span></span></span><span class="bedside-flip-card" id="bedside-minute-card">
+<span class="bedside-face bedside-top"><span id="bedside-minute-top">00</span></span>
+<span class="bedside-face bedside-bottom"><span id="bedside-minute-bottom">00</span></span>
+<span class="bedside-face bedside-top bedside-moving"><span id="bedside-minute-old">00</span></span>
+<span class="bedside-face bedside-bottom bedside-moving"><span id="bedside-minute-new">00</span></span>
+<span class="bedside-hinge"></span><span class="bedside-notch hinge-left"></span><span class="bedside-notch hinge-right"></span>
+</span></span>
+<span class="bedside-weather" id="bedside-weather-panel">
+<span class="bedside-current"><span class="bedside-current-left"><span class="bedside-current-icon" id="bedside-wx-icon"></span><span class="bedside-current-location"><span class="bedside-weather-place" id="bedside-wx-place">—</span><span class="bedside-weather-desc" id="bedside-wx-desc">天氣載入中</span></span></span><span class="bedside-weather-temp"><span id="bedside-wx-temp">—</span><small>°C</small></span></span>
+<span class="bedside-forecast" id="bedside-forecast"></span>
+</span>
+</span></button>
 </section>
 <div id="bedside-editor" role="dialog" aria-modal="true" aria-label="極簡床頭鐘設定" aria-hidden="true">
 <form class="stock-dialog bedside-dialog" id="bedside-form">
@@ -419,7 +499,9 @@ button.stock-card{cursor:pointer}
 <label class="bedside-enabled"><input id="bedside-enabled" type="checkbox">每天依設定時段自動切換</label>
 <div class="bedside-time-row"><span class="bedside-time-label">開始時間</span><div class="bedside-time-fields"><select id="bedside-start-hour" aria-label="開始時間 小時"></select><span>:</span><select id="bedside-start-minute" aria-label="開始時間 分鐘"></select></div></div>
 <div class="bedside-time-row"><span class="bedside-time-label">結束時間</span><div class="bedside-time-fields"><select id="bedside-end-hour" aria-label="結束時間 小時"></select><span>:</span><select id="bedside-end-minute" aria-label="結束時間 分鐘"></select></div></div>
-<div class="bedside-note">使用台北時間，支援跨午夜時段。床頭鐘只顯示低亮度時刻，輕觸即可回到首頁，這次時段不再自動進入。僅在首頁自動切換。</div>
+<div class="bedside-appearance-row"><label class="bedside-time-label" for="bedside-appearance">翻頁鐘外觀</label><select id="bedside-appearance"><option value="soft">柔光銀灰・夜間</option><option value="silver">亮銀・復古</option></select></div>
+<label class="bedside-enabled bedside-weather-option"><input id="bedside-show-weather" type="checkbox">顯示日期、天氣與五日預報</label>
+<div class="bedside-note">使用台北時間，支援跨午夜。翻頁鐘每分鐘更新；輕觸回首頁，本次時段不再自動進入。外觀僅調整網頁顏色，不改變螢幕背光。</div>
 <div id="bedside-message" role="status"></div>
 <div class="stock-dialog-actions"><button type="button" id="bedside-cancel" class="stock-control">取消</button><button type="button" id="bedside-now" class="stock-control">儲存並立即開啟</button><button type="submit" class="stock-control save-stock">儲存</button></div>
 </form></div>
@@ -1226,12 +1308,71 @@ el('todo-back').onclick=el('stocks-back').onclick;
 /* Minute windows are evaluated in the existing fixed Taipei time, using
    half-open [start,end) intervals and a start-date key across midnight. */
 var BEDSIDE_KEY='magic-bedside-v1',BEDSIDE_DISMISS='magic-bedside-dismiss-v1',
- bedsidePrefs={enabled:true,start:1320,end:420},bedsideDismissed=safeGet(BEDSIDE_DISMISS)||'',
+ bedsidePrefs={enabled:true,start:1320,end:420,details:true,appearance:'soft'},bedsideDismissed=safeGet(BEDSIDE_DISMISS)||'',
  bedsideActive=false,bedsideEditing=false,bedsideManualUntil=0;
 function validBedsidePrefs(p){
  return p&&typeof p.enabled==='boolean'&&typeof p.start==='number'&&p.start%1===0&&p.start>=0&&p.start<1440&&typeof p.end==='number'&&p.end%1===0&&p.end>=0&&p.end<1440&&p.start!==p.end;
 }
-try{var storedBedside=JSON.parse(safeGet(BEDSIDE_KEY));if(validBedsidePrefs(storedBedside))bedsidePrefs=storedBedside;}catch(e){}
+try{var storedBedside=JSON.parse(safeGet(BEDSIDE_KEY));if(validBedsidePrefs(storedBedside)){
+ bedsidePrefs={enabled:storedBedside.enabled,start:storedBedside.start,end:storedBedside.end,details:storedBedside.details!==false,appearance:storedBedside.appearance==='silver'?'silver':'soft'};
+}}catch(e){}
+var bedsideFlipValues={hour:'',minute:''},bedsideFlipTimers={hour:null,minute:null},bedsideClockStamp=null,bedsideWeatherKey='';
+function bedsideSetFlip(which,value,animate){
+ var old=bedsideFlipValues[which],card=el('bedside-'+which+'-card');
+ if(old===value&&!animate)return;
+ // Complete a previously interrupted flip before starting a new one.
+ clearTimeout(bedsideFlipTimers[which]);bedsideFlipTimers[which]=null;
+ card.className='bedside-flip-card';bedsideFlipValues[which]=value;
+ set('bedside-'+which+'-top',value);set('bedside-'+which+'-bottom',animate&&old?old:value);
+ set('bedside-'+which+'-old',old||value);set('bedside-'+which+'-new',value);
+ if(!animate||!old||old===value){set('bedside-'+which+'-bottom',value);return;}
+ // Force layout only on a minute/hour change, not during the half-second tick.
+ void card.offsetWidth;card.className='bedside-flip-card flipping';
+ bedsideFlipTimers[which]=setTimeout(function(){
+  set('bedside-'+which+'-bottom',value);card.className='bedside-flip-card';bedsideFlipTimers[which]=null;
+ },550);
+}
+function bedsideResetMotion(){
+ ['hour','minute'].forEach(function(which){
+  clearTimeout(bedsideFlipTimers[which]);bedsideFlipTimers[which]=null;
+  var v=bedsideFlipValues[which]||'00';set('bedside-'+which+'-top',v);set('bedside-'+which+'-bottom',v);
+  el('bedside-'+which+'-card').className='bedside-flip-card';
+ });
+ bedsideClockStamp=null;
+}
+function renderBedsideClock(d){
+ var hh=pad(d.getUTCHours()),mm=pad(d.getUTCMinutes()),stamp=Math.floor(d.getTime()/60000),text=hh+':'+mm;
+ if(bedsideClockStamp===stamp)return;
+ var animate=bedsideClockStamp!==null&&stamp===bedsideClockStamp+1&&!document.hidden;
+ bedsideSetFlip('hour',hh,animate&&bedsideFlipValues.hour!==hh);
+ bedsideSetFlip('minute',mm,animate&&bedsideFlipValues.minute!==mm);
+ bedsideClockStamp=stamp;set('bedside-time',text);
+ el('bedside-exit').setAttribute('aria-label','現在時間 '+text+'，輕觸回到完整時鐘');
+}
+function renderBedsideDetails(d){
+ var data=weather&&valid(weather.data)?weather.data:null,c=data?data.current:{},daily=data?data.daily:null,
+  kind=weatherKind(data?c.weather_code:null),local=iso(weatherNow(data)),stale=!!(data&&(weatherError||Date.now()-weather.saved>30*60000)),
+  skin=bedsidePrefs.appearance==='silver'?'bedside-silver':'bedside-soft',
+  sky=kind==='rain'||kind==='storm'||kind==='snow'?'wx-rain':kind==='cloud'||kind==='fog'?'wx-cloud':'wx-clear',
+  cls=skin+' '+sky+(bedsidePrefs.details?'':' clock-only');
+ if(el('bedside-view').className!==cls)el('bedside-view').className=cls;
+ if(!bedsidePrefs.details)return;
+ var key=iso(d)+'|'+local+'|'+placeKey(weatherPlace)+'|'+(data?weather.saved:'none')+'|'+stale+'|'+weatherError;
+ if(bedsideWeatherKey===key)return;
+ bedsideWeatherKey=key;
+ set('bedside-date',d.getUTCFullYear()+' 年 '+(d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日　星期'+week[d.getUTCDay()]);
+ set('bedside-wx-place',placeLabel(weatherPlace));
+ set('bedside-wx-temp',data?number(c.temperature_2m):'—');
+ set('bedside-wx-desc',data?(weatherName(c.weather_code)+(stale?' · 快取':'') ):weatherError?'天氣暫時離線':'正在取得天氣');
+ el('bedside-wx-icon').innerHTML=icon(data?c.weather_code:null,c.is_day!==0);
+ var out='',now=weatherNow(data);
+ for(var i=1;i<=5;i++){
+  var day=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+i)),idx=daily?daily.time.indexOf(iso(day)):-1,
+   code=idx>=0?daily.weather_code[idx]:null,hi=idx>=0?number(daily.temperature_2m_max[idx]):'—',lo=idx>=0?number(daily.temperature_2m_min[idx]):'—';
+  out+='<span class="bedside-forecast-day"><span class="bedside-forecast-label">週'+week[day.getUTCDay()]+'</span><span class="bedside-forecast-icon">'+icon(code,true)+'</span><span class="bedside-forecast-range">'+hi+'° <small>/ '+lo+'°</small></span></span>';
+ }
+ el('bedside-forecast').innerHTML=out;
+}
 function bedsideWindow(d){
  if(!bedsidePrefs.enabled)return '';
  var m=d.getUTCHours()*60+d.getUTCMinutes(),start=bedsidePrefs.start,end=bedsidePrefs.end;
@@ -1251,11 +1392,11 @@ function updateBedside(d){
  if(!home){bedsideManualUntil=0;if(bedsideEditing)closeBedsideEditor();if(locationEditing&&!weatherOpen)closeLocationEditor();}
  var w=bedsideWindow(d),show=home&&!bedsideEditing&&!locationEditing&&(bedsideManualUntil>0||!!(w&&w!==bedsideDismissed));
  if(show!==bedsideActive){
-  bedsideActive=show;el('bedside-view').style.display=show?'block':'none';
+  bedsideActive=show;bedsideResetMotion();bedsideWeatherKey='';el('bedside-view').style.display=show?'block':'none';
   el('bedside-view').setAttribute('aria-hidden',show?'false':'true');el('clock-view').style.visibility=show?'hidden':'';
  }
  var clockHidden=show||!home?'true':'false';if(el('clock-view').getAttribute('aria-hidden')!==clockHidden)el('clock-view').setAttribute('aria-hidden',clockHidden);
- if(show){var text=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());if(el('bedside-time').textContent!==text)set('bedside-time',text);}
+ if(show){renderBedsideClock(d);renderBedsideDetails(d);}
 }
 function bedsideDismiss(){
  var d=taipei(),w=bedsideWindow(d);bedsideManualUntil=0;
@@ -1272,6 +1413,7 @@ function bedsideFill(which,minutes){
 function openBedsideEditor(){
  bedsideEditing=true;
  el('bedside-enabled').checked=bedsidePrefs.enabled;
+ el('bedside-show-weather').checked=bedsidePrefs.details;el('bedside-appearance').value=bedsidePrefs.appearance;
  bedsideFill('start',bedsidePrefs.start);bedsideFill('end',bedsidePrefs.end);
  set('bedside-message','');el('bedside-editor').style.display='flex';el('bedside-editor').setAttribute('aria-hidden','false');
 }
@@ -1284,7 +1426,7 @@ function selectedBedsideMinutes(which){
  return +h*60+(+m);
 }
 function saveBedside(now){
- var next={enabled:!!el('bedside-enabled').checked,start:selectedBedsideMinutes('start'),end:selectedBedsideMinutes('end')};
+ var next={enabled:!!el('bedside-enabled').checked,start:selectedBedsideMinutes('start'),end:selectedBedsideMinutes('end'),details:!!el('bedside-show-weather').checked,appearance:el('bedside-appearance').value==='silver'?'silver':'soft'};
  if(!validBedsidePrefs(next)){set('bedside-message','請選擇不同的開始與結束時間。');return;}
  try{localStorage.setItem(BEDSIDE_KEY,JSON.stringify(next));}catch(e){set('bedside-message','此瀏覽器暫時無法儲存設定，請確認本機儲存空間。');return;}
  if(next.start!==bedsidePrefs.start||next.end!==bedsidePrefs.end||next.enabled!==bedsidePrefs.enabled){
