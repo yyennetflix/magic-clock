@@ -417,7 +417,17 @@ button.stock-card{cursor:pointer}
 .bedside-nixie .bedside-current,.bedside-nixie .bedside-forecast,.bedside-nixie .bedside-forecast-day{border-color:rgba(170,113,65,.16)}
 .bedside-nixie .bedside-weather{margin-top:20px}
 #bedside-view.bedside-nixie.clock-only{background:#000}
-#bedside-view.bedside-nixie.clock-only .nixie-clock{-webkit-transform:translateY(-70px) scale(1.12);transform:translateY(-70px) scale(1.12);-webkit-box-reflect:below 1px linear-gradient(transparent 12%,rgba(255,255,255,.16) 88%,rgba(255,255,255,.32) 100%)}
+/* Pure-clock composition: extend the glass by 35%, not the metal bases.
+   The six lit-wire canvases follow the glass proportions. Weather mode
+   retains its shorter tubes to keep all forecast rows visible. */
+#bedside-view.bedside-nixie.clock-only .nixie-clock{height:440px;-webkit-transform:translateY(-56px) scale(1.12);transform:translateY(-56px) scale(1.12);-webkit-box-reflect:below 1px linear-gradient(transparent 12%,rgba(255,255,255,.16) 88%,rgba(255,255,255,.32) 100%)}
+#bedside-view.bedside-nixie.clock-only .nixie-tube{height:376px}
+#bedside-view.bedside-nixie.clock-only .nixie-tube:before{height:326px;background-size:114px 394px}
+#bedside-view.bedside-nixie.clock-only .nixie-glow{top:51px;height:260px}
+#bedside-view.bedside-nixie.clock-only .nixie-colon{height:306px}
+#bedside-view.bedside-nixie.clock-only .nixie-dot{height:14px}
+#bedside-view.bedside-nixie.clock-only .nixie-dot:first-child{top:67px}
+#bedside-view.bedside-nixie.clock-only .nixie-dot:nth-child(2){top:164px}
 /* Two original mechanical dial themes: warm timber and railway-inspired
    high contrast. The same three hands are updated once per second. */
 .analog-clock{display:none;width:854px;height:324px;align-items:center;justify-content:center}
@@ -551,7 +561,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.26</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.27</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
