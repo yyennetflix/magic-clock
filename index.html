@@ -376,7 +376,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.18</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.19</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
@@ -920,6 +920,7 @@ var radioCatalog=[
  {id:'yes933',name:'YES 933',label:'FM 93.3 · 新加坡華語流行',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/YES933_PREM.aac?dist=radiosingapore'},
  {id:'pbs',name:'警廣全國網',label:'FM 104.9 · 交通與新聞',url:'https://stream.pbs.gov.tw:443/live/mp3:PBS/playlist.m3u8'},
  {id:'pbs-tp',name:'警廣臺北臺',label:'FM 94.3 · 交通與地方資訊',url:'https://stream.pbs.gov.tw/live/TPS/playlist.m3u8'},
+ {id:'best989',name:'好事 989',label:'FM 98.9 · 台北好事電台',url:'https://stream.rcs.revma.com/fkdywbc59duvv'},
  {id:'asia927',name:'亞洲廣播電台',label:'FM 92.7 · 亞洲電台',url:'https://stream.rcs.revma.com/xpgtqc74hv8uv'},
  {id:'rti',name:'央廣華語',label:'RTI · 時事與談話',url:'https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti3/playlist.m3u8'},
  {id:'ufo921',name:'飛碟聯播網',label:'FM 92.1 · 飛碟電台',url:'https://n25-eu.rcs.revma.com/em90w4aeewzuv'},
@@ -931,7 +932,7 @@ var radioCatalog=[
  {id:'pbs-hc',name:'警廣新竹臺',label:'警廣 · 地方資訊',url:'https://stream.pbs.gov.tw:443/live/SCS/playlist.m3u8'},
  {id:'rti-multi',name:'央廣多語直播',label:'RTI · 台客粵及歐美外語',url:'https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti6/playlist.m3u8'}
 ];
-var radioSlots=['icrt','yes933','asia927','ufo921','bccpop',null,null,null,null,null,null,null],radioOpen=false,radioEditing=false,radioEdited=-1,radioActive=-1,radioPlaying=false,radioStatus='',radioRequest=0,radioTimer=null,radioRetryTimer=null,radioRetryCount=0,radioPhase='idle',radioPlayingAt=0,radioAudio=el('radio-audio');
+var radioSlots=['icrt','yes933','asia927','ufo921','bccpop','best989','pbs-tp',null,null,null,null,null],radioOpen=false,radioEditing=false,radioEdited=-1,radioActive=-1,radioPlaying=false,radioStatus='',radioRequest=0,radioTimer=null,radioRetryTimer=null,radioRetryCount=0,radioPhase='idle',radioPlayingAt=0,radioAudio=el('radio-audio');
 function findRadio(id){for(var i=0;i<radioCatalog.length;i++)if(radioCatalog[i].id===id)return radioCatalog[i];return null;}
 function validRadioURL(url){return typeof url==='string'&&url.length<=512&&/^https:\/\/[a-z0-9.-]+(?::[0-9]{1,5})?(?:[/?][^\s<>"]*)?$/i.test(url)&&url.indexOf('\\')===-1;}
 function validCustomRadio(item){return item&&typeof item==='object'&&typeof item.name==='string'&&item.name.trim()&&item.name.length<=32&&validRadioURL(item.url);}
@@ -944,6 +945,17 @@ if(safeGet('magic-radio-layout-v4')!=='1'){radioSlots[0]='icrt';saveRadio();safe
 if(safeGet('magic-radio-layout-v5')!=='1'){radioSlots[3]='ufo921';saveRadio();safeSet('magic-radio-layout-v5','1');}
 if(safeGet('magic-radio-layout-v6')!=='1'){radioSlots[4]='bccpop';saveRadio();safeSet('magic-radio-layout-v6','1');}
 if(safeGet('magic-radio-layout-v8')!=='1'){if(radioSlots[5]==='pbs-tp'||radioSlots[5]==='pbs'||radioSlots[5]==='pbs-hc')radioSlots[5]=null;saveRadio();safeSet('magic-radio-layout-v8','1');}
+// One-time addition for existing installations. Keep custom slots intact.
+if(safeGet('magic-radio-layout-v9')!=='1'){
+ var addRadioPreset=function(id,preferred){
+  if(radioSlots.indexOf(id)!==-1)return;
+  var pos=radioSlots[preferred]===null?preferred:radioSlots.indexOf(null,5);
+  if(pos===-1)pos=radioSlots.indexOf(null);
+  if(pos!==-1)radioSlots[pos]=id;
+ };
+ addRadioPreset('best989',5);addRadioPreset('pbs-tp',6);
+ saveRadio();safeSet('magic-radio-layout-v9','1');
+}
 function renderRadio(){
  var active=radioActive>=0?getRadio(radioSlots[radioActive]):null,s='';
  for(var i=0;i<12;i++){var rec=getRadio(radioSlots[i]),on=i===radioActive;
@@ -1247,8 +1259,9 @@ function dashboardNews(){
    Direct CORS sources are preferred; official-site snapshots are fallback. */
 var RADIO_SNAPSHOT='https://raw.githubusercontent.com/yyennetflix/magic-clock/radio-data/radio-tracks.json';
 function boardSources(id){
- var sources=[],instant={yes933:'66/yes-933',asia927:'142/asia-fm-92-7',ufo921:'142/ufo',bccpop:'142/i-like-bcc-pop-network'};
+ var sources=[],instant={yes933:'66/yes-933',asia927:'142/asia-fm-92-7',ufo921:'142/ufo',bccpop:'142/i-like-bcc-pop-network',best989:'142/best','pbs-tp':'142/police-broadcasting-service-ta'};
  if(id==='yes933')sources.push({kind:'triton',url:'https://np.tritondigital.com/public/nowplaying?mountName=YES933_PREM&numberToFetch=1&eventType=track',source:'Triton Digital'});
+ if(id==='best989')sources.push({kind:'radoxo',url:'https://radio-taiwan.tw/api/widget/52966/playlist?offset=8&day='+iso(taipei()),source:'Radio-Taiwan 公開歌單'});
  if(instant[id])sources.push({kind:'instant',url:'https://api.instant.audio/data/playlist/'+instant[id],source:'Instant.Audio 曲目紀錄'});
  if(id==='icrt'||id==='asia927')sources.push({kind:'official',url:RADIO_SNAPSHOT,source:id==='icrt'?'ICRT 官網':'亞洲電台官網'});
  if(['groovesalad','sonicuniverse','seventies','folkfwd'].indexOf(id)!==-1)sources.push({kind:'soma',url:'https://somafm.com/songs/'+id+'.json',source:'SomaFM 播放紀錄'});
@@ -1275,6 +1288,17 @@ function boardTrack(id,src,req){
     if(item&&Number(item.track_played)>0&&(!song||Number(item.track_played)>Number(song.track_played)))song=item;
    }
    if(!song)return null;title=song.track_title;artist=song.track_artist;start=Number(song.track_played)*1000;fresh=start+5*60000;end=start+30*60000;
+  }else if(src.kind==='radoxo'){
+   if(!data||!Array.isArray(data.songs))return null;
+   // Automation logs sometimes contain commercials and station jingles.
+   // Use only plausible title/artist pairs and the published start time.
+   for(var k=0;k<data.songs.length;k++){
+    var row=data.songs[k];
+    if(!row||typeof row.song!=='string'||typeof row.artist!=='string'||!row.song.trim()||!row.artist.trim()||!isFinite(Number(row.time))||Number(row.time)<=0||Number(row.time)*1000>now+60000)continue;
+    if(/^\d+$/.test(row.song.trim())||/(\(節目片頭\)|\(節目片尾\)|台呼|廣告|公益|固定一首|固一首|雙點|整點報時|交通快訊|新聞快訊|秒\s*[)）]?$)/.test(row.song+' '+row.artist))continue;
+    if(!song||Number(row.time)>Number(song.time))song=row;
+   }
+   if(!song)return null;title=song.song;artist=song.artist;start=Number(song.time)*1000;fresh=start+5*60000;end=start+30*60000;
   }else if(src.kind==='official'){
    song=data&&data.stations&&data.stations[id];if(!song)return null;
    title=song.title;artist=song.artist;start=Number(song.checked_at)*1000;fresh=start+7*60000;end=start+30*60000;
