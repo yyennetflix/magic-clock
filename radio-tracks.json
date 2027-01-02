@@ -1,34 +1,30 @@
 {
   "stations": {
     "icrt": {
-      "title": "OUR SONG",
-      "artist": "ANNE-MARIE [+] NIALL HORAN",
-      "checked_at": 1798909066
+      "title": "GET ON YOUR BOOTS",
+      "artist": "U2",
+      "checked_at": 1798925492
     },
-    "asia927": {
-      "title": "不要不要",
-      "artist": "卓文萱",
-      "checked_at": 1798909070
-    },
+    "asia927": null,
     "181-rnb": {
-      "title": "Can We Talk [Edit]",
-      "artist": "Tevin Campbell",
-      "checked_at": 1798909070,
-      "played_at": 1798908886
+      "title": "I'm So Into You [Radio Version]",
+      "artist": "SWV",
+      "checked_at": 1798925494,
+      "played_at": 1798925409
     },
     "swiss-classic": {
-      "title": "Super flumina Babylonis",
-      "artist": "Gabriel Fauré",
-      "checked_at": 1798909071,
-      "played_at": 1798908665,
-      "ended_at": 1798909256,
+      "title": "Cellokonzert B-Dur, Bearbeitung für Viola und Orchester",
+      "artist": "Carl Philipp Emanuel Bach",
+      "checked_at": 1798925494,
+      "played_at": 1798925030,
+      "ended_at": 1798926296,
       "role": "作曲家"
     },
     "rock-antenne": {
-      "title": "Aint Got Time",
-      "artist": "Royal Republic",
-      "checked_at": 1798909073,
-      "played_at": 1798908780
+      "title": "Thriller",
+      "artist": "Dominum",
+      "checked_at": 1798925496,
+      "played_at": 1798925340
     }
   }
 }
