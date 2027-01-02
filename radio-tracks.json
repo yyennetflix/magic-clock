@@ -1,14 +1,10 @@
 {
   "stations": {
-    "icrt": {
-      "title": "FOREVER LOVE",
-      "artist": "BINGO PLAYERS [+} DISCO FRIES [+] VIIQ",
-      "checked_at": 1798844007
-    },
+    "icrt": null,
     "asia927": {
-      "title": "don’t stop",
-      "artist": "蔡依林",
-      "checked_at": 1798844009
+      "title": "每天的不理想",
+      "artist": "劉若英 / 柯智棠",
+      "checked_at": 1798859124
     }
   }
 }
