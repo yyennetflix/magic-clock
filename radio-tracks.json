@@ -2,9 +2,29 @@
   "stations": {
     "icrt": null,
     "asia927": {
-      "title": "Honey Honey Honey",
-      "artist": "蕭亞軒",
-      "checked_at": 1798884866
+      "title": "永遠",
+      "artist": "香奈兒 Che`Nelle",
+      "checked_at": 1798900924
+    },
+    "181-rnb": {
+      "title": "Right Back In It [Radio]",
+      "artist": "Leela James",
+      "checked_at": 1798900924,
+      "played_at": 1798900810
+    },
+    "swiss-classic": {
+      "title": "Vorspiel zum 1. Akt der Oper \"Lohengrin\"",
+      "artist": "Richard Wagner",
+      "checked_at": 1798900924,
+      "played_at": 1798900868,
+      "ended_at": 1798901457,
+      "role": "作曲家"
+    },
+    "rock-antenne": {
+      "title": "Behind blue eyes",
+      "artist": "The Who",
+      "checked_at": 1798900926,
+      "played_at": 1798900620
     }
   }
 }
