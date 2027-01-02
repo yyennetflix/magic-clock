@@ -567,7 +567,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.30</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.31</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
@@ -1771,13 +1771,19 @@ function boardSources(id){
  if(id==='best989')sources.push({kind:'radoxo',url:'https://radio-taiwan.tw/api/widget/52966/playlist?offset=8&day='+iso(taipei()),source:'Radio-Taiwan 公開歌單'});
  if(instant[id])sources.push({kind:'instant',url:'https://api.instant.audio/data/playlist/'+instant[id],source:'Instant.Audio 曲目紀錄'});
  if(id==='icrt'||id==='asia927')sources.push({kind:'official',url:RADIO_SNAPSHOT,source:id==='icrt'?'ICRT 官網':'亞洲電台官網'});
+ if(id==='kpop-highway')sources.push({kind:'radioking',url:'https://api.radioking.io/widget/radio/k-pop-highway-radio/track/current',source:'RadioKing 官方曲目'});
+ if(id==='j1hits')sources.push({kind:'aiir',url:'wss://metadata.aiir.net/now-playing',source:'J1 Radio 官方曲目'});
+ var internationalSnapshots={'181-rnb':'181.FM 官方歌單','swiss-classic':'Radio Swiss Classic 官方曲目','rock-antenne':'ROCK ANTENNE 官方歌單'};
+ if(internationalSnapshots[id])sources.push({kind:'official',url:RADIO_SNAPSHOT,source:internationalSnapshots[id]});
  if(['groovesalad','sonicuniverse','seventies','folkfwd'].indexOf(id)!==-1)sources.push({kind:'soma',url:'https://somafm.com/songs/'+id+'.json',source:'SomaFM 播放紀錄'});
  return sources;
 }
 function boardRadioCurrent(){var rec=radioActive<0?null:getRadio(radioSlots[radioActive]);return rec||null;}
 function boardResetRadio(id){boardRadioId=id;boardRadioSeq++;boardRadioTry=0;boardRadioSong=null;boardRadioBusy=false;boardRadioFailed=false;}
+// Normalise ISO offsets and sub-second precision for the older iOS Safari.
+function boardDate(value){return typeof value==='string'?Date.parse(value.replace(/(\.\d{3})\d+/,'$1').replace(/([+-]\d{2})(\d{2})$/,'$1:$2')):NaN;}
 function boardTrack(id,src,req){
- var title='',artist='',start=NaN,fresh=NaN,end=NaN,now=Date.now(),song=null;
+ var title='',artist='',start=NaN,fresh=NaN,end=NaN,now=Date.now(),song=null,role='主唱',timed=false;
  if(src.kind==='triton'){
   var xml=req.responseXML;if(!xml&&typeof DOMParser!=='undefined')xml=new DOMParser().parseFromString(req.responseText,'application/xml');
   var entries=xml&&xml.getElementsByTagName('nowplaying-info');if(!entries||!entries.length)return null;
@@ -1788,7 +1794,15 @@ function boardTrack(id,src,req){
   var duration=Number(p.cue_time_duration);fresh=start+(duration>0&&duration<=60*60000?duration+15000:3*60000);end=fresh;
  }else{
   var data=JSON.parse(req.responseText);
-  if(src.kind==='instant'){
+  if(src.kind==='radioking'){
+   if(!data||data.forced_title===true)return null;
+   title=data.title;artist=data.artist;start=boardDate(data.started_at);fresh=boardDate(data.end_at);
+   if(!isFinite(fresh)){var length=Number(data.duration);fresh=start+(length>0&&length<7200?length*1000:180000);}
+   end=Math.max(start+30*60000,fresh+60000);timed=true;
+  }else if(src.kind==='aiir'){
+   if(!data||String(data.serviceId)!=='3691'||!data.nowPlaying||data.nowPlaying.type!=='track')return null;
+   title=data.nowPlaying.title;artist=data.nowPlaying.artist;start=now;fresh=now+90000;end=now+3*60000;
+  }else if(src.kind==='instant'){
    if(!data||data.success!==true||!Array.isArray(data.result))return null;
    for(var j=0;j<data.result.length;j++){
     var item=data.result[j];
@@ -1809,6 +1823,13 @@ function boardTrack(id,src,req){
   }else if(src.kind==='official'){
    song=data&&data.stations&&data.stations[id];if(!song)return null;
    title=song.title;artist=song.artist;start=Number(song.checked_at)*1000;fresh=start+7*60000;end=start+30*60000;
+   if(song.role==='作曲家'||song.role==='演奏者')role=song.role;
+   var played=Number(song.played_at)*1000,ended=Number(song.ended_at)*1000;
+   if(isFinite(played)&&played>0){
+    var checked=start;start=played;timed=true;
+    fresh=Math.min(checked+7*60000,isFinite(ended)&&ended>played?ended:played+5*60000);
+    end=Math.min(checked+30*60000,Math.max(played+30*60000,fresh+10*60000));
+   }
   }else{
    song=data&&data.id===id&&data.songs&&data.songs[0];if(!song)return null;
    title=song.title;artist=song.artist;start=Number(song.date)*1000;fresh=start+5*60000;end=start+30*60000;
@@ -1816,14 +1837,15 @@ function boardTrack(id,src,req){
  }
  if(typeof title!=='string'||!title.trim()||typeof artist!=='string'||!artist.trim()||!isFinite(start)||start>now+60000||!isFinite(end)||end<=now)return null;
  if(/^(unknown|未知|n\/a|none|undefined|null|various artists|unknown artist|unknown title|music)$/i.test(title.trim())||/^(unknown|未知|n\/a|none|undefined|null|unknown artist)$/i.test(artist.trim()))return null;
- return {title:title.trim().slice(0,160),artist:artist.trim().slice(0,120),start:start,fresh:fresh,end:end,source:src.source,kind:src.kind};
+ return {title:title.trim().slice(0,160),artist:artist.trim().slice(0,120),start:start,fresh:fresh,end:end,source:src.source,kind:src.kind,role:role,timed:timed};
 }
 function boardSongTime(ms){var d=new Date(ms+8*3600000);return ('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2);}
 function boardSongStatus(song){
  if(!song)return '';
  if(song.fresh<=Date.now())return '上次曲目 '+boardSongTime(song.start)+' · 非即時';
- if(song.kind==='triton')return '電台即時曲目';
- if(song.kind==='official')return '官網最近公布 · '+boardSongTime(song.start)+' 查詢';
+ if(song.kind==='triton'||song.kind==='radioking')return '電台即時曲目';
+ if(song.kind==='aiir')return '電台即時公布 · '+boardSongTime(song.start)+' 查詢';
+ if(song.kind==='official')return (song.timed?'官網最近播放 · '+boardSongTime(song.start):'官網最近公布 · '+boardSongTime(song.start)+' 查詢');
  return '最近'+(song.kind==='instant'?'辨識':'播放')+' · '+boardSongTime(song.start);
 }
 function boardSong(){
@@ -1833,7 +1855,7 @@ function boardSong(){
 function renderRadioSong(){
  var rec=boardRadioCurrent(),song=boardSong(),track=el('radio-track'),supported=rec&&boardSources(rec.id).length>0;
  track.style.display=rec&&radioPlaying?'block':'none';
- set('radio-track',song?'歌名：'+song.title+' ｜ 主唱：'+song.artist:(rec&&radioPlaying?(supported?(boardRadioBusy?'正在自動取得歌曲資訊…':'等待電台公布歌曲資訊'):'此電台未提供曲名'):'')); 
+ set('radio-track',song?'歌名：'+song.title+' ｜ '+(song.role||'主唱')+'：'+song.artist:(rec&&radioPlaying?(supported?(boardRadioBusy?'正在自動取得歌曲資訊…':'等待電台公布歌曲資訊'):'此電台未提供曲名'):'')); 
  set('radio-state',rec?(song?radioStatus+' · '+boardSongStatus(song)+' · '+song.source:radioStatus):'點一下電台即可播放，不需登入');
 }
 function boardFetchTrack(rec){
@@ -1862,6 +1884,22 @@ function boardFetchTrack(rec){
    if(song&&(!best||song.start>best.start||song.fresh>Date.now()&&best.fresh<=Date.now()))best=song;
    if(song&&song.fresh>Date.now()){finish();return;}next(n+1);
   }
+  if(src.kind==='aiir'){
+   // Use the station player's public text-only metadata subscription, then close.
+   var socket=null,deadline=null,settled=false;
+   function settle(raw){
+    if(settled)return;settled=true;clearTimeout(deadline);
+    if(socket){try{socket.close();}catch(e){}}
+    if(raw)req={responseText:raw};done(!!raw);
+   }
+   try{
+    socket=new WebSocket(src.url);deadline=setTimeout(function(){settle(null);},12000);
+    socket.onopen=function(){if(!current()){settle(null);return;}socket.send(JSON.stringify({action:'subscribe',serviceId:'3691'}));};
+    socket.onmessage=function(event){try{var payload=JSON.parse(event.data);if(String(payload.serviceId)==='3691')settle(event.data);}catch(e){}};
+    socket.onerror=socket.onclose=function(){settle(null);};
+   }catch(e){settle(null);}
+   return;
+  }
   try{req.open('GET',src.url+(src.url.indexOf('?')<0?'?':'&')+'t='+Math.floor(Date.now()/interval),true);req.timeout=8000;req.onload=function(){done(req.status===200);};req.onerror=req.ontimeout=req.onabort=function(){done(false);};req.send();}catch(e){done(false);}
  }
  next(0);
@@ -1870,7 +1908,7 @@ function dashboardRadio(){
  var rec=boardRadioCurrent();
  if(!rec)return {html:'<div class="board-radio"><div class="board-radio-disc">♫</div><div class="board-radio-text"><div class="board-radio-title">'+(radioSleepExpired?'睡眠定時結束':'尚未播放電台')+'</div><div class="board-radio-artist">'+(radioSleepExpired?'廣播已自動停止':'選擇喜歡的頻道開始收聽')+'</div></div></div>',status:radioSleepExpired?'已停止播放及自動重連':'播放時自動取得歌曲資訊'};
  var song=boardSong(),supported=boardSources(rec.id).length>0,primary=song?song.title:radioPlaying?(supported?(boardRadioBusy?'正在取得曲名…':'等待歌曲資訊'):'直播播放中'):(radioStatus||'連線中…'),
- secondary=song?'主唱：'+song.artist:radioPlaying?(supported?'電台尚未公布近期曲名，將自動繼續查詢':'此電台未提供可讀取的曲目資料'):'恢復播放後自動更新歌曲資訊';
+ secondary=song?(song.role||'主唱')+'：'+song.artist:radioPlaying?(supported?'電台尚未公布近期曲名，將自動繼續查詢':'此電台未提供可讀取的曲目資料'):'恢復播放後自動更新歌曲資訊';
  return {html:'<div class="board-radio"><div class="board-radio-disc">♫</div><div class="board-radio-text"><div class="board-radio-station">'+stockEsc(rec.name)+' · '+stockEsc(rec.label)+'</div><div class="board-radio-title">'+stockEsc(primary)+'</div><div class="board-radio-artist">'+stockEsc(secondary)+'</div><div class="board-radio-state">'+stockEsc(song?boardSongStatus(song):radioStatus||'')+'</div></div></div>',status:song?'來源：'+song.source:supported?'自動查詢電台公開曲目':'電台未提供歌曲資訊'};
 }
 function dashboardTick(force){

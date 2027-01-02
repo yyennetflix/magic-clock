@@ -1,6 +1,6 @@
-# Magic Clock 智慧桌面時鐘 v1.4.30
+# Magic Clock 智慧桌面時鐘 v1.4.31
 適用目標：iPad mini 2 / iOS 12.5.8 Safari，橫向 4:3。無需越獄、Xcode、npm、伺服器或 API 金鑰。
-當首頁底部顯示 v1.4.30 即表示已更新；如主畫面 App 尚停留在舊版，先完全關閉再重新開啟，或使用 Safari 開啟帶新版參數的網址。
+當首頁底部顯示 v1.4.31 即表示已更新；如主畫面 App 尚停留在舊版，先完全關閉再重新開啟，或使用 Safari 開啟帶新版參數的網址。
  
 ## 先在 Mac 測試
 解壓縮後，點兩下 index.html。時鐘、農曆與月曆可離線顯示。天氣需要網路。Safari 若對本機檔案的跨網域連線有限制，部署 HTTPS 後再確認。
@@ -54,4 +54,4 @@
 - 古典音樂：[Radio Swiss Classic](https://www.radioswissclassic.ch/de/empfang/internet)，官網提供 HTTPS MP3。
 - ROCK：[ROCK ANTENNE](https://www.rockantenne.de/rockhoeren/empfang/streamlinks)，官網提供 HTTPS MP3。
 
-五個新電台沿用原本的直接播放、自動重試與睡眠定時器；目前不新增曲目資料來源。直播供應商、地區限制與舊 iOS 播放相容性仍須實機確認。
+五個新電台沿用原本的直接播放、自動重試與睡眠定時器。K-Pop Highway Radio 透過 RadioKing 的公開 JSON 曲目、J1 HITS 透過官方 Aiir WebSocket 文字曲目（每次取得即關閉並每分鐘檢查）顯示歌名及歌手。181.FM True R&B、Radio Swiss Classic、ROCK ANTENNE 的官方歌單由現有 GitHub Actions 定期建立文字快照；因官方端點未開放跨網域讀取，快照更新約每 5 分鐘但排程可能延遲。顯示實際曲目時間，過期標為上次曲目、非即時；古典樂使用作曲家或演奏者標籤。所有來源僅讀取文字，不錄音或重製串流。直播供應商、地區限制與舊 iOS 播放相容性仍須實機確認。
