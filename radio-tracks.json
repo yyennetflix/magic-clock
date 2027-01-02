@@ -1,30 +1,34 @@
 {
   "stations": {
-    "icrt": null,
+    "icrt": {
+      "title": "OUR SONG",
+      "artist": "ANNE-MARIE [+] NIALL HORAN",
+      "checked_at": 1798909066
+    },
     "asia927": {
-      "title": "永遠",
-      "artist": "香奈兒 Che`Nelle",
-      "checked_at": 1798900924
+      "title": "不要不要",
+      "artist": "卓文萱",
+      "checked_at": 1798909070
     },
     "181-rnb": {
-      "title": "Right Back In It [Radio]",
-      "artist": "Leela James",
-      "checked_at": 1798900924,
-      "played_at": 1798900810
+      "title": "Can We Talk [Edit]",
+      "artist": "Tevin Campbell",
+      "checked_at": 1798909070,
+      "played_at": 1798908886
     },
     "swiss-classic": {
-      "title": "Vorspiel zum 1. Akt der Oper \"Lohengrin\"",
-      "artist": "Richard Wagner",
-      "checked_at": 1798900924,
-      "played_at": 1798900868,
-      "ended_at": 1798901457,
+      "title": "Super flumina Babylonis",
+      "artist": "Gabriel Fauré",
+      "checked_at": 1798909071,
+      "played_at": 1798908665,
+      "ended_at": 1798909256,
       "role": "作曲家"
     },
     "rock-antenne": {
-      "title": "Behind blue eyes",
-      "artist": "The Who",
-      "checked_at": 1798900926,
-      "played_at": 1798900620
+      "title": "Aint Got Time",
+      "artist": "Royal Republic",
+      "checked_at": 1798909073,
+      "played_at": 1798908780
     }
   }
 }
