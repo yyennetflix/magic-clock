@@ -282,18 +282,23 @@ button.stock-card{cursor:pointer}
 .radio-player-text{flex:1;min-width:0}
 .radio-track{font-size:17px;font-weight:600;color:#ffac76;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #stage.night .radio-track{color:#b97c52}
-.radio-current{font-size:21px;font-weight:700;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio-current{font-size:21px;font-weight:700;line-height:24px;white-space:normal;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word}
 .radio-state{font-size:13px;color:#b1b5b0;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .radio-stop{background:#613333;border-color:#9b5555;font-size:20px;min-height:43px}
 .radio-stop:disabled{opacity:.4}
 .radio-grid{height:520px}
 .radio-grid .stock-slot{height:130px}
-.radio-grid .stock-card{padding:12px 15px;justify-content:center}
-.radio-card-head{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:10px}
-.radio-name{font-size:23px;line-height:29px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.radio-channel{font-size:16px;line-height:25px;color:#b9b8ae;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.radio-action{font-size:15px;color:#e2b282;margin-top:6px;white-space:nowrap}
-.radio-play-symbol{flex:0 0 33px;color:#f3ba82;text-align:center;font-size:25px;line-height:35px}
+/* Give the full station name the entire card width. The playback icon
+   sits on the status line, so long Chinese/English names can wrap. */
+.radio-grid .stock-card{padding:8px 12px;justify-content:center}
+.radio-card-head{display:block;min-width:0;flex:0 0 auto;width:100%}
+.radio-name{display:block;font-size:23px;line-height:26px;font-weight:700;white-space:normal;min-width:0;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word}
+.radio-name-long{font-size:20px;line-height:23px}
+.radio-name-extra-long{font-size:17px;line-height:21px}
+.radio-channel{font-size:15px;line-height:19px;color:#b9b8ae;margin-top:3px;white-space:normal;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;flex:0 0 auto}
+.radio-action{display:flex;align-items:center;font-size:14px;line-height:19px;color:#e2b282;margin-top:5px;white-space:nowrap;min-width:0;flex:0 0 auto}
+.radio-action-text{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.radio-play-symbol{flex:0 0 20px;color:#f3ba82;text-align:left;font-size:16px;line-height:19px;margin-right:5px}
 .radio-card.radio-selected{border:2px solid #dc8250;background:#292321}
 .radio-card.radio-selected .radio-action{color:#ffb37e}
 .radio-editing{border-color:#db9166;background:#533426}
@@ -562,7 +567,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.28</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.29</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
@@ -1173,21 +1178,21 @@ el('news-back').onclick=el('stocks-back').onclick;el('news-refresh').onclick=fun
 /* Official public station live endpoints: the user's browser connects only
    upon selecting a station. No recording, proxy, media storage, or autoplay. */
 var radioCatalog=[
- {id:'icrt',name:'ICRT',label:'FM 100.7 · 英語與音樂',url:'https://stream.rcs.revma.com/nkdfurztxp3vv'},
- {id:'yes933',name:'YES 933',label:'FM 93.3 · 新加坡華語流行',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/YES933_PREM.aac?dist=radiosingapore'},
- {id:'pbs',name:'警廣全國網',label:'FM 104.9 · 交通與新聞',url:'https://stream.pbs.gov.tw:443/live/mp3:PBS/playlist.m3u8'},
- {id:'pbs-tp',name:'警廣臺北臺',label:'FM 94.3 · 交通與地方資訊',url:'https://stream.pbs.gov.tw/live/TPS/playlist.m3u8'},
- {id:'best989',name:'好事 989',label:'FM 98.9 · 台北好事電台',url:'https://stream.rcs.revma.com/fkdywbc59duvv'},
+ {id:'icrt',name:'ICRT',fullName:'ICRT 台北國際社區廣播電台',label:'FM 100.7 · 英語與音樂',url:'https://stream.rcs.revma.com/nkdfurztxp3vv'},
+ {id:'yes933',name:'YES 933',fullName:'新加坡 YES 933',label:'FM 93.3 · 新加坡華語流行',url:'https://playerservices.streamtheworld.com/api/livestream-redirect/YES933_PREM.aac?dist=radiosingapore'},
+ {id:'pbs',name:'警廣全國網',fullName:'警察廣播電臺・全國網',label:'FM 104.9 · 交通與新聞',url:'https://stream.pbs.gov.tw:443/live/mp3:PBS/playlist.m3u8'},
+ {id:'pbs-tp',name:'警廣臺北臺',fullName:'警察廣播電臺・臺北分臺',label:'FM 94.3 · 交通與地方資訊',url:'https://stream.pbs.gov.tw/live/TPS/playlist.m3u8'},
+ {id:'best989',name:'好事 989',fullName:'好事 989・台北好事電台',label:'FM 98.9 · 台北好事電台',url:'https://stream.rcs.revma.com/fkdywbc59duvv'},
  {id:'asia927',name:'亞洲廣播電台',label:'FM 92.7 · 亞洲電台',url:'https://stream.rcs.revma.com/xpgtqc74hv8uv'},
- {id:'rti',name:'央廣華語',label:'RTI · 時事與談話',url:'https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti3/playlist.m3u8'},
+ {id:'rti',name:'央廣華語',fullName:'中央廣播電臺・華語',label:'RTI · 時事與談話',url:'https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti3/playlist.m3u8'},
  {id:'ufo921',name:'飛碟聯播網',label:'FM 92.1 · 飛碟電台',url:'https://n25-eu.rcs.revma.com/em90w4aeewzuv'},
  {id:'groovesalad',name:'Groove Salad',label:'SomaFM · 輕鬆音樂',url:'https://ice6.somafm.com/groovesalad-128-mp3'},
- {id:'bccpop',name:'中廣流行網',label:'FM 103.3 · i like Radio',url:'https://stream.rcs.revma.com/s1zttsg3qtzuv'},
+ {id:'bccpop',name:'中廣流行網',fullName:'中廣流行網 i like Radio',label:'FM 103.3 · i like Radio',url:'https://stream.rcs.revma.com/s1zttsg3qtzuv'},
  {id:'sonicuniverse',name:'Sonic Universe',label:'SomaFM · 爵士音樂',url:'https://ice6.somafm.com/sonicuniverse-128-mp3'},
  {id:'seventies',name:'Left Coast 70s',label:'SomaFM · 70 年代搖滾',url:'https://ice6.somafm.com/seventies-128-mp3'},
  {id:'folkfwd',name:'Folk Forward',label:'SomaFM · 民謠',url:'https://ice6.somafm.com/folkfwd-128-mp3'},
- {id:'pbs-hc',name:'警廣新竹臺',label:'警廣 · 地方資訊',url:'https://stream.pbs.gov.tw:443/live/SCS/playlist.m3u8'},
- {id:'rti-multi',name:'央廣多語直播',label:'RTI · 台客粵及歐美外語',url:'https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti6/playlist.m3u8'}
+ {id:'pbs-hc',name:'警廣新竹臺',fullName:'警察廣播電臺・新竹分臺',label:'警廣 · 地方資訊',url:'https://stream.pbs.gov.tw:443/live/SCS/playlist.m3u8'},
+ {id:'rti-multi',name:'央廣多語直播',fullName:'中央廣播電臺・多語直播',label:'RTI · 台客粵及歐美外語',url:'https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti6/playlist.m3u8'}
 ];
 var radioSlots=['icrt','yes933','asia927','ufo921','bccpop','best989','pbs-tp',null,null,null,null,null],radioOpen=false,radioEditing=false,radioEdited=-1,radioActive=-1,radioPlaying=false,radioStatus='',radioRequest=0,radioTimer=null,radioRetryTimer=null,radioRetryCount=0,radioPhase='idle',radioPlayingAt=0,radioAudio=el('radio-audio');
 /* A separate wall-clock deadline applies to the current listening session,
@@ -1266,15 +1271,17 @@ if(safeGet('magic-radio-layout-v9')!=='1'){
  addRadioPreset('best989',5);addRadioPreset('pbs-tp',6);
  saveRadio();safeSet('magic-radio-layout-v9','1');
 }
+function radioDisplayName(rec){return rec.fullName||rec.name;}
+function radioNameClass(name){return 'radio-name'+(name.length>24?' radio-name-extra-long':name.length>12?' radio-name-long':'');}
 function renderRadio(){
  var active=radioActive>=0?getRadio(radioSlots[radioActive]):null,s='';
  for(var i=0;i<12;i++){var rec=getRadio(radioSlots[i]),on=i===radioActive;
  if(!rec){s+='<div class="stock-slot"><button class="stock-card stock-empty" data-radio-slot="'+i+'"><span class="stock-plus">+</span><span class="stock-add-label">新增電台</span></button></div>';continue;}
- var action=radioEditing?'點擊編輯':on?(radioPlaying?'播放中 · 點擊停止':radioStatus||'連線中…'):'點擊直接播放';
- s+='<div class="stock-slot"><button class="stock-card radio-card'+(on?' radio-selected':'')+'" data-radio-slot="'+i+'" aria-pressed="'+(on&&radioPlaying?'true':'false')+'"><div class="radio-card-head"><span class="radio-name">'+stockEsc(rec.name)+'</span><span class="radio-play-symbol" aria-hidden="true">'+(radioEditing?'✎':on&&radioPlaying?'■':'▶')+'</span></div><div class="radio-channel">'+stockEsc(rec.label)+'</div><div class="radio-action">'+stockEsc(action)+'</div></button></div>';
+ var action=radioEditing?'點擊編輯':on?(radioPlaying?'播放中 · 點擊停止':radioStatus||'連線中…'):'點擊直接播放',name=radioDisplayName(rec);
+ s+='<div class="stock-slot"><button class="stock-card radio-card'+(on?' radio-selected':'')+'" data-radio-slot="'+i+'" aria-pressed="'+(on&&radioPlaying?'true':'false')+'"><div class="radio-card-head"><span class="'+radioNameClass(name)+'">'+stockEsc(name)+'</span></div><div class="radio-channel">'+stockEsc(rec.label)+'</div><div class="radio-action"><span class="radio-play-symbol" aria-hidden="true">'+(radioEditing?'✎':on&&radioPlaying?'■':'▶')+'</span><span class="radio-action-text">'+stockEsc(action)+'</span></div></button></div>';
  }
  el('radio-grid').innerHTML=s;
- set('radio-current',active?active.name:'請選擇電台');
+ set('radio-current',active?radioDisplayName(active):'請選擇電台');
  renderRadioSong();
  el('radio-stop').disabled=radioActive<0;
  el('radio-clock-stop').style.display=radioActive>=0?'inline-block':'none';
@@ -1371,7 +1378,7 @@ window.addEventListener('offline',function(){
 });
 window.addEventListener('online',function(){if(radioActive>=0&&radioPhase==='retry')connectRadio(radioActive,true);});
 function closeRadioEditor(){el('radio-editor').style.display='none';radioEdited=-1;}
-function editRadio(i){if(i<0||i>=12)return;radioEdited=i;var old=radioSlots[i],options='<option value="">請選擇電台</option>';radioCatalog.forEach(function(st){options+='<option value="'+stockEsc(st.id)+'">'+stockEsc(st.name+' · '+st.label)+'</option>';});options+='<option value="custom">自訂電台網址</option>';el('radio-select').innerHTML=options;el('radio-select').value=typeof old==='string'?old:old?'custom':'';el('radio-name').value=validCustomRadio(old)?old.name:'';el('radio-url').value=validCustomRadio(old)?old.url:'';el('radio-custom').style.display=validCustomRadio(old)?'block':'none';el('radio-remove').style.display=old?'inline-block':'none';set('radio-edit-message','');el('radio-editor').style.display='flex';}
+function editRadio(i){if(i<0||i>=12)return;radioEdited=i;var old=radioSlots[i],options='<option value="">請選擇電台</option>';radioCatalog.forEach(function(st){options+='<option value="'+stockEsc(st.id)+'">'+stockEsc(radioDisplayName(st)+' · '+st.label)+'</option>';});options+='<option value="custom">自訂電台網址</option>';el('radio-select').innerHTML=options;el('radio-select').value=typeof old==='string'?old:old?'custom':'';el('radio-name').value=validCustomRadio(old)?old.name:'';el('radio-url').value=validCustomRadio(old)?old.url:'';el('radio-custom').style.display=validCustomRadio(old)?'block':'none';el('radio-remove').style.display=old?'inline-block':'none';set('radio-edit-message','');el('radio-editor').style.display='flex';}
 el('radio-select').onchange=function(){el('radio-custom').style.display=el('radio-select').value==='custom'?'block':'none';};
 el('radio-grid').onclick=function(event){var t=event.target;while(t&&t!==el('radio-grid')){var n=t.getAttribute&&t.getAttribute('data-radio-slot');if(n!==null&&n!==undefined){var i=Number(n);if(radioEditing||!getRadio(radioSlots[i]))editRadio(i);else playRadio(i);return;}t=t.parentNode;}};
 el('radio-edit').onclick=function(){radioEditing=!radioEditing;renderRadio();};
