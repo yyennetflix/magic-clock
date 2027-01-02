@@ -567,7 +567,7 @@ button.stock-card{cursor:pointer}
 <a class="shortcut news" href="#latest-news" aria-label="開啟即時新聞"><span class="shortcut-icon" aria-hidden="true">▤</span><span class="shortcut-label">即時新聞</span></a>
 <a class="shortcut calendar-link" href="#todo" aria-label="開啟待辦事項"><span class="shortcut-icon" aria-hidden="true">☑</span><span class="shortcut-label">待辦事項</span></a>
 </nav>
-<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.29</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
+<div class="footer"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="app-version" title="Magic Clock 版本">v1.4.30</span><button id="refresh" aria-label="重新整理天氣">連線中…</button></div>
 </div>
 </main>
 <section class="panel daily-panel" aria-label="每日一句"><span class="daily-label orange">每日一句</span><span id="daily-quote" class="daily-quote"></span></section>
@@ -1192,9 +1192,14 @@ var radioCatalog=[
  {id:'seventies',name:'Left Coast 70s',label:'SomaFM · 70 年代搖滾',url:'https://ice6.somafm.com/seventies-128-mp3'},
  {id:'folkfwd',name:'Folk Forward',label:'SomaFM · 民謠',url:'https://ice6.somafm.com/folkfwd-128-mp3'},
  {id:'pbs-hc',name:'警廣新竹臺',fullName:'警察廣播電臺・新竹分臺',label:'警廣 · 地方資訊',url:'https://stream.pbs.gov.tw:443/live/SCS/playlist.m3u8'},
- {id:'rti-multi',name:'央廣多語直播',fullName:'中央廣播電臺・多語直播',label:'RTI · 台客粵及歐美外語',url:'https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti6/playlist.m3u8'}
+ {id:'rti-multi',name:'央廣多語直播',fullName:'中央廣播電臺・多語直播',label:'RTI · 台客粵及歐美外語',url:'https://streamak0138.akamaized.net/live0138lh-mbm9/_definst_/rti6/playlist.m3u8'},
+ {id:'kpop-highway',name:'K-Pop Highway Radio',label:'K-POP · 韓國流行音樂',url:'https://ice-1.streamhoster.com/lv_kpophrusa--broadcast1'},
+ {id:'j1hits',name:'J1 HITS',fullName:'J1 Radio・J1 HITS',label:'J-POP · 日本流行音樂',url:'https://jenny.torontocast.com:2000/stream/J1HITS'},
+ {id:'181-rnb',name:'181.FM True R&B',label:'R&B · 節奏藍調與靈魂樂',url:'https://listen.181fm.com/181-rnb_128k.mp3'},
+ {id:'swiss-classic',name:'Radio Swiss Classic',label:'古典音樂 · 瑞士',url:'https://stream.srg-ssr.ch/srgssr/rsc_de/mp3/128'},
+ {id:'rock-antenne',name:'ROCK ANTENNE',label:'ROCK · 德國搖滾音樂',url:'https://stream.rockantenne.de/rockantenne/stream/mp3'}
 ];
-var radioSlots=['icrt','yes933','asia927','ufo921','bccpop','best989','pbs-tp',null,null,null,null,null],radioOpen=false,radioEditing=false,radioEdited=-1,radioActive=-1,radioPlaying=false,radioStatus='',radioRequest=0,radioTimer=null,radioRetryTimer=null,radioRetryCount=0,radioPhase='idle',radioPlayingAt=0,radioAudio=el('radio-audio');
+var radioSlots=['icrt','yes933','asia927','ufo921','bccpop','best989','pbs-tp','kpop-highway','j1hits','181-rnb','swiss-classic','rock-antenne'],radioOpen=false,radioEditing=false,radioEdited=-1,radioActive=-1,radioPlaying=false,radioStatus='',radioRequest=0,radioTimer=null,radioRetryTimer=null,radioRetryCount=0,radioPhase='idle',radioPlayingAt=0,radioAudio=el('radio-audio');
 /* A separate wall-clock deadline applies to the current listening session,
    not to retries or individual audio elements. It runs on every view. */
 var radioSleepDeadline=0,radioSleepMinutes=0,radioSleepHandle=null,radioSleepToken=0,radioSleepExpired=false;
@@ -1270,6 +1275,13 @@ if(safeGet('magic-radio-layout-v9')!=='1'){
  };
  addRadioPreset('best989',5);addRadioPreset('pbs-tp',6);
  saveRadio();safeSet('magic-radio-layout-v9','1');
+}
+// Fill the five previously empty music slots once, without replacing favourites.
+if(safeGet('magic-radio-layout-v10')!=='1'){
+ ['kpop-highway','j1hits','181-rnb','swiss-classic','rock-antenne'].forEach(function(id,n){
+  if(radioSlots[7+n]===null&&radioSlots.indexOf(id)===-1)radioSlots[7+n]=id;
+ });
+ saveRadio();safeSet('magic-radio-layout-v10','1');
 }
 function radioDisplayName(rec){return rec.fullName||rec.name;}
 function radioNameClass(name){return 'radio-name'+(name.length>24?' radio-name-extra-long':name.length>12?' radio-name-long':'');}
